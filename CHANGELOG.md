@@ -1,0 +1,7 @@
+# @obsidian/ui
+
+## 0.1.1
+
+### Patch Changes
+
+- Translate the package README to English.

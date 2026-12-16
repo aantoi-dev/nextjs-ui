@@ -1,34 +1,34 @@
 # @obsidian/ui
 
-Composants React pour applications **Next.js** (App Router). Compatible React Server Components, stylés en CSS Modules et thémables par variables CSS.
+React components for **Next.js** applications (App Router). Compatible with React Server Components, styled with CSS Modules, themable through CSS variables.
 
 ## Installation
 
-Le paquet n'est pas publié sur le registre npm. Deux sources possibles, toujours avec une version fixée :
+The package is not published to the npm registry. Install it from one of these sources, always pinning a version:
 
 ```bash
-# Depuis GitHub (tag de release, paquet déjà compilé)
+# From GitHub (release tag, pre-built package)
 npm i github:aantoi-dev/nextjs-ui#v0.1.0
 
-# Depuis le CDN
+# From the CDN
 npm i https://cdn.example.com/ui/0.1.0/obsidian-ui-0.1.0.tgz
 
-# Depuis la GitHub Release
+# From the GitHub Release
 npm i https://github.com/aantoi-dev/nextjs-ui/releases/download/v0.1.0/obsidian-ui-0.1.0.tgz
 ```
 
-Peer dependencies : `react` et `react-dom` ^19.
+Peer dependencies: `react` and `react-dom` ^19.
 
-## Utilisation
+## Usage
 
-Importez la feuille de styles **une seule fois** dans le layout racine :
+Import the stylesheet **once**, in the root layout:
 
 ```tsx
 // app/layout.tsx
 import "@obsidian/ui/styles.css";
 ```
 
-Puis utilisez les composants, y compris depuis un Server Component :
+Then use the components, including from a Server Component:
 
 ```tsx
 // app/page.tsx (Server Component)
@@ -38,26 +38,26 @@ export default function Page() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button>Ouvrir</Button>
+        <Button>Open</Button>
       </DialogTrigger>
-      <DialogContent title="Bonjour">Contenu</DialogContent>
+      <DialogContent title="Hello">Content</DialogContent>
     </Dialog>
   );
 }
 ```
 
-| Composant                                                                 | Type    | Notes                                                                                                                 |
-| ------------------------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| `Button`                                                                  | serveur | `variant`: primary · secondary · ghost · danger, `size`: sm · md · lg, `loading`, `fullWidth`, `startIcon`, `endIcon` |
-| `Input`                                                                   | client  | `label`, `hint`, `error` (accessibilité gérée), `size`                                                                |
-| `Dialog`, `DialogTrigger`, `DialogContent`, `DialogClose`, `DialogFooter` | client  | basé sur Radix UI : focus trap, Échap, portail                                                                        |
+| Component                                                                 | Type   | Notes                                                                                                                 |
+| ------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------- |
+| `Button`                                                                  | server | `variant`: primary · secondary · ghost · danger, `size`: sm · md · lg, `loading`, `fullWidth`, `startIcon`, `endIcon` |
+| `Input`                                                                   | client | `label`, `hint`, `error` (accessibility handled), `size`                                                              |
+| `Dialog`, `DialogTrigger`, `DialogContent`, `DialogClose`, `DialogFooter` | client | built on Radix UI: focus trap, Escape to close, portal                                                                |
 
-Aucun `transpilePackages` n'est nécessaire : le paquet est livré en ESM déjà compilé.
+No `transpilePackages` is needed: the package ships pre-built ESM.
 
-## Thème
+## Theming
 
-- Clair par défaut ; sombre si `<html data-theme="dark">`, ou si l'OS est en sombre et que `data-theme="light"` n'est pas forcé.
-- Tous les tokens sont des variables CSS `--obs-*`, surchargeables :
+- Light by default; dark when `<html data-theme="dark">` is set, or when the OS is in dark mode and `data-theme="light"` is not forced.
+- Every token is a `--obs-*` CSS variable you can override:
 
 ```css
 :root {
@@ -66,6 +66,6 @@ Aucun `transpilePackages` n'est nécessaire : le paquet est livré en ESM déjà
 }
 ```
 
-- Les styles de la bibliothèque sont dans les cascade layers `obsidian.base` et `obsidian.components` : vos styles non layerés passent toujours devant.
+- The library's styles live in the `obsidian.base` and `obsidian.components` cascade layers, so your unlayered styles always take precedence.
 
-Pour une page hors React, `tokens.css` est disponible seul : `@obsidian/ui/tokens.css`, ou `https://cdn.example.com/ui/<version>/tokens.css`.
+For non-React pages, `tokens.css` is available on its own: `@obsidian/ui/tokens.css`, or `https://cdn.example.com/ui/<version>/tokens.css`.
