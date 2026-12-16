@@ -1,63 +1,63 @@
 # Obsidian UI
 
-Monorepo de la bibliothèque de composants **[@obsidian/ui](packages/ui/README.md)** pour applications Next.js.
+Monorepo for **[@obsidian/ui](packages/ui/README.md)**, a component library for Next.js applications.
 
 ```
-packages/ui/        la bibliothèque (Vite + CSS Modules + Storybook + Vitest)
-apps/playground/    appli Next.js de test d'intégration (RSC / SSR)
-scripts/            préparation de la release et envoi vers le CDN
-.github/workflows/  CI et release
+packages/ui/        the library (Vite + CSS Modules + Storybook + Vitest)
+apps/playground/    Next.js app for integration testing (RSC / SSR)
+scripts/            release packaging and CDN upload
+.github/workflows/  CI and release
 ```
 
-## Développement
+## Development
 
-Prérequis : Node ≥ 20.19.
+Requires Node ≥ 20.19.
 
 ```bash
 npm install
-npm run storybook        # catalogue des composants → http://localhost:6006
-npm run playground       # build de la lib + appli Next.js → http://localhost:3000
-npm test                 # tests Vitest
+npm run storybook        # component catalog → http://localhost:6006
+npm run playground       # builds the library, then runs the Next.js app → http://localhost:3000
+npm test                 # Vitest tests
 npm run lint && npm run typecheck
-npm run build            # build de la lib (vérifie aussi les directives "use client")
+npm run build            # builds the library (also checks "use client" directives)
 ```
 
-### Ajouter un composant
+### Adding a component
 
-1. Créer `packages/ui/src/components/<Nom>/` contenant `<Nom>.tsx`, `<Nom>.module.css`, `<Nom>.test.tsx`, `<Nom>.stories.tsx` et `index.ts`.
-2. Écrire `"use client";` en première ligne **uniquement** si le composant utilise des hooks, des événements ou des API navigateur.
-3. Exporter le composant depuis `packages/ui/src/index.ts`.
-4. Mettre les règles CSS dans `@layer obsidian.components { … }` et n'utiliser que des tokens `--obs-*`.
+1. Create `packages/ui/src/components/<Name>/` with `<Name>.tsx`, `<Name>.module.css`, `<Name>.test.tsx`, `<Name>.stories.tsx` and `index.ts`.
+2. Put `"use client";` on the first line **only** if the component uses hooks, event handlers or browser APIs.
+3. Export the component from `packages/ui/src/index.ts`.
+4. Wrap CSS rules in `@layer obsidian.components { … }` and use only `--obs-*` tokens.
 
-## Versions et releases
+## Versioning and releases
 
-1. Dans chaque PR qui modifie la bibliothèque : `npm run changeset`, puis choisir patch, minor ou major.
-2. Après le merge sur `main`, la CI ouvre une PR « Version Packages » (bump de version et CHANGELOG).
-3. Le merge de cette PR publie automatiquement `vX.Y.Z` :
-   - un commit sur la branche **`release`** contenant le paquet compilé, tagué `vX.Y.Z` (→ `npm i github:aantoi-dev/nextjs-ui#vX.Y.Z`) ;
-   - une **GitHub Release** avec le `.tgz` en pièce jointe ;
-   - un envoi vers le **CDN**, si celui-ci est configuré.
+1. In every PR that changes the library, run `npm run changeset` and pick patch, minor or major.
+2. After the merge to `main`, CI opens a "Version Packages" PR (version bump and CHANGELOG).
+3. Merging that PR automatically publishes `vX.Y.Z`:
+   - a commit on the **`release`** branch containing the built package, tagged `vX.Y.Z` (→ `npm i github:aantoi-dev/nextjs-ui#vX.Y.Z`);
+   - a **GitHub Release** with the `.tgz` attached;
+   - an upload to the **CDN**, if one is configured.
 
-### Configuration GitHub (à faire une fois)
+### GitHub setup (one-time)
 
-- _Settings → Actions → General → Workflow permissions_ : cocher « Read and write » **et** « Allow GitHub Actions to create and approve pull requests ».
+- _Settings → Actions → General → Workflow permissions_: enable "Read and write" **and** "Allow GitHub Actions to create and approve pull requests".
 
-### Configuration du CDN (optionnelle)
+### CDN setup (optional)
 
-L'envoi passe par [rclone](https://rclone.org), compatible avec S3, Cloudflare R2, OVH, GCS, SFTP, FTP…
+Uploads go through [rclone](https://rclone.org), which supports S3, Cloudflare R2, OVH, GCS, SFTP, FTP…
 
-| Où                | Nom                 | Exemple                                                |
-| ----------------- | ------------------- | ------------------------------------------------------ |
-| Variable du dépôt | `CDN_RCLONE_REMOTE` | `cdn:mon-bucket`                                       |
-| Variable du dépôt | `CDN_PUBLIC_URL`    | `https://cdn.mondomaine.fr`                            |
-| Variable du dépôt | `CDN_BASE_PATH`     | `ui` (valeur par défaut)                               |
-| Secret du dépôt   | `RCLONE_CONFIG`     | contenu d'un `rclone.conf` qui définit le remote `cdn` |
+| Where               | Name                | Example                                     |
+| ------------------- | ------------------- | ------------------------------------------- |
+| Repository variable | `CDN_RCLONE_REMOTE` | `cdn:my-bucket`                             |
+| Repository variable | `CDN_PUBLIC_URL`    | `https://cdn.mydomain.com`                  |
+| Repository variable | `CDN_BASE_PATH`     | `ui` (default)                              |
+| Repository secret   | `RCLONE_CONFIG`     | contents of an `rclone.conf` defining `cdn` |
 
-Arborescence publiée :
+Published layout:
 
 ```
-<CDN_PUBLIC_URL>/ui/<version>/   obsidian-ui-<version>.tgz, styles.css, tokens.css, manifest.json   (cache immutable)
-<CDN_PUBLIC_URL>/ui/latest/      les mêmes fichiers                                                  (cache 5 min)
+<CDN_PUBLIC_URL>/ui/<version>/   obsidian-ui-<version>.tgz, styles.css, tokens.css, manifest.json   (immutable cache)
+<CDN_PUBLIC_URL>/ui/latest/      same files                                                          (5-minute cache)
 ```
 
-Test local sans rien envoyer : `npm run build && node scripts/prepare-release.mjs && npm run cdn:prepare` (génère `cdn/`).
+Local dry run, nothing uploaded: `npm run build && node scripts/prepare-release.mjs && npm run cdn:prepare` (generates `cdn/`).

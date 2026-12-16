@@ -1,10 +1,10 @@
 # Changesets
 
-Chaque PR qui modifie `@obsidian/ui` ajoute un changeset :
+Every PR that changes `@obsidian/ui` adds a changeset:
 
 ```bash
 npm run changeset
 ```
 
-Choisissez le type de version (patch / minor / major) et décrivez le changement.
-Au merge sur `main`, la CI ouvre une PR « Version Packages » ; merger cette PR publie la release.
+Pick the version type (patch / minor / major) and describe the change.
+After the merge to `main`, CI opens a "Version Packages" PR; merging that PR publishes the release.
