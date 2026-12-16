@@ -1,0 +1,7 @@
+dist
+.next
+storybook-static
+release
+cdn
+package-lock.json
+.changeset/*.md

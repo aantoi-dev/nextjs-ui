@@ -1,0 +1,30 @@
+/*
+ * Minimal, opt-out-friendly base layer. Wrapped in a cascade layer so any
+ * unlayered app style wins without specificity fights.
+ */
+@layer obsidian.base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--obs-font-sans);
+    font-size: var(--obs-text-md);
+    line-height: var(--obs-leading-normal);
+    color: var(--obs-color-fg);
+    background: var(--obs-color-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

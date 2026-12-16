@@ -1,0 +1,119 @@
+@layer obsidian.components {
+  .button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--obs-space-2);
+    border: 1px solid transparent;
+    border-radius: var(--obs-radius-md);
+    font-family: inherit;
+    font-weight: var(--obs-weight-medium);
+    line-height: var(--obs-leading-tight);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--obs-duration-fast) ease,
+      border-color var(--obs-duration-fast) ease,
+      color var(--obs-duration-fast) ease,
+      box-shadow var(--obs-duration-fast) ease;
+  }
+
+  .button:focus-visible {
+    outline: 2px solid var(--obs-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  /* Sizes */
+  .sm {
+    height: 2rem;
+    padding: 0 var(--obs-space-3);
+    font-size: var(--obs-text-sm);
+  }
+  .md {
+    height: 2.5rem;
+    padding: 0 var(--obs-space-4);
+    font-size: var(--obs-text-sm);
+  }
+  .lg {
+    height: 3rem;
+    padding: 0 var(--obs-space-6);
+    font-size: var(--obs-text-md);
+  }
+
+  /* Variants */
+  .primary {
+    background: var(--obs-color-accent);
+    color: var(--obs-color-accent-fg);
+    box-shadow: var(--obs-shadow-sm);
+  }
+  .primary:hover:not(:disabled) {
+    background: var(--obs-color-accent-hover);
+  }
+
+  .secondary {
+    background: var(--obs-color-bg);
+    color: var(--obs-color-fg);
+    border-color: var(--obs-color-border-strong);
+    box-shadow: var(--obs-shadow-sm);
+  }
+  .secondary:hover:not(:disabled) {
+    background: var(--obs-color-bg-muted);
+  }
+
+  .ghost {
+    background: transparent;
+    color: var(--obs-color-fg);
+  }
+  .ghost:hover:not(:disabled) {
+    background: var(--obs-color-bg-muted);
+  }
+
+  .danger {
+    background: var(--obs-color-danger);
+    color: var(--obs-color-danger-fg);
+    box-shadow: var(--obs-shadow-sm);
+  }
+  .danger:hover:not(:disabled) {
+    background: var(--obs-color-danger-hover);
+  }
+
+  .fullWidth {
+    width: 100%;
+  }
+
+  .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  /* Loading: keep the width stable, hide content behind the spinner */
+  .loading .label,
+  .loading .icon {
+    visibility: hidden;
+  }
+
+  .spinner {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--obs-radius-full);
+    animation: obs-spin 0.7s linear infinite;
+  }
+
+  @keyframes obs-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

@@ -1,0 +1,113 @@
+@layer obsidian.components {
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--obs-z-overlay);
+    background: var(--obs-color-overlay);
+    animation: obs-fade-in var(--obs-duration-normal) var(--obs-ease-out);
+  }
+
+  .content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: var(--obs-z-modal);
+    display: flex;
+    flex-direction: column;
+    gap: var(--obs-space-4);
+    width: calc(100vw - 2 * var(--obs-space-4));
+    max-height: calc(100vh - 2 * var(--obs-space-8));
+    overflow-y: auto;
+    padding: var(--obs-space-6);
+    color: var(--obs-color-fg);
+    background: var(--obs-color-bg);
+    border: 1px solid var(--obs-color-border);
+    border-radius: var(--obs-radius-lg);
+    box-shadow: var(--obs-shadow-lg);
+    transform: translate(-50%, -50%);
+    animation: obs-dialog-in var(--obs-duration-normal) var(--obs-ease-out);
+  }
+
+  .content:focus {
+    outline: none;
+  }
+
+  .sm {
+    max-width: 24rem;
+  }
+  .md {
+    max-width: 32rem;
+  }
+  .lg {
+    max-width: 48rem;
+  }
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--obs-space-1);
+    padding-right: var(--obs-space-8);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--obs-text-lg);
+    font-weight: var(--obs-weight-semibold);
+    line-height: var(--obs-leading-tight);
+  }
+
+  .description {
+    margin: 0;
+    font-size: var(--obs-text-sm);
+    color: var(--obs-color-fg-muted);
+  }
+
+  .body {
+    font-size: var(--obs-text-sm);
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--obs-space-2);
+  }
+
+  .close {
+    position: absolute;
+    top: var(--obs-space-4);
+    right: var(--obs-space-4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    color: var(--obs-color-fg-muted);
+    background: transparent;
+    border: 0;
+    border-radius: var(--obs-radius-md);
+    cursor: pointer;
+  }
+  .close:hover {
+    color: var(--obs-color-fg);
+    background: var(--obs-color-bg-muted);
+  }
+  .close:focus-visible {
+    outline: 2px solid var(--obs-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @keyframes obs-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes obs-dialog-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.97);
+    }
+  }
+}

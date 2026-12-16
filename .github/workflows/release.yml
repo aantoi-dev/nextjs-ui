@@ -1,0 +1,139 @@
+name: Release
+
+# Flow:
+#  1. PRs add changesets (`npm run changeset`).
+#  2. On main, pending changesets → this workflow opens/updates a "Version Packages" PR.
+#  3. Merging that PR bumps the version; with no pending changesets left, this workflow
+#     builds and publishes vX.Y.Z (if not already published):
+#       - `release` branch commit containing the built package, tagged vX.Y.Z
+#       - GitHub Release with the .tgz attached
+#       - CDN upload (only if the CDN_RCLONE_REMOTE variable is set)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      hasChangesets: ${{ steps.changesets.outputs.hasChangesets }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Open or update the "Version Packages" PR
+        id: changesets
+        uses: changesets/action@v1
+        with:
+          version: npm run version-packages
+          title: "chore: version packages"
+          commit: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish:
+    needs: version
+    if: needs.version.outputs.hasChangesets == 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Skip if this version is already released
+        id: check
+        run: |
+          VERSION=$(node -p "require('./packages/ui/package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null; then
+            echo "v$VERSION already released, nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.check.outputs.skip == 'false'
+        run: npm ci
+
+      - if: steps.check.outputs.skip == 'false'
+        run: npm test
+
+      - if: steps.check.outputs.skip == 'false'
+        run: npm run build
+
+      - if: steps.check.outputs.skip == 'false'
+        id: pack
+        run: node scripts/prepare-release.mjs
+
+      - name: Push built package to the `release` branch and tag it
+        if: steps.check.outputs.skip == 'false'
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin release >/dev/null; then
+            git fetch origin release
+            git worktree add -B release ../release-wt origin/release
+          else
+            git worktree add --detach ../release-wt
+            git -C ../release-wt checkout --orphan release
+          fi
+
+          git -C ../release-wt rm -rf --quiet . || true
+          cp -r release/package/. ../release-wt/
+          git -C ../release-wt add -A
+          git -C ../release-wt commit -m "release: @obsidian/ui v$VERSION" -m "Built from $GITHUB_SHA"
+          git -C ../release-wt tag -a "v$VERSION" -m "@obsidian/ui v$VERSION"
+          git -C ../release-wt push origin release "v$VERSION"
+
+      - name: Create GitHub Release
+        if: steps.check.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.check.outputs.version }}
+          TARBALL: ${{ steps.pack.outputs.tarball }}
+        run: |
+          NOTES=$(node -e '
+            const fs = require("fs");
+            const v = process.env.VERSION;
+            const log = fs.existsSync("packages/ui/CHANGELOG.md") ? fs.readFileSync("packages/ui/CHANGELOG.md", "utf8") : "";
+            const m = log.match(new RegExp("## " + v.replace(/\./g, "\\.") + "\\n([\\s\\S]*?)(?=\\n## |$)"));
+            console.log((m ? m[1].trim() : "") + "\n\n```bash\nnpm i github:" + process.env.GITHUB_REPOSITORY + "#v" + v + "\n```");
+          ')
+          gh release create "v$VERSION" "$TARBALL" --title "@obsidian/ui v$VERSION" --notes "$NOTES" --verify-tag
+
+      - name: Install rclone
+        if: steps.check.outputs.skip == 'false' && vars.CDN_RCLONE_REMOTE != ''
+        run: curl -fsSL https://rclone.org/install.sh | sudo bash
+
+      - name: Upload to CDN
+        if: steps.check.outputs.skip == 'false' && vars.CDN_RCLONE_REMOTE != ''
+        env:
+          CDN_RCLONE_REMOTE: ${{ vars.CDN_RCLONE_REMOTE }}
+          CDN_BASE_PATH: ${{ vars.CDN_BASE_PATH }}
+          CDN_PUBLIC_URL: ${{ vars.CDN_PUBLIC_URL }}
+          RCLONE_CONFIG_CONTENT: ${{ secrets.RCLONE_CONFIG }}
+        run: |
+          mkdir -p ~/.config/rclone
+          printf '%s' "$RCLONE_CONFIG_CONTENT" > ~/.config/rclone/rclone.conf
+          node scripts/publish-cdn.mjs

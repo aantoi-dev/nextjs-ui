@@ -1,0 +1,35 @@
+{
+  "name": "obsidian-ui-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @obsidian/ui",
+    "test": "npm run test -w @obsidian/ui",
+    "typecheck": "npm run typecheck -w @obsidian/ui",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "storybook": "npm run storybook -w @obsidian/ui",
+    "playground": "npm run build && npm run dev -w playground",
+    "playground:build": "npm run build -w playground",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "cdn:prepare": "node scripts/publish-cdn.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.2.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.76.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
