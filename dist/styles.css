@@ -1,0 +1,517 @@
+/*
+ * @obsidian/ui — design tokens
+ * Every token is a CSS custom property prefixed with --obs-.
+ * Override any of them in your app (e.g. on :root) to re-theme the library.
+ *
+ * Theming:
+ *   - light by default
+ *   - dark when <html data-theme="dark">, or when the OS prefers dark
+ *     and the app has not forced <html data-theme="light">
+ */
+
+:root {
+  /* ---- Primitive palette ---- */
+  --obs-gray-0: #ffffff;
+  --obs-gray-50: #f7f7f8;
+  --obs-gray-100: #eeeef0;
+  --obs-gray-200: #dcdce0;
+  --obs-gray-300: #c2c2c9;
+  --obs-gray-400: #9a9aa5;
+  --obs-gray-500: #72727e;
+  --obs-gray-600: #55555f;
+  --obs-gray-700: #3d3d45;
+  --obs-gray-800: #27272d;
+  --obs-gray-900: #18181c;
+  --obs-gray-950: #0e0e11;
+
+  --obs-violet-50: #f4f1ff;
+  --obs-violet-100: #e9e3ff;
+  --obs-violet-300: #b9a6ff;
+  --obs-violet-400: #9d82fb;
+  --obs-violet-500: #7c5cf0;
+  --obs-violet-600: #6743d9;
+  --obs-violet-700: #5534b5;
+
+  --obs-red-50: #fef2f2;
+  --obs-red-400: #f87171;
+  --obs-red-500: #e5484d;
+  --obs-red-600: #cd2b31;
+
+  --obs-green-500: #30a46c;
+
+  /* ---- Typography ---- */
+  --obs-font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --obs-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --obs-text-xs: 0.75rem;
+  --obs-text-sm: 0.875rem;
+  --obs-text-md: 1rem;
+  --obs-text-lg: 1.125rem;
+  --obs-text-xl: 1.25rem;
+  --obs-leading-tight: 1.25;
+  --obs-leading-normal: 1.5;
+  --obs-weight-regular: 400;
+  --obs-weight-medium: 500;
+  --obs-weight-semibold: 600;
+
+  /* ---- Spacing (4px grid) ---- */
+  --obs-space-0: 0;
+  --obs-space-1: 0.25rem;
+  --obs-space-2: 0.5rem;
+  --obs-space-3: 0.75rem;
+  --obs-space-4: 1rem;
+  --obs-space-5: 1.25rem;
+  --obs-space-6: 1.5rem;
+  --obs-space-8: 2rem;
+  --obs-space-10: 2.5rem;
+  --obs-space-12: 3rem;
+
+  /* ---- Radius ---- */
+  --obs-radius-sm: 4px;
+  --obs-radius-md: 8px;
+  --obs-radius-lg: 12px;
+  --obs-radius-full: 9999px;
+
+  /* ---- Motion ---- */
+  --obs-duration-fast: 120ms;
+  --obs-duration-normal: 200ms;
+  --obs-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Layers ---- */
+  --obs-z-overlay: 1000;
+  --obs-z-modal: 1010;
+
+  /* ---- Semantic tokens: light theme ---- */
+  --obs-color-bg: var(--obs-gray-0);
+  --obs-color-bg-subtle: var(--obs-gray-50);
+  --obs-color-bg-muted: var(--obs-gray-100);
+  --obs-color-fg: var(--obs-gray-900);
+  --obs-color-fg-muted: var(--obs-gray-600);
+  --obs-color-fg-subtle: var(--obs-gray-500);
+  --obs-color-border: var(--obs-gray-200);
+  --obs-color-border-strong: var(--obs-gray-300);
+
+  --obs-color-accent: var(--obs-violet-600);
+  --obs-color-accent-hover: var(--obs-violet-700);
+  --obs-color-accent-fg: var(--obs-gray-0);
+  --obs-color-accent-subtle: var(--obs-violet-50);
+
+  --obs-color-danger: var(--obs-red-600);
+  --obs-color-danger-hover: #b0222a;
+  --obs-color-danger-fg: var(--obs-gray-0);
+  --obs-color-success: var(--obs-green-500);
+
+  --obs-color-focus-ring: var(--obs-violet-500);
+  --obs-color-overlay: rgb(14 14 17 / 0.5);
+
+  --obs-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --obs-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.16), 0 2px 6px rgb(0 0 0 / 0.08);
+
+  color-scheme: light;
+}
+
+/* ---- Semantic tokens: dark theme ---- */
+:root[data-theme="dark"] {
+  --obs-color-bg: var(--obs-gray-950);
+  --obs-color-bg-subtle: var(--obs-gray-900);
+  --obs-color-bg-muted: var(--obs-gray-800);
+  --obs-color-fg: var(--obs-gray-50);
+  --obs-color-fg-muted: var(--obs-gray-400);
+  --obs-color-fg-subtle: var(--obs-gray-500);
+  --obs-color-border: var(--obs-gray-800);
+  --obs-color-border-strong: var(--obs-gray-700);
+
+  --obs-color-accent: var(--obs-violet-500);
+  --obs-color-accent-hover: var(--obs-violet-400);
+  --obs-color-accent-subtle: rgb(124 92 240 / 0.15);
+
+  --obs-color-danger: var(--obs-red-500);
+  --obs-color-danger-hover: var(--obs-red-400);
+
+  --obs-color-focus-ring: var(--obs-violet-400);
+  --obs-color-overlay: rgb(0 0 0 / 0.65);
+
+  --obs-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --obs-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.3);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --obs-color-bg: var(--obs-gray-950);
+    --obs-color-bg-subtle: var(--obs-gray-900);
+    --obs-color-bg-muted: var(--obs-gray-800);
+    --obs-color-fg: var(--obs-gray-50);
+    --obs-color-fg-muted: var(--obs-gray-400);
+    --obs-color-fg-subtle: var(--obs-gray-500);
+    --obs-color-border: var(--obs-gray-800);
+    --obs-color-border-strong: var(--obs-gray-700);
+
+    --obs-color-accent: var(--obs-violet-500);
+    --obs-color-accent-hover: var(--obs-violet-400);
+    --obs-color-accent-subtle: rgb(124 92 240 / 0.15);
+
+    --obs-color-danger: var(--obs-red-500);
+    --obs-color-danger-hover: var(--obs-red-400);
+
+    --obs-color-focus-ring: var(--obs-violet-400);
+    --obs-color-overlay: rgb(0 0 0 / 0.65);
+
+    --obs-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --obs-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.3);
+
+    color-scheme: dark;
+  }
+}
+
+/*
+ * Minimal, opt-out-friendly base layer. Wrapped in a cascade layer so any
+ * unlayered app style wins without specificity fights.
+ */
+@layer obsidian.base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--obs-font-sans);
+    font-size: var(--obs-text-md);
+    line-height: var(--obs-leading-normal);
+    color: var(--obs-color-fg);
+    background: var(--obs-color-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+@layer obsidian.components {
+  .obs-Button-module__button__2ZuB7 {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--obs-space-2);
+    border: 1px solid transparent;
+    border-radius: var(--obs-radius-md);
+    font-family: inherit;
+    font-weight: var(--obs-weight-medium);
+    line-height: var(--obs-leading-tight);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--obs-duration-fast) ease,
+      border-color var(--obs-duration-fast) ease,
+      color var(--obs-duration-fast) ease,
+      box-shadow var(--obs-duration-fast) ease;
+  }
+
+  .obs-Button-module__button__2ZuB7:focus-visible {
+    outline: 2px solid var(--obs-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .obs-Button-module__button__2ZuB7:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  /* Sizes */
+  .obs-Button-module__sm__NhG0g {
+    height: 2rem;
+    padding: 0 var(--obs-space-3);
+    font-size: var(--obs-text-sm);
+  }
+  .obs-Button-module__md__hH4h3 {
+    height: 2.5rem;
+    padding: 0 var(--obs-space-4);
+    font-size: var(--obs-text-sm);
+  }
+  .obs-Button-module__lg__2plQf {
+    height: 3rem;
+    padding: 0 var(--obs-space-6);
+    font-size: var(--obs-text-md);
+  }
+
+  /* Variants */
+  .obs-Button-module__primary__s1sM6 {
+    background: var(--obs-color-accent);
+    color: var(--obs-color-accent-fg);
+    box-shadow: var(--obs-shadow-sm);
+  }
+  .obs-Button-module__primary__s1sM6:hover:not(:disabled) {
+    background: var(--obs-color-accent-hover);
+  }
+
+  .obs-Button-module__secondary__R0waJ {
+    background: var(--obs-color-bg);
+    color: var(--obs-color-fg);
+    border-color: var(--obs-color-border-strong);
+    box-shadow: var(--obs-shadow-sm);
+  }
+  .obs-Button-module__secondary__R0waJ:hover:not(:disabled) {
+    background: var(--obs-color-bg-muted);
+  }
+
+  .obs-Button-module__ghost__1KINV {
+    background: transparent;
+    color: var(--obs-color-fg);
+  }
+  .obs-Button-module__ghost__1KINV:hover:not(:disabled) {
+    background: var(--obs-color-bg-muted);
+  }
+
+  .obs-Button-module__danger__V4fX8 {
+    background: var(--obs-color-danger);
+    color: var(--obs-color-danger-fg);
+    box-shadow: var(--obs-shadow-sm);
+  }
+  .obs-Button-module__danger__V4fX8:hover:not(:disabled) {
+    background: var(--obs-color-danger-hover);
+  }
+
+  .obs-Button-module__fullWidth__36oJT {
+    width: 100%;
+  }
+
+  .obs-Button-module__icon__-43u5 {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  /* Loading: keep the width stable, hide content behind the spinner */
+  .obs-Button-module__loading__EQAt2 .obs-Button-module__label__UJ3Zt,
+  .obs-Button-module__loading__EQAt2 .obs-Button-module__icon__-43u5 {
+    visibility: hidden;
+  }
+
+  .obs-Button-module__spinner__ZExvW {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--obs-radius-full);
+    animation: obs-Button-module__obs-spin__z9y5h 0.7s linear infinite;
+  }
+
+  @keyframes obs-Button-module__obs-spin__z9y5h {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+@layer obsidian.components {
+  .obs-Input-module__field__65yGJ {
+    display: flex;
+    flex-direction: column;
+    gap: var(--obs-space-1);
+  }
+
+  .obs-Input-module__label__-OEBL {
+    font-size: var(--obs-text-sm);
+    font-weight: var(--obs-weight-medium);
+    color: var(--obs-color-fg);
+  }
+
+  .obs-Input-module__required__CTss- {
+    margin-left: 0.125rem;
+    color: var(--obs-color-danger);
+  }
+
+  .obs-Input-module__input__WjT81 {
+    width: 100%;
+    font-family: inherit;
+    color: var(--obs-color-fg);
+    background: var(--obs-color-bg);
+    border: 1px solid var(--obs-color-border-strong);
+    border-radius: var(--obs-radius-md);
+    transition:
+      border-color var(--obs-duration-fast) ease,
+      box-shadow var(--obs-duration-fast) ease;
+  }
+
+  .obs-Input-module__input__WjT81::placeholder {
+    color: var(--obs-color-fg-subtle);
+  }
+
+  .obs-Input-module__input__WjT81:hover:not(:disabled) {
+    border-color: var(--obs-color-fg-subtle);
+  }
+
+  .obs-Input-module__input__WjT81:focus-visible {
+    outline: none;
+    border-color: var(--obs-color-focus-ring);
+    box-shadow: 0 0 0 3px var(--obs-color-accent-subtle);
+  }
+
+  .obs-Input-module__input__WjT81:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    background: var(--obs-color-bg-subtle);
+  }
+
+  .obs-Input-module__sm__SCPkT {
+    height: 2rem;
+    padding: 0 var(--obs-space-2);
+    font-size: var(--obs-text-sm);
+  }
+  .obs-Input-module__md__weRbk {
+    height: 2.5rem;
+    padding: 0 var(--obs-space-3);
+    font-size: var(--obs-text-sm);
+  }
+  .obs-Input-module__lg__ic8a4 {
+    height: 3rem;
+    padding: 0 var(--obs-space-4);
+    font-size: var(--obs-text-md);
+  }
+
+  .obs-Input-module__invalid__VyrnA,
+  .obs-Input-module__invalid__VyrnA:hover:not(:disabled) {
+    border-color: var(--obs-color-danger);
+  }
+  .obs-Input-module__invalid__VyrnA:focus-visible {
+    border-color: var(--obs-color-danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--obs-color-danger) 20%, transparent);
+  }
+
+  .obs-Input-module__hint__VsJst,
+  .obs-Input-module__error__VLISa {
+    margin: 0;
+    font-size: var(--obs-text-xs);
+  }
+  .obs-Input-module__hint__VsJst {
+    color: var(--obs-color-fg-muted);
+  }
+  .obs-Input-module__error__VLISa {
+    color: var(--obs-color-danger);
+  }
+}
+@layer obsidian.components {
+  .obs-Dialog-module__overlay__6zjBZ {
+    position: fixed;
+    inset: 0;
+    z-index: var(--obs-z-overlay);
+    background: var(--obs-color-overlay);
+    animation: obs-Dialog-module__obs-fade-in__zhMzz var(--obs-duration-normal) var(--obs-ease-out);
+  }
+
+  .obs-Dialog-module__content__eXA1D {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: var(--obs-z-modal);
+    display: flex;
+    flex-direction: column;
+    gap: var(--obs-space-4);
+    width: calc(100vw - 2 * var(--obs-space-4));
+    max-height: calc(100vh - 2 * var(--obs-space-8));
+    overflow-y: auto;
+    padding: var(--obs-space-6);
+    color: var(--obs-color-fg);
+    background: var(--obs-color-bg);
+    border: 1px solid var(--obs-color-border);
+    border-radius: var(--obs-radius-lg);
+    box-shadow: var(--obs-shadow-lg);
+    transform: translate(-50%, -50%);
+    animation: obs-Dialog-module__obs-dialog-in__YRffx var(--obs-duration-normal) var(--obs-ease-out);
+  }
+
+  .obs-Dialog-module__content__eXA1D:focus {
+    outline: none;
+  }
+
+  .obs-Dialog-module__sm__CIJge {
+    max-width: 24rem;
+  }
+  .obs-Dialog-module__md__3MIDB {
+    max-width: 32rem;
+  }
+  .obs-Dialog-module__lg__O7EAn {
+    max-width: 48rem;
+  }
+
+  .obs-Dialog-module__header__bdJRp {
+    display: flex;
+    flex-direction: column;
+    gap: var(--obs-space-1);
+    padding-right: var(--obs-space-8);
+  }
+
+  .obs-Dialog-module__title__glVA6 {
+    margin: 0;
+    font-size: var(--obs-text-lg);
+    font-weight: var(--obs-weight-semibold);
+    line-height: var(--obs-leading-tight);
+  }
+
+  .obs-Dialog-module__description__6Bsa9 {
+    margin: 0;
+    font-size: var(--obs-text-sm);
+    color: var(--obs-color-fg-muted);
+  }
+
+  .obs-Dialog-module__body__1ZbVo {
+    font-size: var(--obs-text-sm);
+  }
+
+  .obs-Dialog-module__footer__uRLHM {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--obs-space-2);
+  }
+
+  .obs-Dialog-module__close__Zz2uv {
+    position: absolute;
+    top: var(--obs-space-4);
+    right: var(--obs-space-4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    color: var(--obs-color-fg-muted);
+    background: transparent;
+    border: 0;
+    border-radius: var(--obs-radius-md);
+    cursor: pointer;
+  }
+  .obs-Dialog-module__close__Zz2uv:hover {
+    color: var(--obs-color-fg);
+    background: var(--obs-color-bg-muted);
+  }
+  .obs-Dialog-module__close__Zz2uv:focus-visible {
+    outline: 2px solid var(--obs-color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  @keyframes obs-Dialog-module__obs-fade-in__zhMzz {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes obs-Dialog-module__obs-dialog-in__YRffx {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.97);
+    }
+  }
+}
+/*$vite$:1*/

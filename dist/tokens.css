@@ -1,0 +1,166 @@
+/*
+ * @obsidian/ui — design tokens
+ * Every token is a CSS custom property prefixed with --obs-.
+ * Override any of them in your app (e.g. on :root) to re-theme the library.
+ *
+ * Theming:
+ *   - light by default
+ *   - dark when <html data-theme="dark">, or when the OS prefers dark
+ *     and the app has not forced <html data-theme="light">
+ */
+
+:root {
+  /* ---- Primitive palette ---- */
+  --obs-gray-0: #ffffff;
+  --obs-gray-50: #f7f7f8;
+  --obs-gray-100: #eeeef0;
+  --obs-gray-200: #dcdce0;
+  --obs-gray-300: #c2c2c9;
+  --obs-gray-400: #9a9aa5;
+  --obs-gray-500: #72727e;
+  --obs-gray-600: #55555f;
+  --obs-gray-700: #3d3d45;
+  --obs-gray-800: #27272d;
+  --obs-gray-900: #18181c;
+  --obs-gray-950: #0e0e11;
+
+  --obs-violet-50: #f4f1ff;
+  --obs-violet-100: #e9e3ff;
+  --obs-violet-300: #b9a6ff;
+  --obs-violet-400: #9d82fb;
+  --obs-violet-500: #7c5cf0;
+  --obs-violet-600: #6743d9;
+  --obs-violet-700: #5534b5;
+
+  --obs-red-50: #fef2f2;
+  --obs-red-400: #f87171;
+  --obs-red-500: #e5484d;
+  --obs-red-600: #cd2b31;
+
+  --obs-green-500: #30a46c;
+
+  /* ---- Typography ---- */
+  --obs-font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --obs-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --obs-text-xs: 0.75rem;
+  --obs-text-sm: 0.875rem;
+  --obs-text-md: 1rem;
+  --obs-text-lg: 1.125rem;
+  --obs-text-xl: 1.25rem;
+  --obs-leading-tight: 1.25;
+  --obs-leading-normal: 1.5;
+  --obs-weight-regular: 400;
+  --obs-weight-medium: 500;
+  --obs-weight-semibold: 600;
+
+  /* ---- Spacing (4px grid) ---- */
+  --obs-space-0: 0;
+  --obs-space-1: 0.25rem;
+  --obs-space-2: 0.5rem;
+  --obs-space-3: 0.75rem;
+  --obs-space-4: 1rem;
+  --obs-space-5: 1.25rem;
+  --obs-space-6: 1.5rem;
+  --obs-space-8: 2rem;
+  --obs-space-10: 2.5rem;
+  --obs-space-12: 3rem;
+
+  /* ---- Radius ---- */
+  --obs-radius-sm: 4px;
+  --obs-radius-md: 8px;
+  --obs-radius-lg: 12px;
+  --obs-radius-full: 9999px;
+
+  /* ---- Motion ---- */
+  --obs-duration-fast: 120ms;
+  --obs-duration-normal: 200ms;
+  --obs-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Layers ---- */
+  --obs-z-overlay: 1000;
+  --obs-z-modal: 1010;
+
+  /* ---- Semantic tokens: light theme ---- */
+  --obs-color-bg: var(--obs-gray-0);
+  --obs-color-bg-subtle: var(--obs-gray-50);
+  --obs-color-bg-muted: var(--obs-gray-100);
+  --obs-color-fg: var(--obs-gray-900);
+  --obs-color-fg-muted: var(--obs-gray-600);
+  --obs-color-fg-subtle: var(--obs-gray-500);
+  --obs-color-border: var(--obs-gray-200);
+  --obs-color-border-strong: var(--obs-gray-300);
+
+  --obs-color-accent: var(--obs-violet-600);
+  --obs-color-accent-hover: var(--obs-violet-700);
+  --obs-color-accent-fg: var(--obs-gray-0);
+  --obs-color-accent-subtle: var(--obs-violet-50);
+
+  --obs-color-danger: var(--obs-red-600);
+  --obs-color-danger-hover: #b0222a;
+  --obs-color-danger-fg: var(--obs-gray-0);
+  --obs-color-success: var(--obs-green-500);
+
+  --obs-color-focus-ring: var(--obs-violet-500);
+  --obs-color-overlay: rgb(14 14 17 / 0.5);
+
+  --obs-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --obs-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.16), 0 2px 6px rgb(0 0 0 / 0.08);
+
+  color-scheme: light;
+}
+
+/* ---- Semantic tokens: dark theme ---- */
+:root[data-theme="dark"] {
+  --obs-color-bg: var(--obs-gray-950);
+  --obs-color-bg-subtle: var(--obs-gray-900);
+  --obs-color-bg-muted: var(--obs-gray-800);
+  --obs-color-fg: var(--obs-gray-50);
+  --obs-color-fg-muted: var(--obs-gray-400);
+  --obs-color-fg-subtle: var(--obs-gray-500);
+  --obs-color-border: var(--obs-gray-800);
+  --obs-color-border-strong: var(--obs-gray-700);
+
+  --obs-color-accent: var(--obs-violet-500);
+  --obs-color-accent-hover: var(--obs-violet-400);
+  --obs-color-accent-subtle: rgb(124 92 240 / 0.15);
+
+  --obs-color-danger: var(--obs-red-500);
+  --obs-color-danger-hover: var(--obs-red-400);
+
+  --obs-color-focus-ring: var(--obs-violet-400);
+  --obs-color-overlay: rgb(0 0 0 / 0.65);
+
+  --obs-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --obs-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.3);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --obs-color-bg: var(--obs-gray-950);
+    --obs-color-bg-subtle: var(--obs-gray-900);
+    --obs-color-bg-muted: var(--obs-gray-800);
+    --obs-color-fg: var(--obs-gray-50);
+    --obs-color-fg-muted: var(--obs-gray-400);
+    --obs-color-fg-subtle: var(--obs-gray-500);
+    --obs-color-border: var(--obs-gray-800);
+    --obs-color-border-strong: var(--obs-gray-700);
+
+    --obs-color-accent: var(--obs-violet-500);
+    --obs-color-accent-hover: var(--obs-violet-400);
+    --obs-color-accent-subtle: rgb(124 92 240 / 0.15);
+
+    --obs-color-danger: var(--obs-red-500);
+    --obs-color-danger-hover: var(--obs-red-400);
+
+    --obs-color-focus-ring: var(--obs-violet-400);
+    --obs-color-overlay: rgb(0 0 0 / 0.65);
+
+    --obs-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --obs-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.3);
+
+    color-scheme: dark;
+  }
+}
