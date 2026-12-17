@@ -125,8 +125,8 @@ function Navbar({ logo, logoHref = "/", logoLabel = "Accueil", items, activeHref
 }
 function MenuIcon() {
 	return /* @__PURE__ */ jsx("svg", {
-		width: "20",
-		height: "20",
+		width: "1.25rem",
+		height: "1.25rem",
 		viewBox: "0 0 20 20",
 		fill: "none",
 		"aria-hidden": "true",
@@ -140,8 +140,8 @@ function MenuIcon() {
 }
 function CloseIcon() {
 	return /* @__PURE__ */ jsx("svg", {
-		width: "20",
-		height: "20",
+		width: "1.25rem",
+		height: "1.25rem",
 		viewBox: "0 0 20 20",
 		fill: "none",
 		"aria-hidden": "true",

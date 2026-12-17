@@ -37,8 +37,8 @@ function DialogContent({ title, description, size = "md", hideCloseButton = fals
 					className: Dialog_module_default.close,
 					"aria-label": closeLabel,
 					children: /* @__PURE__ */ jsx("svg", {
-						width: "16",
-						height: "16",
+						width: "1rem",
+						height: "1rem",
 						viewBox: "0 0 16 16",
 						fill: "none",
 						"aria-hidden": "true",
