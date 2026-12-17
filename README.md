@@ -1,6 +1,6 @@
-# Obsidian UI
+# Vulcan UI
 
-Monorepo for **[@obsidian/ui](packages/ui/README.md)**, a component library for Next.js applications.
+Monorepo for **[@vulcan/ui](packages/ui/README.md)**, a component library for Next.js applications.
 
 ```
 packages/ui/        the library (Vite + CSS Modules + Storybook + Vitest)
@@ -27,7 +27,7 @@ npm run build            # builds the library (also checks "use client" directiv
 1. Create `packages/ui/src/components/<Name>/` with `<Name>.tsx`, `<Name>.module.css`, `<Name>.test.tsx`, `<Name>.stories.tsx` and `index.ts`.
 2. Put `"use client";` on the first line **only** if the component uses hooks, event handlers or browser APIs.
 3. Export the component from `packages/ui/src/index.ts`.
-4. Wrap CSS rules in `@layer obsidian.components { … }` and use only `--obs-*` tokens.
+4. Wrap CSS rules in `@layer vulcan.components { … }` and use only `--vulcan-*` tokens.
 
 ## Versioning and releases
 
@@ -56,7 +56,7 @@ Uploads go through [rclone](https://rclone.org), which supports S3, Cloudflare R
 Published layout:
 
 ```
-<CDN_PUBLIC_URL>/ui/<version>/   obsidian-ui-<version>.tgz, styles.css, tokens.css, manifest.json   (immutable cache)
+<CDN_PUBLIC_URL>/ui/<version>/   vulcan-ui-<version>.tgz, styles.css, tokens.css, manifest.json   (immutable cache)
 <CDN_PUBLIC_URL>/ui/latest/      same files                                                          (5-minute cache)
 ```
 

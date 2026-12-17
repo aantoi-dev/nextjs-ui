@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Input } from "@obsidian/ui";
+import { Button, Input } from "@vulcan/ui";
 
 export function SignupForm() {
   const [email, setEmail] = useState("");

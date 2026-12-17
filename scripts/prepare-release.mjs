@@ -1,6 +1,6 @@
 // Assembles the installable package from packages/ui/dist:
 //   release/package/                 → content pushed to the `release` branch (tag vX.Y.Z)
-//   release/obsidian-ui-X.Y.Z.tgz    → attached to the GitHub Release and uploaded to the CDN
+//   release/vulcan-ui-X.Y.Z.tgz    → attached to the GitHub Release and uploaded to the CDN
 // Run after `npm run build`.
 import { execSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";

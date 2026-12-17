@@ -1,6 +1,6 @@
 # Changesets
 
-Every PR that changes `@obsidian/ui` adds a changeset:
+Every PR that changes `@vulcan/ui` adds a changeset:
 
 ```bash
 npm run changeset

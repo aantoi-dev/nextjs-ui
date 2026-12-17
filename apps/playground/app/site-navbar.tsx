@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Navbar, UserMenu, type NavbarItem } from "@obsidian/ui";
+import { Navbar, UserMenu, type NavbarItem } from "@vulcan/ui";
 
 const items: NavbarItem[] = [
   { label: "Accueil", href: "/" },
@@ -15,15 +15,23 @@ function Logo() {
   return (
     <>
       <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-        <path d="M14 2 25 9v10l-11 7L3 19V9z" fill="var(--obs-color-accent)" />
+        <path d="M2 25 11 10h6l9 15z" fill="currentColor" />
+        <path d="M11 10h6l-1.2 2.4h-3.6z" fill="var(--vulcan-color-accent)" />
         <path
-          d="M14 2v24M3 9l11 6 11-6"
-          stroke="var(--obs-color-bg)"
-          strokeWidth="1.5"
+          d="M13 12.4 12 18l1.4 3"
+          stroke="var(--vulcan-color-accent)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
           fill="none"
         />
+        <path
+          d="M14 7V3M10.5 8 8.5 5M17.5 8l2-3"
+          stroke="var(--vulcan-color-accent)"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
       </svg>
-      <span>Obsidian</span>
+      <span>Vulcan</span>
     </>
   );
 }
@@ -34,7 +42,7 @@ export function SiteNavbar() {
   return (
     <Navbar
       logo={<Logo />}
-      logoLabel="Obsidian, accueil"
+      logoLabel="Vulcan, accueil"
       items={items}
       activeHref={pathname}
       linkComponent={Link}
