@@ -13,9 +13,18 @@ import { ThemeToggle } from "./theme-toggle";
 export default function Page() {
   return (
     <main
-      style={{ maxWidth: 720, margin: "0 auto", padding: "48px 24px", display: "grid", gap: 40 }}
+      className="page"
+      style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "2.5rem" }}
     >
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <header
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "0.75rem 1.5rem",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
         <h1 style={{ margin: 0 }}>@vulcan/ui</h1>
         <ThemeToggle />
       </header>
@@ -35,7 +44,7 @@ export default function Page() {
 
       <section>
         <h2>Button (rendu serveur)</h2>
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
           <Button>Primary</Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="ghost">Ghost</Button>

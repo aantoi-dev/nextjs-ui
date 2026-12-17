@@ -21,7 +21,7 @@
     font-family: inherit;
     color: var(--vulcan-color-fg);
     background: var(--vulcan-color-bg);
-    border: 1px solid var(--vulcan-color-border-strong);
+    border: 0.0625rem solid var(--vulcan-color-border-strong);
     border-radius: var(--vulcan-radius-md);
     transition:
       border-color var(--vulcan-duration-fast) ease,
@@ -39,7 +39,7 @@
   .input:focus-visible {
     outline: none;
     border-color: var(--vulcan-color-focus-ring);
-    box-shadow: 0 0 0 3px var(--vulcan-color-accent-subtle);
+    box-shadow: 0 0 0 0.1875rem var(--vulcan-color-accent-subtle);
   }
 
   .input:disabled {
@@ -70,7 +70,7 @@
   }
   .invalid:focus-visible {
     border-color: var(--vulcan-color-danger);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--vulcan-color-danger) 20%, transparent);
+    box-shadow: 0 0 0 0.1875rem color-mix(in srgb, var(--vulcan-color-danger) 20%, transparent);
   }
 
   .hint,

@@ -5,7 +5,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--vulcan-space-2);
-    border: 1px solid transparent;
+    border: 0.0625rem solid transparent;
     border-radius: var(--vulcan-radius-md);
     font-family: inherit;
     font-weight: var(--vulcan-weight-medium);
@@ -21,8 +21,8 @@
   }
 
   .button:focus-visible {
-    outline: 2px solid var(--vulcan-color-focus-ring);
-    outline-offset: 2px;
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.125rem;
   }
 
   .button:disabled {
@@ -105,7 +105,7 @@
     margin: auto;
     width: 1em;
     height: 1em;
-    border: 2px solid currentColor;
+    border: 0.125rem solid currentColor;
     border-right-color: transparent;
     border-radius: var(--vulcan-radius-full);
     animation: vulcan-spin 0.7s linear infinite;

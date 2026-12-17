@@ -8,7 +8,7 @@
     border-radius: var(--vulcan-radius-full);
     color: var(--vulcan-color-accent);
     background: var(--vulcan-color-accent-subtle);
-    box-shadow: inset 0 0 0 1px var(--vulcan-color-border);
+    box-shadow: inset 0 0 0 0.0625rem var(--vulcan-color-border);
     user-select: none;
   }
 

@@ -1,6 +1,6 @@
 export default function Page() {
   return (
-    <main style={{ maxWidth: 720, margin: "0 auto", padding: "48px 24px" }}>
+    <main className="page">
       <h1>Contact</h1>
       <p style={{ color: "var(--vulcan-color-fg-muted)" }}>
         Page de démonstration pour la navigation.

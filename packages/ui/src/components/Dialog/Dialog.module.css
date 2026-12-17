@@ -21,7 +21,7 @@
     padding: var(--vulcan-space-6);
     color: var(--vulcan-color-fg);
     background: var(--vulcan-color-bg);
-    border: 1px solid var(--vulcan-color-border);
+    border: 0.0625rem solid var(--vulcan-color-border);
     border-radius: var(--vulcan-radius-lg);
     box-shadow: var(--vulcan-shadow-lg);
     transform: translate(-50%, -50%);
@@ -94,8 +94,8 @@
     background: var(--vulcan-color-bg-muted);
   }
   .close:focus-visible {
-    outline: 2px solid var(--vulcan-color-focus-ring);
-    outline-offset: 2px;
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.125rem;
   }
 
   @keyframes vulcan-fade-in {

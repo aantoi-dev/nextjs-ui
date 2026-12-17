@@ -1,7 +1,7 @@
 @layer vulcan.components {
   .trigger {
     display: inline-flex;
-    padding: 2px;
+    padding: 0.125rem;
     background: transparent;
     border: 0;
     border-radius: var(--vulcan-radius-full);
@@ -9,14 +9,14 @@
     transition: box-shadow var(--vulcan-duration-fast) ease;
   }
   .trigger:hover {
-    box-shadow: 0 0 0 2px var(--vulcan-color-border-strong);
+    box-shadow: 0 0 0 0.125rem var(--vulcan-color-border-strong);
   }
   .trigger:focus-visible {
-    outline: 2px solid var(--vulcan-color-focus-ring);
-    outline-offset: 2px;
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.125rem;
   }
   .trigger[data-state="open"] {
-    box-shadow: 0 0 0 2px var(--vulcan-color-accent);
+    box-shadow: 0 0 0 0.125rem var(--vulcan-color-accent);
   }
 
   .content {
@@ -28,7 +28,7 @@
     padding: var(--vulcan-space-1);
     color: var(--vulcan-color-fg);
     background: var(--vulcan-color-bg-elevated);
-    border: 1px solid var(--vulcan-color-border);
+    border: 0.0625rem solid var(--vulcan-color-border);
     border-radius: var(--vulcan-radius-lg);
     box-shadow: var(--vulcan-shadow-lg);
     transform-origin: var(--radix-dropdown-menu-content-transform-origin);
@@ -62,7 +62,7 @@
   }
 
   .separator {
-    height: 1px;
+    height: 0.0625rem;
     margin: var(--vulcan-space-1) calc(-1 * var(--vulcan-space-1));
     background: var(--vulcan-color-border);
   }

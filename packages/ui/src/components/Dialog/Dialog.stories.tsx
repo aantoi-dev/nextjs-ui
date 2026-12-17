@@ -19,7 +19,7 @@ const meta = {
       </DialogTrigger>
       <DialogContent {...args}>
         <Input label="Email" placeholder="nom@exemple.fr" />
-        <DialogFooter style={{ marginTop: 24 }}>
+        <DialogFooter style={{ marginTop: "1.5rem" }}>
           <DialogClose asChild>
             <Button variant="secondary">Annuler</Button>
           </DialogClose>
