@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@obsidian/ui";
+import { Button } from "@vulcan/ui";
 
 export function ThemeToggle() {
   return (

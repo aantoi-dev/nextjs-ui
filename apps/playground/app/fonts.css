@@ -1,0 +1,7 @@
+/* Point the @vulcan/ui font tokens at the families loaded by next/font (see fonts.ts).
+   :root:root outranks the library's :root tokens whatever the stylesheet order. */
+:root:root {
+  --vulcan-font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --vulcan-font-heading: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --vulcan-font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}

@@ -1,7 +1,7 @@
 // Lays out the CDN tree and, if configured, uploads it with rclone (works with S3, R2,
 // OVH, GCS, Azure, SFTP, FTP… — any rclone backend).
 //
-//   cdn/<CDN_BASE_PATH>/<version>/{obsidian-ui-<version>.tgz, styles.css, tokens.css, manifest.json}
+//   cdn/<CDN_BASE_PATH>/<version>/{vulcan-ui-<version>.tgz, styles.css, tokens.css, manifest.json}
 //   cdn/<CDN_BASE_PATH>/latest/...   (same files, short cache)
 //
 // Env:

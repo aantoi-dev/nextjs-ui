@@ -6,7 +6,7 @@ import {
   DialogContent,
   DialogFooter,
   DialogTrigger,
-} from "@obsidian/ui";
+} from "@vulcan/ui";
 import { SignupForm } from "./signup-form";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -16,9 +16,22 @@ export default function Page() {
       style={{ maxWidth: 720, margin: "0 auto", padding: "48px 24px", display: "grid", gap: 40 }}
     >
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <h1 style={{ margin: 0 }}>@obsidian/ui</h1>
+        <h1 style={{ margin: 0 }}>@vulcan/ui</h1>
         <ThemeToggle />
       </header>
+
+      <section>
+        <h6>Styles globaux</h6>
+        <h2>Typographie</h2>
+        <h3>Titre 3 · Basalte, scorie et pierre ponce</h3>
+        <h4>Titre 4 · Cartographier une éruption</h4>
+        <h5>Titre 5 · Température de surface</h5>
+        <p>
+          Le texte courant reste calme pour laisser la couleur aux actions. Un{" "}
+          <a href="/projets">lien dans le texte</a> se repère sans casser le rythme de la ligne, et
+          le <code>code en ligne</code> garde sa propre texture.
+        </p>
+      </section>
 
       <section>
         <h2>Button (rendu serveur)</h2>

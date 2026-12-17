@@ -1,31 +1,31 @@
-@layer obsidian.components {
+@layer vulcan.components {
   .overlay {
     position: fixed;
     inset: 0;
-    z-index: var(--obs-z-overlay);
-    background: var(--obs-color-overlay);
-    animation: obs-fade-in var(--obs-duration-normal) var(--obs-ease-out);
+    z-index: var(--vulcan-z-overlay);
+    background: var(--vulcan-color-overlay);
+    animation: vulcan-fade-in var(--vulcan-duration-normal) var(--vulcan-ease-out);
   }
 
   .content {
     position: fixed;
     top: 50%;
     left: 50%;
-    z-index: var(--obs-z-modal);
+    z-index: var(--vulcan-z-modal);
     display: flex;
     flex-direction: column;
-    gap: var(--obs-space-4);
-    width: calc(100vw - 2 * var(--obs-space-4));
-    max-height: calc(100vh - 2 * var(--obs-space-8));
+    gap: var(--vulcan-space-4);
+    width: calc(100vw - 2 * var(--vulcan-space-4));
+    max-height: calc(100vh - 2 * var(--vulcan-space-8));
     overflow-y: auto;
-    padding: var(--obs-space-6);
-    color: var(--obs-color-fg);
-    background: var(--obs-color-bg);
-    border: 1px solid var(--obs-color-border);
-    border-radius: var(--obs-radius-lg);
-    box-shadow: var(--obs-shadow-lg);
+    padding: var(--vulcan-space-6);
+    color: var(--vulcan-color-fg);
+    background: var(--vulcan-color-bg);
+    border: 1px solid var(--vulcan-color-border);
+    border-radius: var(--vulcan-radius-lg);
+    box-shadow: var(--vulcan-shadow-lg);
     transform: translate(-50%, -50%);
-    animation: obs-dialog-in var(--obs-duration-normal) var(--obs-ease-out);
+    animation: vulcan-dialog-in var(--vulcan-duration-normal) var(--vulcan-ease-out);
   }
 
   .content:focus {
@@ -45,66 +45,66 @@
   .header {
     display: flex;
     flex-direction: column;
-    gap: var(--obs-space-1);
-    padding-right: var(--obs-space-8);
+    gap: var(--vulcan-space-1);
+    padding-right: var(--vulcan-space-8);
   }
 
   .title {
     margin: 0;
-    font-size: var(--obs-text-lg);
-    font-weight: var(--obs-weight-semibold);
-    line-height: var(--obs-leading-tight);
+    font-size: var(--vulcan-text-lg);
+    font-weight: var(--vulcan-weight-semibold);
+    line-height: var(--vulcan-leading-tight);
   }
 
   .description {
     margin: 0;
-    font-size: var(--obs-text-sm);
-    color: var(--obs-color-fg-muted);
+    font-size: var(--vulcan-text-sm);
+    color: var(--vulcan-color-fg-muted);
   }
 
   .body {
-    font-size: var(--obs-text-sm);
+    font-size: var(--vulcan-text-sm);
   }
 
   .footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: var(--obs-space-2);
+    gap: var(--vulcan-space-2);
   }
 
   .close {
     position: absolute;
-    top: var(--obs-space-4);
-    right: var(--obs-space-4);
+    top: var(--vulcan-space-4);
+    right: var(--vulcan-space-4);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 2rem;
     height: 2rem;
     padding: 0;
-    color: var(--obs-color-fg-muted);
+    color: var(--vulcan-color-fg-muted);
     background: transparent;
     border: 0;
-    border-radius: var(--obs-radius-md);
+    border-radius: var(--vulcan-radius-md);
     cursor: pointer;
   }
   .close:hover {
-    color: var(--obs-color-fg);
-    background: var(--obs-color-bg-muted);
+    color: var(--vulcan-color-fg);
+    background: var(--vulcan-color-bg-muted);
   }
   .close:focus-visible {
-    outline: 2px solid var(--obs-color-focus-ring);
+    outline: 2px solid var(--vulcan-color-focus-ring);
     outline-offset: 2px;
   }
 
-  @keyframes obs-fade-in {
+  @keyframes vulcan-fade-in {
     from {
       opacity: 0;
     }
   }
 
-  @keyframes obs-dialog-in {
+  @keyframes vulcan-dialog-in {
     from {
       opacity: 0;
       transform: translate(-50%, -48%) scale(0.97);

@@ -1,4 +1,4 @@
-# @obsidian/ui
+# @vulcan/ui
 
 React components for **Next.js** applications (App Router). Compatible with React Server Components, styled with CSS Modules, themable through CSS variables.
 
@@ -8,13 +8,13 @@ The package is not published to the npm registry. Install it from one of these s
 
 ```bash
 # From GitHub (release tag, pre-built package)
-npm i github:aantoi-dev/nextjs-ui#v0.1.0
+npm i github:aantoi-dev/nextjs-ui#v0.2.0
 
 # From the CDN
-npm i https://cdn.example.com/ui/0.1.0/obsidian-ui-0.1.0.tgz
+npm i https://cdn.example.com/ui/0.2.0/vulcan-ui-0.2.0.tgz
 
 # From the GitHub Release
-npm i https://github.com/aantoi-dev/nextjs-ui/releases/download/v0.1.0/obsidian-ui-0.1.0.tgz
+npm i https://github.com/aantoi-dev/nextjs-ui/releases/download/v0.2.0/vulcan-ui-0.2.0.tgz
 ```
 
 Peer dependencies: `react` and `react-dom` ^19.
@@ -25,14 +25,14 @@ Import the stylesheet **once**, in the root layout:
 
 ```tsx
 // app/layout.tsx
-import "@obsidian/ui/styles.css";
+import "@vulcan/ui/styles.css";
 ```
 
 Then use the components, including from a Server Component:
 
 ```tsx
 // app/page.tsx (Server Component)
-import { Button, Dialog, DialogContent, DialogTrigger } from "@obsidian/ui";
+import { Button, Dialog, DialogContent, DialogTrigger } from "@vulcan/ui";
 
 export default function Page() {
   return (
@@ -46,26 +46,117 @@ export default function Page() {
 }
 ```
 
-| Component                                                                 | Type   | Notes                                                                                                                 |
-| ------------------------------------------------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------- |
-| `Button`                                                                  | server | `variant`: primary · secondary · ghost · danger, `size`: sm · md · lg, `loading`, `fullWidth`, `startIcon`, `endIcon` |
-| `Input`                                                                   | client | `label`, `hint`, `error` (accessibility handled), `size`                                                              |
-| `Dialog`, `DialogTrigger`, `DialogContent`, `DialogClose`, `DialogFooter` | client | built on Radix UI: focus trap, Escape to close, portal                                                                |
+| Component                                                                 | Type   | Notes                                                                                                                                                                                                      |
+| ------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`                                                                  | server | `variant`: primary · secondary · ghost · danger, `size`: sm · md · lg, `loading`, `fullWidth`, `startIcon`, `endIcon`                                                                                      |
+| `Input`                                                                   | client | `label`, `hint`, `error` (accessibility handled), `size`                                                                                                                                                   |
+| `Dialog`, `DialogTrigger`, `DialogContent`, `DialogClose`, `DialogFooter` | client | built on Radix UI: focus trap, Escape to close, portal                                                                                                                                                     |
+| `Navbar`                                                                  | client | responsive top bar: logo left, links centered, profile right; frosted glass in light mode, basalt with a glowing underline in dark mode; side drawer below 1024px; compact 48px bar on phones in landscape |
+| `UserMenu`                                                                | client | avatar button opening an account menu (name, email, entries, danger action)                                                                                                                                |
+| `Avatar`                                                                  | client | round picture with initials fallback, `size`: sm · md · lg                                                                                                                                                 |
+
+### Navbar with Next.js
+
+The navbar needs the current path to highlight the active link, so wrap it in a small client component:
+
+```tsx
+// app/site-navbar.tsx
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Navbar, UserMenu } from "@vulcan/ui";
+
+export function SiteNavbar() {
+  return (
+    <Navbar
+      logo={<img src="/logo.svg" alt="" />}
+      logoLabel="Home"
+      items={[
+        { label: "Home", href: "/" },
+        { label: "Projects", href: "/projects" },
+      ]}
+      activeHref={usePathname()}
+      linkComponent={Link}
+      profile={
+        <UserMenu
+          user={{ name: "Ada Lovelace", email: "ada@example.com", image: "/ada.png" }}
+          linkComponent={Link}
+          items={[
+            { label: "Profile", href: "/profile" },
+            { label: "Sign out", onSelect: signOut, variant: "danger", separatorBefore: true },
+          ]}
+        />
+      }
+    />
+  );
+}
+```
+
+Render `<SiteNavbar />` at the top of `<body>` in `app/layout.tsx`. Tips:
+
+- Default labels are in French (`Navigation principale`, `Ouvrir le menu`…); override them with `navLabel`, `openMenuLabel`, `closeMenuLabel`, `triggerLabel`.
+- `/projects` is also active on `/projects/42`; set `active` on an item to override.
+- The navbar is sticky and `--vulcan-navbar-height` tall (64px, 48px on phones in landscape). Use it to offset anchors: `html { scroll-padding-top: var(--vulcan-navbar-height); }`.
+- Its look comes from the `--vulcan-navbar-*` theme tokens (background, blur, active link, drawer); override them to restyle it without touching the component.
+- For notched phones in landscape, export `viewport = { viewportFit: "cover" }` from your root layout: the navbar pads itself with the safe-area insets.
 
 No `transpilePackages` is needed: the package ships pre-built ESM.
 
 ## Theming
 
+- Volcanic palette: basalt neutrals (`--vulcan-basalt-*`), a lava accent (`--vulcan-lava-*`) and an ember highlight (`--vulcan-ember-500`).
 - Light by default; dark when `<html data-theme="dark">` is set, or when the OS is in dark mode and `data-theme="light"` is not forced.
-- Every token is a `--obs-*` CSS variable you can override:
+- Every token is a `--vulcan-*` CSS variable you can override:
 
 ```css
 :root {
-  --obs-color-accent: #0d9488;
-  --obs-radius-md: 4px;
+  --vulcan-color-accent: #0d9488;
+  --vulcan-radius-md: 4px;
 }
 ```
 
-- The library's styles live in the `obsidian.base` and `obsidian.components` cascade layers, so your unlayered styles always take precedence.
+- The library's styles live in the `vulcan.base` and `vulcan.components` cascade layers, so your unlayered styles always take precedence.
 
-For non-React pages, `tokens.css` is available on its own: `@obsidian/ui/tokens.css`, or `https://cdn.example.com/ui/<version>/tokens.css`.
+### Global styles and fonts
+
+`styles.css` also styles the page itself, in both themes:
+
+- **Background and text**: `body` gets `--vulcan-color-bg`, `--vulcan-color-fg` and Inter at 16px / 1.6.
+- **Headings**: `h1`–`h5` use Space Grotesk 600 on a fluid scale (48/36/28/22/18px on desktop, `--vulcan-heading-1`…`5`). `h6` is an eyebrow: JetBrains Mono, uppercase, accent color.
+- **Links**: body-colored text on a 2px lava line, with a tinted highlight on hover and a focus ring (`--vulcan-link-*`). Only links without a `class` are styled, so component links stay untouched; add `className="vulcan-link"` to opt a classed link in.
+- **Code**: `code`, `kbd` and `pre` use the mono font on a muted background.
+
+The package ships font **names**, not font files. Load the fonts in your app and point the tokens at them, for example with `next/font`:
+
+```tsx
+// app/fonts.ts
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+
+export const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+export const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-space-grotesk",
+});
+export const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-jetbrains-mono",
+});
+
+// app/layout.tsx: <html className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+```
+
+```css
+/* app/fonts.css, imported after @vulcan/ui/styles.css */
+:root:root {
+  --vulcan-font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --vulcan-font-heading: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --vulcan-font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+```
+
+Without this, the fonts are used if installed on the device, and the system fonts otherwise.
+
+For non-React pages, `tokens.css` is available on its own: `@vulcan/ui/tokens.css`, or `https://cdn.example.com/ui/<version>/tokens.css`.
