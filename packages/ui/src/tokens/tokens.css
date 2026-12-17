@@ -45,10 +45,15 @@
 
   --vulcan-green-500: #2f9e44;
 
-  /* ---- Typography ---- */
+  /* ---- Typography ("Coulée": Space Grotesk headings, Inter text, JetBrains Mono code) ----
+   * The library ships font names only. Load the fonts in your app (e.g. next/font)
+   * and point these tokens at them; system fonts are the fallback. */
   --vulcan-font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --vulcan-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --vulcan-font-heading: "Space Grotesk", var(--vulcan-font-sans);
+  --vulcan-font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --vulcan-text-xs: 0.75rem;
   --vulcan-text-sm: 0.875rem;
   --vulcan-text-md: 1rem;
@@ -56,9 +61,22 @@
   --vulcan-text-xl: 1.25rem;
   --vulcan-leading-tight: 1.25;
   --vulcan-leading-normal: 1.5;
+  --vulcan-leading-body: 1.6;
   --vulcan-weight-regular: 400;
   --vulcan-weight-medium: 500;
   --vulcan-weight-semibold: 600;
+
+  /* Heading scale: fluid between phone and desktop, desktop sizes 48/36/28/22/18/12 px */
+  --vulcan-heading-1: clamp(2.25rem, 1.9rem + 1.6vw, 3rem);
+  --vulcan-heading-2: clamp(1.75rem, 1.5rem + 1.1vw, 2.25rem);
+  --vulcan-heading-3: clamp(1.5rem, 1.38rem + 0.5vw, 1.75rem);
+  --vulcan-heading-4: 1.375rem;
+  --vulcan-heading-5: 1.125rem;
+  --vulcan-heading-6: 0.75rem;
+  --vulcan-heading-weight: 600;
+  --vulcan-heading-tracking: -0.02em;
+  /* h6 is an eyebrow: mono, uppercase, accent */
+  --vulcan-eyebrow-tracking: 0.12em;
 
   /* ---- Spacing (4px grid) ---- */
   --vulcan-space-0: 0;
@@ -120,6 +138,19 @@
 
   --vulcan-color-focus-ring: var(--vulcan-lava-600);
   --vulcan-color-overlay: rgb(18 16 14 / 0.5);
+
+  /* Links (both themes follow the semantic colors): body-colored text on a 2px lava line,
+     tinted highlight on hover */
+  --vulcan-link-fg: var(--vulcan-color-fg);
+  --vulcan-link-weight: var(--vulcan-weight-medium);
+  --vulcan-link-line: var(--vulcan-color-accent);
+  --vulcan-link-line-thickness: 2px;
+  --vulcan-link-hover-fg: var(--vulcan-color-accent);
+  --vulcan-link-hover-bg: var(--vulcan-color-accent-subtle);
+
+  /* Inline code and text selection */
+  --vulcan-code-bg: var(--vulcan-color-bg-muted);
+  --vulcan-selection-bg: color-mix(in srgb, var(--vulcan-color-accent) 28%, transparent);
 
   --vulcan-shadow-sm: 0 1px 2px rgb(28 25 23 / 0.06);
   --vulcan-shadow-lg: 0 12px 32px rgb(28 25 23 / 0.16), 0 2px 6px rgb(28 25 23 / 0.06);

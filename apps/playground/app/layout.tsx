@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@vulcan/ui/styles.css";
+import "./fonts.css";
+import { fontVariables } from "./fonts";
 import { SiteNavbar } from "./site-navbar";
 
 export const metadata: Metadata = {
@@ -16,7 +18,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" className={fontVariables}>
       <body>
         <SiteNavbar />
         {children}

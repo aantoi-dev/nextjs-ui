@@ -118,4 +118,45 @@ No `transpilePackages` is needed: the package ships pre-built ESM.
 
 - The library's styles live in the `vulcan.base` and `vulcan.components` cascade layers, so your unlayered styles always take precedence.
 
+### Global styles and fonts
+
+`styles.css` also styles the page itself, in both themes:
+
+- **Background and text**: `body` gets `--vulcan-color-bg`, `--vulcan-color-fg` and Inter at 16px / 1.6.
+- **Headings**: `h1`–`h5` use Space Grotesk 600 on a fluid scale (48/36/28/22/18px on desktop, `--vulcan-heading-1`…`5`). `h6` is an eyebrow: JetBrains Mono, uppercase, accent color.
+- **Links**: body-colored text on a 2px lava line, with a tinted highlight on hover and a focus ring (`--vulcan-link-*`). Only links without a `class` are styled, so component links stay untouched; add `className="vulcan-link"` to opt a classed link in.
+- **Code**: `code`, `kbd` and `pre` use the mono font on a muted background.
+
+The package ships font **names**, not font files. Load the fonts in your app and point the tokens at them, for example with `next/font`:
+
+```tsx
+// app/fonts.ts
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+
+export const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+export const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-space-grotesk",
+});
+export const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-jetbrains-mono",
+});
+
+// app/layout.tsx: <html className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
+```
+
+```css
+/* app/fonts.css, imported after @vulcan/ui/styles.css */
+:root:root {
+  --vulcan-font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --vulcan-font-heading: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --vulcan-font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+```
+
+Without this, the fonts are used if installed on the device, and the system fonts otherwise.
+
 For non-React pages, `tokens.css` is available on its own: `@vulcan/ui/tokens.css`, or `https://cdn.example.com/ui/<version>/tokens.css`.
