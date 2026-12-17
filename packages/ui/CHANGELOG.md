@@ -1,5 +1,12 @@
 # @vulcan/ui
 
+## 0.2.1
+
+### Patch Changes
+
+- b47f80e: The Navbar content now spans the full page width: `--vulcan-navbar-max-width` defaults to `none` instead of `80rem`. Set it back to a length (e.g. `80rem`) to keep a centered bar.
+- b47f80e: All theme and component sizes are now in `rem` instead of `px` (radii, borders, focus rings, shadows, blurs, icons and the landscape media query), so the whole UI scales with the user's browser font size. At the default 16px font size nothing changes visually.
+
 ## 0.2.0
 
 ### Minor Changes
