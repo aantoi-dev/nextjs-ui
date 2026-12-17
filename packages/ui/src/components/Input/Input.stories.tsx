@@ -6,7 +6,7 @@ const meta = {
   component: Input,
   args: { label: "Adresse email", placeholder: "nom@exemple.fr" },
   argTypes: { size: { control: "inline-radio", options: ["sm", "md", "lg"] } },
-  decorators: [(Story) => <div style={{ maxWidth: 360 }}>{Story()}</div>],
+  decorators: [(Story) => <div style={{ maxWidth: "22.5rem" }}>{Story()}</div>],
 } satisfies Meta<typeof Input>;
 
 export default meta;

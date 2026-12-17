@@ -14,7 +14,7 @@ const items: NavbarItem[] = [
 function Logo() {
   return (
     <>
-      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+      <svg width="1.75rem" height="1.75rem" viewBox="0 0 28 28" aria-hidden="true">
         <path d="M2 25 11 10h6l9 15z" fill="currentColor" />
         <path d="M11 10h6l-1.2 2.4h-3.6z" fill="var(--vulcan-color-accent)" />
         <path

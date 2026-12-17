@@ -97,7 +97,7 @@
     text-decoration-thickness: var(--vulcan-link-line-thickness);
     text-underline-offset: 0.3em;
     text-decoration-skip-ink: none;
-    border-radius: 2px 2px 0 0;
+    border-radius: 0.125rem 0.125rem 0 0;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
     transition:
@@ -113,8 +113,8 @@
 
   a:not([class]):focus-visible,
   a.vulcan-link:focus-visible {
-    outline: 2px solid var(--vulcan-color-focus-ring);
-    outline-offset: 3px;
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.1875rem;
     border-radius: var(--vulcan-radius-sm);
   }
 
@@ -138,7 +138,7 @@
     margin-block: 0 1em;
     padding: var(--vulcan-space-4);
     overflow-x: auto;
-    border: 1px solid var(--vulcan-color-border);
+    border: 0.0625rem solid var(--vulcan-color-border);
     border-radius: var(--vulcan-radius-md);
     background: var(--vulcan-color-bg-subtle);
     line-height: var(--vulcan-leading-normal);
@@ -148,7 +148,7 @@
     height: 0;
     margin-block: var(--vulcan-space-8);
     border: 0;
-    border-top: 1px solid var(--vulcan-color-border);
+    border-top: 0.0625rem solid var(--vulcan-color-border);
   }
 
   @media (prefers-reduced-motion: reduce) {

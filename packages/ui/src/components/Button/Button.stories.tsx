@@ -23,9 +23,9 @@ export const Disabled: Story = { args: { disabled: true } };
 
 export const AllVariants: Story = {
   render: () => (
-    <div style={{ display: "grid", gap: 16 }}>
+    <div style={{ display: "grid", gap: "1rem" }}>
       {(["sm", "md", "lg"] as const).map((size) => (
-        <div key={size} style={{ display: "flex", gap: 12, alignItems: "center" }}>
+        <div key={size} style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
           {(["primary", "secondary", "ghost", "danger"] as const).map((variant) => (
             <Button key={variant} variant={variant} size={size}>
               {variant} {size}

@@ -78,7 +78,7 @@
   /* h6 is an eyebrow: mono, uppercase, accent */
   --vulcan-eyebrow-tracking: 0.12em;
 
-  /* ---- Spacing (4px grid) ---- */
+  /* ---- Spacing (0.25rem grid) ---- */
   --vulcan-space-0: 0;
   --vulcan-space-1: 0.25rem;
   --vulcan-space-2: 0.5rem;
@@ -91,11 +91,11 @@
   --vulcan-space-12: 3rem;
 
   /* ---- Radius ---- */
-  --vulcan-radius-sm: 4px;
-  --vulcan-radius-md: 8px;
-  --vulcan-radius-lg: 12px;
-  --vulcan-radius-xl: 16px;
-  --vulcan-radius-full: 9999px;
+  --vulcan-radius-sm: 0.25rem;
+  --vulcan-radius-md: 0.5rem;
+  --vulcan-radius-lg: 0.75rem;
+  --vulcan-radius-xl: 1rem;
+  --vulcan-radius-full: 999rem;
 
   /* ---- Motion ---- */
   --vulcan-duration-fast: 120ms;
@@ -110,7 +110,8 @@
 
   /* ---- Navbar: size ---- */
   --vulcan-navbar-bar-height: 4rem;
-  --vulcan-navbar-max-width: 80rem;
+  /* Width of the bar's content: full width by default; set a length (e.g. 80rem) to center it */
+  --vulcan-navbar-max-width: none;
   /* Space the sticky bar takes. Reuse it, e.g. html { scroll-padding-top: var(--vulcan-navbar-height); } */
   --vulcan-navbar-height: var(--vulcan-navbar-bar-height);
 
@@ -144,7 +145,7 @@
   --vulcan-link-fg: var(--vulcan-color-fg);
   --vulcan-link-weight: var(--vulcan-weight-medium);
   --vulcan-link-line: var(--vulcan-color-accent);
-  --vulcan-link-line-thickness: 2px;
+  --vulcan-link-line-thickness: 0.125rem;
   --vulcan-link-hover-fg: var(--vulcan-color-accent);
   --vulcan-link-hover-bg: var(--vulcan-color-accent-subtle);
 
@@ -152,12 +153,12 @@
   --vulcan-code-bg: var(--vulcan-color-bg-muted);
   --vulcan-selection-bg: color-mix(in srgb, var(--vulcan-color-accent) 28%, transparent);
 
-  --vulcan-shadow-sm: 0 1px 2px rgb(28 25 23 / 0.06);
-  --vulcan-shadow-lg: 0 12px 32px rgb(28 25 23 / 0.16), 0 2px 6px rgb(28 25 23 / 0.06);
+  --vulcan-shadow-sm: 0 0.0625rem 0.125rem rgb(28 25 23 / 0.06);
+  --vulcan-shadow-lg: 0 0.75rem 2rem rgb(28 25 23 / 0.16), 0 0.125rem 0.375rem rgb(28 25 23 / 0.06);
 
   /* ---- Navbar: light look = frosted glass bar, active link in a tinted pill ---- */
   --vulcan-navbar-bg: color-mix(in srgb, var(--vulcan-color-bg) 62%, transparent);
-  --vulcan-navbar-backdrop: blur(18px) saturate(1.6);
+  --vulcan-navbar-backdrop: blur(1.125rem) saturate(1.6);
   --vulcan-navbar-border: rgb(28 25 23 / 0.08);
   --vulcan-navbar-link-height: 2.25rem;
   --vulcan-navbar-link-radius: var(--vulcan-radius-full);
@@ -167,9 +168,9 @@
   --vulcan-navbar-underline: 0;
   --vulcan-navbar-underline-glow: none;
   --vulcan-navbar-overlay: rgb(18 16 14 / 0.28);
-  --vulcan-navbar-overlay-backdrop: blur(3px);
+  --vulcan-navbar-overlay-backdrop: blur(0.1875rem);
   --vulcan-navbar-drawer-bg: color-mix(in srgb, var(--vulcan-color-bg-elevated) 80%, transparent);
-  --vulcan-navbar-drawer-backdrop: blur(24px) saturate(1.6);
+  --vulcan-navbar-drawer-backdrop: blur(1.5rem) saturate(1.6);
   --vulcan-navbar-drawer-border: var(--vulcan-navbar-border);
   --vulcan-navbar-drawer-item-inset: var(--vulcan-space-3);
   --vulcan-navbar-drawer-item-radius: var(--vulcan-radius-lg);
@@ -181,7 +182,7 @@
 }
 
 /* Phones in landscape: reclaim vertical space */
-@media (orientation: landscape) and (max-height: 500px) {
+@media (orientation: landscape) and (max-height: 31.25rem) {
   :root {
     --vulcan-navbar-bar-height: 3rem;
   }
@@ -211,8 +212,8 @@
   --vulcan-color-focus-ring: var(--vulcan-lava-400);
   --vulcan-color-overlay: rgb(0 0 0 / 0.65);
 
-  --vulcan-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --vulcan-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3);
+  --vulcan-shadow-sm: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.4);
+  --vulcan-shadow-lg: 0 0.75rem 2rem rgb(0 0 0 / 0.55), 0 0.125rem 0.375rem rgb(0 0 0 / 0.3);
 
   /* Navbar: dark look = basalt bar, white active link with a glowing lava underline */
   --vulcan-navbar-bg: var(--vulcan-color-bg);
@@ -224,7 +225,7 @@
   --vulcan-navbar-active-fg: var(--vulcan-basalt-0);
   --vulcan-navbar-active-bg: transparent;
   --vulcan-navbar-underline: 1;
-  --vulcan-navbar-underline-glow: 0 0 12px 1px var(--vulcan-color-accent);
+  --vulcan-navbar-underline-glow: 0 0 0.75rem 0.0625rem var(--vulcan-color-accent);
   --vulcan-navbar-overlay: var(--vulcan-color-overlay);
   --vulcan-navbar-overlay-backdrop: none;
   --vulcan-navbar-drawer-bg: var(--vulcan-color-bg);
@@ -263,8 +264,8 @@
     --vulcan-color-focus-ring: var(--vulcan-lava-400);
     --vulcan-color-overlay: rgb(0 0 0 / 0.65);
 
-    --vulcan-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-    --vulcan-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3);
+    --vulcan-shadow-sm: 0 0.0625rem 0.125rem rgb(0 0 0 / 0.4);
+    --vulcan-shadow-lg: 0 0.75rem 2rem rgb(0 0 0 / 0.55), 0 0.125rem 0.375rem rgb(0 0 0 / 0.3);
 
     --vulcan-navbar-bg: var(--vulcan-color-bg);
     --vulcan-navbar-backdrop: none;
@@ -275,7 +276,7 @@
     --vulcan-navbar-active-fg: var(--vulcan-basalt-0);
     --vulcan-navbar-active-bg: transparent;
     --vulcan-navbar-underline: 1;
-    --vulcan-navbar-underline-glow: 0 0 12px 1px var(--vulcan-color-accent);
+    --vulcan-navbar-underline-glow: 0 0 0.75rem 0.0625rem var(--vulcan-color-accent);
     --vulcan-navbar-overlay: var(--vulcan-color-overlay);
     --vulcan-navbar-overlay-backdrop: none;
     --vulcan-navbar-drawer-bg: var(--vulcan-color-bg);
