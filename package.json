@@ -1,5 +1,5 @@
 {
-  "name": "obsidian-ui-monorepo",
+  "name": "vulcan-ui-monorepo",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -7,12 +7,12 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build -w @obsidian/ui",
-    "test": "npm run test -w @obsidian/ui",
-    "typecheck": "npm run typecheck -w @obsidian/ui",
+    "build": "npm run build -w @vulcan/ui",
+    "test": "npm run test -w @vulcan/ui",
+    "typecheck": "npm run typecheck -w @vulcan/ui",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "storybook": "npm run storybook -w @obsidian/ui",
+    "storybook": "npm run storybook -w @vulcan/ui",
     "playground": "npm run build && npm run dev -w playground",
     "playground:build": "npm run build -w playground",
     "changeset": "changeset",

@@ -19,7 +19,7 @@ function preserveDirectives(): Plugin {
     /^\s*(?:\/\/[^\n]*\n\s*|\/\*[\s\S]*?\*\/\s*)*(["'])(use client|use server)\1;?/;
 
   return {
-    name: "obsidian:preserve-directives",
+    name: "vulcan:preserve-directives",
     enforce: "pre",
     transform(code, id) {
       const match = DIRECTIVE_RE.exec(code);
@@ -38,7 +38,7 @@ function preserveDirectives(): Plugin {
 /** Ships the raw design tokens as a standalone stylesheet (also served by the CDN). */
 function emitTokensCss(): Plugin {
   return {
-    name: "obsidian:emit-tokens",
+    name: "vulcan:emit-tokens",
     apply: "build",
     generateBundle() {
       this.emitFile({
@@ -54,7 +54,7 @@ function emitTokensCss(): Plugin {
 function injectGlobalStyles(): Plugin {
   const entry = resolve(import.meta.dirname, "src/index.ts").replace(/\\/g, "/");
   return {
-    name: "obsidian:inject-global-styles",
+    name: "vulcan:inject-global-styles",
     apply: "build",
     transform(code, id) {
       if (id.replace(/\\/g, "/") !== entry) return null;
@@ -73,7 +73,7 @@ export default defineConfig({
   css: {
     modules: {
       // Stable, readable, collision-safe class names for consumers' devtools.
-      generateScopedName: "obs-[name]__[local]__[hash:base64:5]",
+      generateScopedName: "vulcan-[name]__[local]__[hash:base64:5]",
     },
   },
   build: {

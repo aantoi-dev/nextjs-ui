@@ -48,10 +48,12 @@ export interface NavbarProps extends Omit<ComponentPropsWithRef<"header">, "chil
 
 /**
  * Responsive top navigation bar: logo left, section links centered, profile right.
+ * Its look follows the theme (--vulcan-navbar-* tokens): frosted glass with a tinted pill
+ * on the active link in light mode, basalt with a glowing lava underline in dark mode.
  *
- * - ≥ 1024px: links inline, active link underlined.
+ * - ≥ 1024px: links inline.
  * - < 1024px (phones, tablets portrait, phones in landscape): hamburger + left drawer.
- * - Phones in landscape get a compact 48px bar (see --obs-navbar-height).
+ * - Bar 64px tall; compact 48px on phones in landscape (see --vulcan-navbar-bar-height).
  */
 export function Navbar({
   logo,

@@ -6,7 +6,7 @@ import {
   DialogContent,
   DialogFooter,
   DialogTrigger,
-} from "@obsidian/ui";
+} from "@vulcan/ui";
 import { SignupForm } from "./signup-form";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -16,7 +16,7 @@ export default function Page() {
       style={{ maxWidth: 720, margin: "0 auto", padding: "48px 24px", display: "grid", gap: 40 }}
     >
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <h1 style={{ margin: 0 }}>@obsidian/ui</h1>
+        <h1 style={{ margin: 0 }}>@vulcan/ui</h1>
         <ThemeToggle />
       </header>
 

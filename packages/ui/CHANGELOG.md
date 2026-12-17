@@ -1,4 +1,4 @@
-# @obsidian/ui
+# @vulcan/ui
 
 ## 0.1.1
 

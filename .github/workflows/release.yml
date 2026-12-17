@@ -102,8 +102,8 @@ jobs:
           git -C ../release-wt rm -rf --quiet . || true
           cp -r release/package/. ../release-wt/
           git -C ../release-wt add -A
-          git -C ../release-wt commit -m "release: @obsidian/ui v$VERSION" -m "Built from $GITHUB_SHA"
-          git -C ../release-wt tag -a "v$VERSION" -m "@obsidian/ui v$VERSION"
+          git -C ../release-wt commit -m "release: @vulcan/ui v$VERSION" -m "Built from $GITHUB_SHA"
+          git -C ../release-wt tag -a "v$VERSION" -m "@vulcan/ui v$VERSION"
           git -C ../release-wt push origin release "v$VERSION"
 
       - name: Create GitHub Release
@@ -120,7 +120,7 @@ jobs:
             const m = log.match(new RegExp("## " + v.replace(/\./g, "\\.") + "\\n([\\s\\S]*?)(?=\\n## |$)"));
             console.log((m ? m[1].trim() : "") + "\n\n```bash\nnpm i github:" + process.env.GITHUB_REPOSITORY + "#v" + v + "\n```");
           ')
-          gh release create "v$VERSION" "$TARBALL" --title "@obsidian/ui v$VERSION" --notes "$NOTES" --verify-tag
+          gh release create "v$VERSION" "$TARBALL" --title "@vulcan/ui v$VERSION" --notes "$NOTES" --verify-tag
 
       - name: Install rclone
         if: steps.check.outputs.skip == 'false' && vars.CDN_RCLONE_REMOTE != ''

@@ -1,27 +1,27 @@
-@layer obsidian.components {
+@layer vulcan.components {
   .button {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--obs-space-2);
+    gap: var(--vulcan-space-2);
     border: 1px solid transparent;
-    border-radius: var(--obs-radius-md);
+    border-radius: var(--vulcan-radius-md);
     font-family: inherit;
-    font-weight: var(--obs-weight-medium);
-    line-height: var(--obs-leading-tight);
+    font-weight: var(--vulcan-weight-medium);
+    line-height: var(--vulcan-leading-tight);
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
     transition:
-      background-color var(--obs-duration-fast) ease,
-      border-color var(--obs-duration-fast) ease,
-      color var(--obs-duration-fast) ease,
-      box-shadow var(--obs-duration-fast) ease;
+      background-color var(--vulcan-duration-fast) ease,
+      border-color var(--vulcan-duration-fast) ease,
+      color var(--vulcan-duration-fast) ease,
+      box-shadow var(--vulcan-duration-fast) ease;
   }
 
   .button:focus-visible {
-    outline: 2px solid var(--obs-color-focus-ring);
+    outline: 2px solid var(--vulcan-color-focus-ring);
     outline-offset: 2px;
   }
 
@@ -33,55 +33,55 @@
   /* Sizes */
   .sm {
     height: 2rem;
-    padding: 0 var(--obs-space-3);
-    font-size: var(--obs-text-sm);
+    padding: 0 var(--vulcan-space-3);
+    font-size: var(--vulcan-text-sm);
   }
   .md {
     height: 2.5rem;
-    padding: 0 var(--obs-space-4);
-    font-size: var(--obs-text-sm);
+    padding: 0 var(--vulcan-space-4);
+    font-size: var(--vulcan-text-sm);
   }
   .lg {
     height: 3rem;
-    padding: 0 var(--obs-space-6);
-    font-size: var(--obs-text-md);
+    padding: 0 var(--vulcan-space-6);
+    font-size: var(--vulcan-text-md);
   }
 
   /* Variants */
   .primary {
-    background: var(--obs-color-accent);
-    color: var(--obs-color-accent-fg);
-    box-shadow: var(--obs-shadow-sm);
+    background: var(--vulcan-color-accent);
+    color: var(--vulcan-color-accent-fg);
+    box-shadow: var(--vulcan-shadow-sm);
   }
   .primary:hover:not(:disabled) {
-    background: var(--obs-color-accent-hover);
+    background: var(--vulcan-color-accent-hover);
   }
 
   .secondary {
-    background: var(--obs-color-bg);
-    color: var(--obs-color-fg);
-    border-color: var(--obs-color-border-strong);
-    box-shadow: var(--obs-shadow-sm);
+    background: var(--vulcan-color-bg);
+    color: var(--vulcan-color-fg);
+    border-color: var(--vulcan-color-border-strong);
+    box-shadow: var(--vulcan-shadow-sm);
   }
   .secondary:hover:not(:disabled) {
-    background: var(--obs-color-bg-muted);
+    background: var(--vulcan-color-bg-muted);
   }
 
   .ghost {
     background: transparent;
-    color: var(--obs-color-fg);
+    color: var(--vulcan-color-fg);
   }
   .ghost:hover:not(:disabled) {
-    background: var(--obs-color-bg-muted);
+    background: var(--vulcan-color-bg-muted);
   }
 
   .danger {
-    background: var(--obs-color-danger);
-    color: var(--obs-color-danger-fg);
-    box-shadow: var(--obs-shadow-sm);
+    background: var(--vulcan-color-danger);
+    color: var(--vulcan-color-danger-fg);
+    box-shadow: var(--vulcan-shadow-sm);
   }
   .danger:hover:not(:disabled) {
-    background: var(--obs-color-danger-hover);
+    background: var(--vulcan-color-danger-hover);
   }
 
   .fullWidth {
@@ -107,11 +107,11 @@
     height: 1em;
     border: 2px solid currentColor;
     border-right-color: transparent;
-    border-radius: var(--obs-radius-full);
-    animation: obs-spin 0.7s linear infinite;
+    border-radius: var(--vulcan-radius-full);
+    animation: vulcan-spin 0.7s linear infinite;
   }
 
-  @keyframes obs-spin {
+  @keyframes vulcan-spin {
     to {
       transform: rotate(360deg);
     }

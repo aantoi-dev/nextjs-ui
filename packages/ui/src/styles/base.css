@@ -2,7 +2,7 @@
  * Minimal, opt-out-friendly base layer. Wrapped in a cascade layer so any
  * unlayered app style wins without specificity fights.
  */
-@layer obsidian.base {
+@layer vulcan.base {
   *,
   *::before,
   *::after {
@@ -11,11 +11,11 @@
 
   body {
     margin: 0;
-    font-family: var(--obs-font-sans);
-    font-size: var(--obs-text-md);
-    line-height: var(--obs-leading-normal);
-    color: var(--obs-color-fg);
-    background: var(--obs-color-bg);
+    font-family: var(--vulcan-font-sans);
+    font-size: var(--vulcan-text-md);
+    line-height: var(--vulcan-leading-normal);
+    color: var(--vulcan-color-fg);
+    background: var(--vulcan-color-bg);
     -webkit-font-smoothing: antialiased;
   }
 

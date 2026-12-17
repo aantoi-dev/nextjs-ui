@@ -1,87 +1,87 @@
-@layer obsidian.components {
+@layer vulcan.components {
   .field {
     display: flex;
     flex-direction: column;
-    gap: var(--obs-space-1);
+    gap: var(--vulcan-space-1);
   }
 
   .label {
-    font-size: var(--obs-text-sm);
-    font-weight: var(--obs-weight-medium);
-    color: var(--obs-color-fg);
+    font-size: var(--vulcan-text-sm);
+    font-weight: var(--vulcan-weight-medium);
+    color: var(--vulcan-color-fg);
   }
 
   .required {
     margin-left: 0.125rem;
-    color: var(--obs-color-danger);
+    color: var(--vulcan-color-danger);
   }
 
   .input {
     width: 100%;
     font-family: inherit;
-    color: var(--obs-color-fg);
-    background: var(--obs-color-bg);
-    border: 1px solid var(--obs-color-border-strong);
-    border-radius: var(--obs-radius-md);
+    color: var(--vulcan-color-fg);
+    background: var(--vulcan-color-bg);
+    border: 1px solid var(--vulcan-color-border-strong);
+    border-radius: var(--vulcan-radius-md);
     transition:
-      border-color var(--obs-duration-fast) ease,
-      box-shadow var(--obs-duration-fast) ease;
+      border-color var(--vulcan-duration-fast) ease,
+      box-shadow var(--vulcan-duration-fast) ease;
   }
 
   .input::placeholder {
-    color: var(--obs-color-fg-subtle);
+    color: var(--vulcan-color-fg-subtle);
   }
 
   .input:hover:not(:disabled) {
-    border-color: var(--obs-color-fg-subtle);
+    border-color: var(--vulcan-color-fg-subtle);
   }
 
   .input:focus-visible {
     outline: none;
-    border-color: var(--obs-color-focus-ring);
-    box-shadow: 0 0 0 3px var(--obs-color-accent-subtle);
+    border-color: var(--vulcan-color-focus-ring);
+    box-shadow: 0 0 0 3px var(--vulcan-color-accent-subtle);
   }
 
   .input:disabled {
     cursor: not-allowed;
     opacity: 0.55;
-    background: var(--obs-color-bg-subtle);
+    background: var(--vulcan-color-bg-subtle);
   }
 
   .sm {
     height: 2rem;
-    padding: 0 var(--obs-space-2);
-    font-size: var(--obs-text-sm);
+    padding: 0 var(--vulcan-space-2);
+    font-size: var(--vulcan-text-sm);
   }
   .md {
     height: 2.5rem;
-    padding: 0 var(--obs-space-3);
-    font-size: var(--obs-text-sm);
+    padding: 0 var(--vulcan-space-3);
+    font-size: var(--vulcan-text-sm);
   }
   .lg {
     height: 3rem;
-    padding: 0 var(--obs-space-4);
-    font-size: var(--obs-text-md);
+    padding: 0 var(--vulcan-space-4);
+    font-size: var(--vulcan-text-md);
   }
 
   .invalid,
   .invalid:hover:not(:disabled) {
-    border-color: var(--obs-color-danger);
+    border-color: var(--vulcan-color-danger);
   }
   .invalid:focus-visible {
-    border-color: var(--obs-color-danger);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--obs-color-danger) 20%, transparent);
+    border-color: var(--vulcan-color-danger);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--vulcan-color-danger) 20%, transparent);
   }
 
   .hint,
   .error {
     margin: 0;
-    font-size: var(--obs-text-xs);
+    font-size: var(--vulcan-text-xs);
   }
   .hint {
-    color: var(--obs-color-fg-muted);
+    color: var(--vulcan-color-fg-muted);
   }
   .error {
-    color: var(--obs-color-danger);
+    color: var(--vulcan-color-danger);
   }
 }

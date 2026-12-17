@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import "@obsidian/ui/styles.css";
+import "@vulcan/ui/styles.css";
 import { SiteNavbar } from "./site-navbar";
 
 export const metadata: Metadata = {
-  title: "@obsidian/ui — playground",
+  title: "@vulcan/ui — playground",
 };
 
 // viewport-fit=cover lets the navbar handle notches via safe-area insets (landscape phones).

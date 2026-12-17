@@ -1,7 +1,9 @@
 /*
- * @obsidian/ui — design tokens
- * Every token is a CSS custom property prefixed with --obs-.
+ * @vulcan/ui — design tokens (volcanic theme)
+ * Every token is a CSS custom property prefixed with --vulcan-.
  * Override any of them in your app (e.g. on :root) to re-theme the library.
+ *
+ * Palette: basalt (warm stone neutrals) + lava (orange accent) + ember (gold highlight).
  *
  * Theming:
  *   - light by default
@@ -11,108 +13,138 @@
 
 :root {
   /* ---- Primitive palette ---- */
-  --obs-gray-0: #ffffff;
-  --obs-gray-50: #f7f7f8;
-  --obs-gray-100: #eeeef0;
-  --obs-gray-200: #dcdce0;
-  --obs-gray-300: #c2c2c9;
-  --obs-gray-400: #9a9aa5;
-  --obs-gray-500: #72727e;
-  --obs-gray-600: #55555f;
-  --obs-gray-700: #3d3d45;
-  --obs-gray-800: #27272d;
-  --obs-gray-900: #18181c;
-  --obs-gray-950: #0e0e11;
+  --vulcan-basalt-0: #ffffff;
+  --vulcan-basalt-25: #fbfaf9;
+  --vulcan-basalt-50: #f3f0ed;
+  --vulcan-basalt-100: #e9e4df;
+  --vulcan-basalt-200: #e2dcd6;
+  --vulcan-basalt-300: #d0c8c0;
+  --vulcan-basalt-400: #a8a29e;
+  --vulcan-basalt-500: #78716c;
+  --vulcan-basalt-600: #57534e;
+  --vulcan-basalt-700: #44403c;
+  --vulcan-basalt-800: #2e2a27;
+  --vulcan-basalt-900: #1c1917;
+  --vulcan-basalt-950: #12100e;
 
-  --obs-violet-50: #f4f1ff;
-  --obs-violet-100: #e9e3ff;
-  --obs-violet-300: #b9a6ff;
-  --obs-violet-400: #9d82fb;
-  --obs-violet-500: #7c5cf0;
-  --obs-violet-600: #6743d9;
-  --obs-violet-700: #5534b5;
+  --vulcan-lava-50: #fff1e8;
+  --vulcan-lava-100: #ffe0cc;
+  --vulcan-lava-300: #ffa66e;
+  --vulcan-lava-400: #f2793a;
+  --vulcan-lava-500: #e8590c;
+  --vulcan-lava-600: #d9480f;
+  --vulcan-lava-700: #b83d0d;
+  --vulcan-lava-800: #8f300b;
 
-  --obs-red-50: #fef2f2;
-  --obs-red-400: #f87171;
-  --obs-red-500: #e5484d;
-  --obs-red-600: #cd2b31;
+  --vulcan-ember-500: #f59f00;
 
-  --obs-green-500: #30a46c;
+  --vulcan-red-300: #fca5a5;
+  --vulcan-red-400: #f87171;
+  --vulcan-red-600: #c92a2a;
+  --vulcan-red-700: #a51d1d;
+
+  --vulcan-green-500: #2f9e44;
 
   /* ---- Typography ---- */
-  --obs-font-sans:
+  --vulcan-font-sans:
     ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --obs-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --obs-text-xs: 0.75rem;
-  --obs-text-sm: 0.875rem;
-  --obs-text-md: 1rem;
-  --obs-text-lg: 1.125rem;
-  --obs-text-xl: 1.25rem;
-  --obs-leading-tight: 1.25;
-  --obs-leading-normal: 1.5;
-  --obs-weight-regular: 400;
-  --obs-weight-medium: 500;
-  --obs-weight-semibold: 600;
+  --vulcan-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --vulcan-text-xs: 0.75rem;
+  --vulcan-text-sm: 0.875rem;
+  --vulcan-text-md: 1rem;
+  --vulcan-text-lg: 1.125rem;
+  --vulcan-text-xl: 1.25rem;
+  --vulcan-leading-tight: 1.25;
+  --vulcan-leading-normal: 1.5;
+  --vulcan-weight-regular: 400;
+  --vulcan-weight-medium: 500;
+  --vulcan-weight-semibold: 600;
 
   /* ---- Spacing (4px grid) ---- */
-  --obs-space-0: 0;
-  --obs-space-1: 0.25rem;
-  --obs-space-2: 0.5rem;
-  --obs-space-3: 0.75rem;
-  --obs-space-4: 1rem;
-  --obs-space-5: 1.25rem;
-  --obs-space-6: 1.5rem;
-  --obs-space-8: 2rem;
-  --obs-space-10: 2.5rem;
-  --obs-space-12: 3rem;
+  --vulcan-space-0: 0;
+  --vulcan-space-1: 0.25rem;
+  --vulcan-space-2: 0.5rem;
+  --vulcan-space-3: 0.75rem;
+  --vulcan-space-4: 1rem;
+  --vulcan-space-5: 1.25rem;
+  --vulcan-space-6: 1.5rem;
+  --vulcan-space-8: 2rem;
+  --vulcan-space-10: 2.5rem;
+  --vulcan-space-12: 3rem;
 
   /* ---- Radius ---- */
-  --obs-radius-sm: 4px;
-  --obs-radius-md: 8px;
-  --obs-radius-lg: 12px;
-  --obs-radius-full: 9999px;
+  --vulcan-radius-sm: 4px;
+  --vulcan-radius-md: 8px;
+  --vulcan-radius-lg: 12px;
+  --vulcan-radius-xl: 16px;
+  --vulcan-radius-full: 9999px;
 
   /* ---- Motion ---- */
-  --obs-duration-fast: 120ms;
-  --obs-duration-normal: 200ms;
-  --obs-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --vulcan-duration-fast: 120ms;
+  --vulcan-duration-normal: 200ms;
+  --vulcan-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* ---- Layers ---- */
-  --obs-z-navbar: 900;
-  --obs-z-overlay: 1000;
-  --obs-z-modal: 1010;
-  --obs-z-dropdown: 1020;
+  --vulcan-z-navbar: 900;
+  --vulcan-z-overlay: 1000;
+  --vulcan-z-modal: 1010;
+  --vulcan-z-dropdown: 1020;
 
-  /* ---- Navbar ---- */
-  /* Reuse in your app, e.g. html { scroll-padding-top: var(--obs-navbar-height); } */
-  --obs-navbar-height: 4rem;
-  --obs-navbar-max-width: 80rem;
+  /* ---- Navbar: size ---- */
+  --vulcan-navbar-bar-height: 4rem;
+  --vulcan-navbar-max-width: 80rem;
+  /* Space the sticky bar takes. Reuse it, e.g. html { scroll-padding-top: var(--vulcan-navbar-height); } */
+  --vulcan-navbar-height: var(--vulcan-navbar-bar-height);
 
   /* ---- Semantic tokens: light theme ---- */
-  --obs-color-bg: var(--obs-gray-0);
-  --obs-color-bg-subtle: var(--obs-gray-50);
-  --obs-color-bg-muted: var(--obs-gray-100);
-  --obs-color-fg: var(--obs-gray-900);
-  --obs-color-fg-muted: var(--obs-gray-600);
-  --obs-color-fg-subtle: var(--obs-gray-500);
-  --obs-color-border: var(--obs-gray-200);
-  --obs-color-border-strong: var(--obs-gray-300);
+  --vulcan-color-bg: var(--vulcan-basalt-25);
+  --vulcan-color-bg-subtle: var(--vulcan-basalt-50);
+  --vulcan-color-bg-muted: var(--vulcan-basalt-100);
+  /* Raised surfaces: menus, drawers, dialogs */
+  --vulcan-color-bg-elevated: var(--vulcan-basalt-0);
+  --vulcan-color-fg: var(--vulcan-basalt-900);
+  --vulcan-color-fg-muted: var(--vulcan-basalt-600);
+  --vulcan-color-fg-subtle: var(--vulcan-basalt-500);
+  --vulcan-color-border: var(--vulcan-basalt-200);
+  --vulcan-color-border-strong: var(--vulcan-basalt-300);
 
-  --obs-color-accent: var(--obs-violet-600);
-  --obs-color-accent-hover: var(--obs-violet-700);
-  --obs-color-accent-fg: var(--obs-gray-0);
-  --obs-color-accent-subtle: var(--obs-violet-50);
+  --vulcan-color-accent: var(--vulcan-lava-700);
+  --vulcan-color-accent-hover: var(--vulcan-lava-800);
+  --vulcan-color-accent-fg: var(--vulcan-basalt-0);
+  --vulcan-color-accent-subtle: var(--vulcan-lava-50);
 
-  --obs-color-danger: var(--obs-red-600);
-  --obs-color-danger-hover: #b0222a;
-  --obs-color-danger-fg: var(--obs-gray-0);
-  --obs-color-success: var(--obs-green-500);
+  --vulcan-color-danger: var(--vulcan-red-600);
+  --vulcan-color-danger-hover: var(--vulcan-red-700);
+  --vulcan-color-danger-fg: var(--vulcan-basalt-0);
+  --vulcan-color-success: var(--vulcan-green-500);
 
-  --obs-color-focus-ring: var(--obs-violet-500);
-  --obs-color-overlay: rgb(14 14 17 / 0.5);
+  --vulcan-color-focus-ring: var(--vulcan-lava-600);
+  --vulcan-color-overlay: rgb(18 16 14 / 0.5);
 
-  --obs-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
-  --obs-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.16), 0 2px 6px rgb(0 0 0 / 0.08);
+  --vulcan-shadow-sm: 0 1px 2px rgb(28 25 23 / 0.06);
+  --vulcan-shadow-lg: 0 12px 32px rgb(28 25 23 / 0.16), 0 2px 6px rgb(28 25 23 / 0.06);
+
+  /* ---- Navbar: light look = frosted glass bar, active link in a tinted pill ---- */
+  --vulcan-navbar-bg: color-mix(in srgb, var(--vulcan-color-bg) 62%, transparent);
+  --vulcan-navbar-backdrop: blur(18px) saturate(1.6);
+  --vulcan-navbar-border: rgb(28 25 23 / 0.08);
+  --vulcan-navbar-link-height: 2.25rem;
+  --vulcan-navbar-link-radius: var(--vulcan-radius-full);
+  --vulcan-navbar-link-hover-bg: rgb(28 25 23 / 0.05);
+  --vulcan-navbar-active-fg: var(--vulcan-color-accent);
+  --vulcan-navbar-active-bg: var(--vulcan-color-accent-subtle);
+  --vulcan-navbar-underline: 0;
+  --vulcan-navbar-underline-glow: none;
+  --vulcan-navbar-overlay: rgb(18 16 14 / 0.28);
+  --vulcan-navbar-overlay-backdrop: blur(3px);
+  --vulcan-navbar-drawer-bg: color-mix(in srgb, var(--vulcan-color-bg-elevated) 80%, transparent);
+  --vulcan-navbar-drawer-backdrop: blur(24px) saturate(1.6);
+  --vulcan-navbar-drawer-border: var(--vulcan-navbar-border);
+  --vulcan-navbar-drawer-item-inset: var(--vulcan-space-3);
+  --vulcan-navbar-drawer-item-radius: var(--vulcan-radius-lg);
+  --vulcan-navbar-drawer-active-fg: var(--vulcan-color-accent);
+  --vulcan-navbar-drawer-active-bg: var(--vulcan-color-accent-subtle);
+  --vulcan-navbar-drawer-active-bar: transparent;
 
   color-scheme: light;
 }
@@ -120,60 +152,109 @@
 /* Phones in landscape: reclaim vertical space */
 @media (orientation: landscape) and (max-height: 500px) {
   :root {
-    --obs-navbar-height: 3rem;
+    --vulcan-navbar-bar-height: 3rem;
   }
 }
 
 /* ---- Semantic tokens: dark theme ---- */
 :root[data-theme="dark"] {
-  --obs-color-bg: var(--obs-gray-950);
-  --obs-color-bg-subtle: var(--obs-gray-900);
-  --obs-color-bg-muted: var(--obs-gray-800);
-  --obs-color-fg: var(--obs-gray-50);
-  --obs-color-fg-muted: var(--obs-gray-400);
-  --obs-color-fg-subtle: var(--obs-gray-500);
-  --obs-color-border: var(--obs-gray-800);
-  --obs-color-border-strong: var(--obs-gray-700);
+  --vulcan-color-bg: var(--vulcan-basalt-950);
+  --vulcan-color-bg-subtle: var(--vulcan-basalt-900);
+  --vulcan-color-bg-muted: var(--vulcan-basalt-800);
+  --vulcan-color-bg-elevated: var(--vulcan-basalt-900);
+  --vulcan-color-fg: var(--vulcan-basalt-25);
+  --vulcan-color-fg-muted: var(--vulcan-basalt-400);
+  --vulcan-color-fg-subtle: var(--vulcan-basalt-500);
+  --vulcan-color-border: var(--vulcan-basalt-800);
+  --vulcan-color-border-strong: var(--vulcan-basalt-700);
 
-  --obs-color-accent: var(--obs-violet-500);
-  --obs-color-accent-hover: var(--obs-violet-400);
-  --obs-color-accent-subtle: rgb(124 92 240 / 0.15);
+  --vulcan-color-accent: var(--vulcan-lava-400);
+  --vulcan-color-accent-hover: var(--vulcan-lava-300);
+  --vulcan-color-accent-fg: var(--vulcan-basalt-950);
+  --vulcan-color-accent-subtle: rgb(232 89 12 / 0.18);
 
-  --obs-color-danger: var(--obs-red-500);
-  --obs-color-danger-hover: var(--obs-red-400);
+  --vulcan-color-danger: var(--vulcan-red-400);
+  --vulcan-color-danger-hover: var(--vulcan-red-300);
+  --vulcan-color-danger-fg: var(--vulcan-basalt-950);
 
-  --obs-color-focus-ring: var(--obs-violet-400);
-  --obs-color-overlay: rgb(0 0 0 / 0.65);
+  --vulcan-color-focus-ring: var(--vulcan-lava-400);
+  --vulcan-color-overlay: rgb(0 0 0 / 0.65);
 
-  --obs-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --obs-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.3);
+  --vulcan-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --vulcan-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3);
+
+  /* Navbar: dark look = basalt bar, white active link with a glowing lava underline */
+  --vulcan-navbar-bg: var(--vulcan-color-bg);
+  --vulcan-navbar-backdrop: none;
+  --vulcan-navbar-border: var(--vulcan-color-border);
+  --vulcan-navbar-link-height: 100%;
+  --vulcan-navbar-link-radius: 0;
+  --vulcan-navbar-link-hover-bg: transparent;
+  --vulcan-navbar-active-fg: var(--vulcan-basalt-0);
+  --vulcan-navbar-active-bg: transparent;
+  --vulcan-navbar-underline: 1;
+  --vulcan-navbar-underline-glow: 0 0 12px 1px var(--vulcan-color-accent);
+  --vulcan-navbar-overlay: var(--vulcan-color-overlay);
+  --vulcan-navbar-overlay-backdrop: none;
+  --vulcan-navbar-drawer-bg: var(--vulcan-color-bg);
+  --vulcan-navbar-drawer-backdrop: none;
+  --vulcan-navbar-drawer-border: var(--vulcan-color-border);
+  --vulcan-navbar-drawer-item-inset: 0;
+  --vulcan-navbar-drawer-item-radius: 0;
+  --vulcan-navbar-drawer-active-fg: var(--vulcan-basalt-0);
+  --vulcan-navbar-drawer-active-bg: var(--vulcan-color-bg-subtle);
+  --vulcan-navbar-drawer-active-bar: var(--vulcan-color-accent);
 
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --obs-color-bg: var(--obs-gray-950);
-    --obs-color-bg-subtle: var(--obs-gray-900);
-    --obs-color-bg-muted: var(--obs-gray-800);
-    --obs-color-fg: var(--obs-gray-50);
-    --obs-color-fg-muted: var(--obs-gray-400);
-    --obs-color-fg-subtle: var(--obs-gray-500);
-    --obs-color-border: var(--obs-gray-800);
-    --obs-color-border-strong: var(--obs-gray-700);
+    --vulcan-color-bg: var(--vulcan-basalt-950);
+    --vulcan-color-bg-subtle: var(--vulcan-basalt-900);
+    --vulcan-color-bg-muted: var(--vulcan-basalt-800);
+    --vulcan-color-bg-elevated: var(--vulcan-basalt-900);
+    --vulcan-color-fg: var(--vulcan-basalt-25);
+    --vulcan-color-fg-muted: var(--vulcan-basalt-400);
+    --vulcan-color-fg-subtle: var(--vulcan-basalt-500);
+    --vulcan-color-border: var(--vulcan-basalt-800);
+    --vulcan-color-border-strong: var(--vulcan-basalt-700);
 
-    --obs-color-accent: var(--obs-violet-500);
-    --obs-color-accent-hover: var(--obs-violet-400);
-    --obs-color-accent-subtle: rgb(124 92 240 / 0.15);
+    --vulcan-color-accent: var(--vulcan-lava-400);
+    --vulcan-color-accent-hover: var(--vulcan-lava-300);
+    --vulcan-color-accent-fg: var(--vulcan-basalt-950);
+    --vulcan-color-accent-subtle: rgb(232 89 12 / 0.18);
 
-    --obs-color-danger: var(--obs-red-500);
-    --obs-color-danger-hover: var(--obs-red-400);
+    --vulcan-color-danger: var(--vulcan-red-400);
+    --vulcan-color-danger-hover: var(--vulcan-red-300);
+    --vulcan-color-danger-fg: var(--vulcan-basalt-950);
 
-    --obs-color-focus-ring: var(--obs-violet-400);
-    --obs-color-overlay: rgb(0 0 0 / 0.65);
+    --vulcan-color-focus-ring: var(--vulcan-lava-400);
+    --vulcan-color-overlay: rgb(0 0 0 / 0.65);
 
-    --obs-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-    --obs-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5), 0 2px 6px rgb(0 0 0 / 0.3);
+    --vulcan-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --vulcan-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3);
+
+    --vulcan-navbar-bg: var(--vulcan-color-bg);
+    --vulcan-navbar-backdrop: none;
+    --vulcan-navbar-border: var(--vulcan-color-border);
+    --vulcan-navbar-link-height: 100%;
+    --vulcan-navbar-link-radius: 0;
+    --vulcan-navbar-link-hover-bg: transparent;
+    --vulcan-navbar-active-fg: var(--vulcan-basalt-0);
+    --vulcan-navbar-active-bg: transparent;
+    --vulcan-navbar-underline: 1;
+    --vulcan-navbar-underline-glow: 0 0 12px 1px var(--vulcan-color-accent);
+    --vulcan-navbar-overlay: var(--vulcan-color-overlay);
+    --vulcan-navbar-overlay-backdrop: none;
+    --vulcan-navbar-drawer-bg: var(--vulcan-color-bg);
+    --vulcan-navbar-drawer-backdrop: none;
+    --vulcan-navbar-drawer-border: var(--vulcan-color-border);
+    --vulcan-navbar-drawer-item-inset: 0;
+    --vulcan-navbar-drawer-item-radius: 0;
+    --vulcan-navbar-drawer-active-fg: var(--vulcan-basalt-0);
+    --vulcan-navbar-drawer-active-bg: var(--vulcan-color-bg-subtle);
+    --vulcan-navbar-drawer-active-bar: var(--vulcan-color-accent);
 
     color-scheme: dark;
   }
