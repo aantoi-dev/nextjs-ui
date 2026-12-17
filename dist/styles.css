@@ -43,7 +43,10 @@
   --vulcan-red-600: #c92a2a;
   --vulcan-red-700: #a51d1d;
 
+  --vulcan-green-50: #e6f4ea;
+  --vulcan-green-300: #7bd28d;
   --vulcan-green-500: #2f9e44;
+  --vulcan-green-700: #1f6f30;
 
   /* ---- Typography ("Coulée": Space Grotesk headings, Inter text, JetBrains Mono code) ----
    * The library ships font names only. Load the fonts in your app (e.g. next/font)
@@ -121,6 +124,9 @@
   --vulcan-color-bg-muted: var(--vulcan-basalt-100);
   /* Raised surfaces: menus, drawers, dialogs */
   --vulcan-color-bg-elevated: var(--vulcan-basalt-0);
+  /* Contrasting surfaces, e.g. a floating action bar */
+  --vulcan-color-bg-inverse: var(--vulcan-basalt-900);
+  --vulcan-color-fg-inverse: var(--vulcan-basalt-25);
   --vulcan-color-fg: var(--vulcan-basalt-900);
   --vulcan-color-fg-muted: var(--vulcan-basalt-600);
   --vulcan-color-fg-subtle: var(--vulcan-basalt-500);
@@ -136,6 +142,8 @@
   --vulcan-color-danger-hover: var(--vulcan-red-700);
   --vulcan-color-danger-fg: var(--vulcan-basalt-0);
   --vulcan-color-success: var(--vulcan-green-500);
+  --vulcan-color-success-fg: var(--vulcan-green-700);
+  --vulcan-color-success-subtle: var(--vulcan-green-50);
 
   --vulcan-color-focus-ring: var(--vulcan-lava-600);
   --vulcan-color-overlay: rgb(18 16 14 / 0.5);
@@ -194,6 +202,8 @@
   --vulcan-color-bg-subtle: var(--vulcan-basalt-900);
   --vulcan-color-bg-muted: var(--vulcan-basalt-800);
   --vulcan-color-bg-elevated: var(--vulcan-basalt-900);
+  --vulcan-color-bg-inverse: var(--vulcan-basalt-800);
+  --vulcan-color-fg-inverse: var(--vulcan-basalt-25);
   --vulcan-color-fg: var(--vulcan-basalt-25);
   --vulcan-color-fg-muted: var(--vulcan-basalt-400);
   --vulcan-color-fg-subtle: var(--vulcan-basalt-500);
@@ -208,6 +218,8 @@
   --vulcan-color-danger: var(--vulcan-red-400);
   --vulcan-color-danger-hover: var(--vulcan-red-300);
   --vulcan-color-danger-fg: var(--vulcan-basalt-950);
+  --vulcan-color-success-fg: var(--vulcan-green-300);
+  --vulcan-color-success-subtle: rgb(47 158 68 / 0.2);
 
   --vulcan-color-focus-ring: var(--vulcan-lava-400);
   --vulcan-color-overlay: rgb(0 0 0 / 0.65);
@@ -246,6 +258,8 @@
     --vulcan-color-bg-subtle: var(--vulcan-basalt-900);
     --vulcan-color-bg-muted: var(--vulcan-basalt-800);
     --vulcan-color-bg-elevated: var(--vulcan-basalt-900);
+    --vulcan-color-bg-inverse: var(--vulcan-basalt-800);
+    --vulcan-color-fg-inverse: var(--vulcan-basalt-25);
     --vulcan-color-fg: var(--vulcan-basalt-25);
     --vulcan-color-fg-muted: var(--vulcan-basalt-400);
     --vulcan-color-fg-subtle: var(--vulcan-basalt-500);
@@ -260,6 +274,8 @@
     --vulcan-color-danger: var(--vulcan-red-400);
     --vulcan-color-danger-hover: var(--vulcan-red-300);
     --vulcan-color-danger-fg: var(--vulcan-basalt-950);
+    --vulcan-color-success-fg: var(--vulcan-green-300);
+    --vulcan-color-success-subtle: rgb(47 158 68 / 0.2);
 
     --vulcan-color-focus-ring: var(--vulcan-lava-400);
     --vulcan-color-overlay: rgb(0 0 0 / 0.65);
@@ -1283,6 +1299,920 @@
   @keyframes vulcan-Navbar-module__vulcan-navbar-fade-out__B9Ul0 {
     to {
       opacity: 0;
+    }
+  }
+}
+@layer vulcan.components {
+  .vulcan-Badge-module__badge__RsuMz {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.625rem;
+    font-size: var(--vulcan-text-xs);
+    font-weight: var(--vulcan-weight-medium);
+    line-height: 1.25rem;
+    white-space: nowrap;
+    border-radius: var(--vulcan-radius-full);
+  }
+
+  .vulcan-Badge-module__dot__i0c-G {
+    width: 0.375rem;
+    height: 0.375rem;
+    background: currentColor;
+    border-radius: var(--vulcan-radius-full);
+  }
+
+  .vulcan-Badge-module__neutral__lulSm {
+    color: var(--vulcan-color-fg-muted);
+    background: var(--vulcan-color-bg-muted);
+  }
+
+  .vulcan-Badge-module__accent__y75fi {
+    color: var(--vulcan-color-accent);
+    background: var(--vulcan-color-accent-subtle);
+  }
+
+  .vulcan-Badge-module__success__u9JiS {
+    color: var(--vulcan-color-success-fg);
+    background: var(--vulcan-color-success-subtle);
+  }
+
+  .vulcan-Badge-module__danger__PD2hz {
+    color: var(--vulcan-color-danger);
+    background: color-mix(in srgb, var(--vulcan-color-danger) 14%, transparent);
+  }
+
+  .vulcan-Badge-module__outline__x06HL {
+    color: var(--vulcan-color-fg-muted);
+    box-shadow: inset 0 0 0 0.0625rem var(--vulcan-color-border-strong);
+  }
+}
+/*
+ * DataTable
+ *   ≥ 48rem : framed table, editor panel under the clicked row
+ *   < 48rem : stacked cards, filters behind a button, floating bulk bar,
+ *             editor as a full-screen panel (see MOBILE_QUERY in DataTable.tsx)
+ */
+@layer vulcan.components {
+  .vulcan-DataTable-module__root__HvZz- {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--vulcan-color-fg);
+    background: var(--vulcan-color-bg);
+    border: 0.0625rem solid var(--vulcan-color-border);
+    border-radius: var(--vulcan-radius-lg);
+    overflow: clip;
+  }
+
+  .vulcan-DataTable-module__loading__o14rI .vulcan-DataTable-module__table__oL4Dz tbody,
+  .vulcan-DataTable-module__loading__o14rI .vulcan-DataTable-module__cards__AtWz8 {
+    opacity: 0.55;
+    transition: opacity var(--vulcan-duration-normal) ease;
+  }
+
+  .vulcan-DataTable-module__srOnly__oPO5S {
+    position: absolute;
+    width: 0.0625rem;
+    height: 0.0625rem;
+    margin: -0.0625rem;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .vulcan-DataTable-module__icon__fFE5M {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* ---- Toolbar ---- */
+  .vulcan-DataTable-module__toolbar__4lbQW {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--vulcan-space-3) var(--vulcan-space-4);
+    padding: var(--vulcan-space-3) var(--vulcan-space-4);
+  }
+
+  .vulcan-DataTable-module__toolbarMain__Labyi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vulcan-space-2) 0.625rem;
+    min-width: 0;
+  }
+
+  .vulcan-DataTable-module__search__2y-yM {
+    display: flex;
+    align-items: center;
+    gap: var(--vulcan-space-2);
+    width: 18.75rem;
+    max-width: 100%;
+    height: 2.25rem;
+    padding: 0 var(--vulcan-space-3);
+    color: var(--vulcan-color-fg-muted);
+    background: var(--vulcan-color-bg-elevated);
+    border: 0.0625rem solid var(--vulcan-color-border-strong);
+    border-radius: var(--vulcan-radius-md);
+  }
+  .vulcan-DataTable-module__search__2y-yM:focus-within {
+    border-color: var(--vulcan-color-accent);
+    box-shadow: 0 0 0 0.1875rem var(--vulcan-color-accent-subtle);
+  }
+
+  .vulcan-DataTable-module__searchInput__AFgWd {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    font: inherit;
+    font-size: var(--vulcan-text-sm);
+    color: var(--vulcan-color-fg);
+    background: transparent;
+    border: 0;
+    outline: none;
+  }
+  .vulcan-DataTable-module__searchInput__AFgWd::placeholder {
+    color: var(--vulcan-color-fg-muted);
+  }
+
+  .vulcan-DataTable-module__filters__pr7iY {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vulcan-space-2);
+  }
+
+  .vulcan-DataTable-module__chip__ycmug {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    max-width: 100%;
+    height: 2.25rem;
+    padding: 0 var(--vulcan-space-3);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: var(--vulcan-weight-medium);
+    color: var(--vulcan-color-fg-muted);
+    white-space: nowrap;
+    background: transparent;
+    border: 0.0625rem dashed var(--vulcan-color-border-strong);
+    border-radius: var(--vulcan-radius-full);
+    cursor: pointer;
+  }
+  .vulcan-DataTable-module__chip__ycmug:hover {
+    color: var(--vulcan-color-fg);
+    border-color: var(--vulcan-color-fg-subtle);
+  }
+  .vulcan-DataTable-module__chipActive__66-wT,
+  .vulcan-DataTable-module__chipActive__66-wT:hover {
+    color: var(--vulcan-color-accent);
+    background: var(--vulcan-color-accent-subtle);
+    border: 0.0625rem solid var(--vulcan-color-accent);
+  }
+
+  .vulcan-DataTable-module__chipValue__eJO54 {
+    overflow: hidden;
+    max-width: 14rem;
+    text-overflow: ellipsis;
+  }
+
+  .vulcan-DataTable-module__chipChevron__HZuBp {
+    flex-shrink: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .vulcan-DataTable-module__clearButton__bp2du {
+    height: 2.25rem;
+    padding: 0 var(--vulcan-space-2);
+    font: inherit;
+    font-size: 0.8125rem;
+    color: var(--vulcan-color-fg-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .vulcan-DataTable-module__clearButton__bp2du:hover {
+    color: var(--vulcan-color-fg);
+  }
+
+  .vulcan-DataTable-module__count__SfqSX {
+    font-size: 0.8125rem;
+    color: var(--vulcan-color-fg-muted);
+  }
+
+  .vulcan-DataTable-module__mobileControls__GqDG- {
+    display: none;
+  }
+
+  /* Shared focus ring */
+  .vulcan-DataTable-module__chip__ycmug:focus-visible,
+  .vulcan-DataTable-module__clearButton__bp2du:focus-visible,
+  .vulcan-DataTable-module__mobileButton__-M0Hr:focus-visible,
+  .vulcan-DataTable-module__mobileButton__-M0Hr:has(:focus-visible),
+  .vulcan-DataTable-module__sortButton__9p6w4:focus-visible,
+  .vulcan-DataTable-module__expandButton__XBHNk:focus-visible,
+  .vulcan-DataTable-module__pageButton__XIj1j:focus-visible,
+  .vulcan-DataTable-module__pageNumber__oqi1W:focus-visible,
+  .vulcan-DataTable-module__ghostButton__tu3uT:focus-visible,
+  .vulcan-DataTable-module__cardTitleButton__HeJve:focus-visible,
+  .vulcan-DataTable-module__panelClose__vS8th:focus-visible,
+  .vulcan-DataTable-module__select__X3whc:focus-visible,
+  .vulcan-DataTable-module__checkbox__EPVgi:focus-visible {
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.125rem;
+  }
+
+  /* ---- Filter menus ---- */
+  .vulcan-DataTable-module__menu__mNxZO,
+  .vulcan-DataTable-module__popover__K-meK {
+    z-index: var(--vulcan-z-dropdown);
+    min-width: 12rem;
+    max-height: var(--radix-dropdown-menu-content-available-height, 20rem);
+    overflow-y: auto;
+    padding: var(--vulcan-space-1);
+    color: var(--vulcan-color-fg);
+    background: var(--vulcan-color-bg-elevated);
+    border: 0.0625rem solid var(--vulcan-color-border);
+    border-radius: var(--vulcan-radius-lg);
+    box-shadow: var(--vulcan-shadow-lg);
+  }
+
+  .vulcan-DataTable-module__popover__K-meK {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vulcan-space-2);
+    width: 16rem;
+    padding: var(--vulcan-space-3);
+  }
+
+  .vulcan-DataTable-module__popoverLabel__M22uh {
+    font-size: 0.8125rem;
+    font-weight: var(--vulcan-weight-medium);
+  }
+
+  .vulcan-DataTable-module__input__ELAuY {
+    height: 2.25rem;
+    padding: 0 var(--vulcan-space-3);
+    font: inherit;
+    font-size: var(--vulcan-text-sm);
+    color: var(--vulcan-color-fg);
+    background: var(--vulcan-color-bg);
+    border: 0.0625rem solid var(--vulcan-color-border-strong);
+    border-radius: var(--vulcan-radius-md);
+    outline: none;
+  }
+  .vulcan-DataTable-module__input__ELAuY:focus {
+    border-color: var(--vulcan-color-accent);
+    box-shadow: 0 0 0 0.1875rem var(--vulcan-color-accent-subtle);
+  }
+
+  .vulcan-DataTable-module__menuItem__sKtvP {
+    display: flex;
+    align-items: center;
+    gap: var(--vulcan-space-2);
+    min-height: 2.25rem;
+    padding: 0 var(--vulcan-space-2);
+    font-size: var(--vulcan-text-sm);
+    border-radius: var(--vulcan-radius-md);
+    outline: none;
+    cursor: pointer;
+    user-select: none;
+  }
+  .vulcan-DataTable-module__menuItem__sKtvP[data-highlighted] {
+    background: var(--vulcan-color-bg-muted);
+  }
+
+  .vulcan-DataTable-module__menuCheck__dewKG {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    color: var(--vulcan-color-accent);
+    border: 0.0625rem solid var(--vulcan-color-border-strong);
+    border-radius: var(--vulcan-radius-sm);
+  }
+  .vulcan-DataTable-module__menuItem__sKtvP[data-state="checked"] .vulcan-DataTable-module__menuCheck__dewKG {
+    border-color: var(--vulcan-color-accent);
+  }
+  .vulcan-DataTable-module__menuCheck__dewKG svg {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  /* ---- Bulk actions ---- */
+  .vulcan-DataTable-module__bulkBar__8Loiv {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vulcan-space-2);
+    padding: 0.625rem var(--vulcan-space-4);
+    background: var(--vulcan-color-accent-subtle);
+    border-top: 0.0625rem solid var(--vulcan-color-border);
+  }
+
+  .vulcan-DataTable-module__bulkCount__o-cMr {
+    margin-right: auto;
+    font-size: var(--vulcan-text-sm);
+    font-weight: var(--vulcan-weight-semibold);
+    color: var(--vulcan-color-accent);
+  }
+
+  .vulcan-DataTable-module__bulkActions__UQKtf {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vulcan-space-2);
+  }
+
+  .vulcan-DataTable-module__ghostButton__tu3uT {
+    height: 2rem;
+    padding: 0 var(--vulcan-space-3);
+    font: inherit;
+    font-size: var(--vulcan-text-sm);
+    font-weight: var(--vulcan-weight-medium);
+    color: var(--vulcan-color-fg-muted);
+    background: transparent;
+    border: 0;
+    border-radius: var(--vulcan-radius-md);
+    cursor: pointer;
+  }
+  .vulcan-DataTable-module__ghostButton__tu3uT:hover {
+    color: var(--vulcan-color-fg);
+    background: color-mix(in srgb, var(--vulcan-color-fg) 6%, transparent);
+  }
+
+  /* ---- Table ---- */
+  .vulcan-DataTable-module__tableWrap__z7VfA {
+    overflow-x: auto;
+  }
+
+  .vulcan-DataTable-module__table__oL4Dz {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--vulcan-text-sm);
+  }
+
+  .vulcan-DataTable-module__table__oL4Dz thead th {
+    height: 2.75rem;
+    padding: 0 var(--vulcan-space-4);
+    font-family: var(--vulcan-font-mono);
+    font-size: 0.6875rem;
+    font-weight: var(--vulcan-weight-medium);
+    letter-spacing: 0.1em;
+    text-align: start;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--vulcan-color-fg-muted);
+    background: var(--vulcan-color-bg-subtle);
+    border-top: 0.0625rem solid var(--vulcan-color-border);
+    border-bottom: 0.0625rem solid var(--vulcan-color-border-strong);
+  }
+
+  .vulcan-DataTable-module__table__oL4Dz thead th.vulcan-DataTable-module__end__lvtpL {
+    text-align: end;
+  }
+
+  .vulcan-DataTable-module__sortButton__9p6w4 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: var(--vulcan-radius-sm);
+    cursor: pointer;
+  }
+  .vulcan-DataTable-module__sortButton__9p6w4:hover {
+    color: var(--vulcan-color-fg);
+  }
+  .vulcan-DataTable-module__end__lvtpL .vulcan-DataTable-module__sortButton__9p6w4 {
+    flex-direction: row-reverse;
+  }
+  .vulcan-DataTable-module__sorted__goxoS,
+  .vulcan-DataTable-module__sorted__goxoS:hover {
+    color: var(--vulcan-color-accent);
+  }
+
+  .vulcan-DataTable-module__sortIcon__G82sx {
+    width: 0.75rem;
+    height: 0.75rem;
+    opacity: 0.7;
+  }
+  .vulcan-DataTable-module__sorted__goxoS .vulcan-DataTable-module__sortIcon__G82sx {
+    opacity: 1;
+  }
+
+  .vulcan-DataTable-module__td__kjyJu,
+  .vulcan-DataTable-module__checkCell__akiaf,
+  .vulcan-DataTable-module__expandCell__MLEZk {
+    height: 3.25rem;
+    padding: 0 var(--vulcan-space-4);
+    text-align: start;
+    vertical-align: middle;
+    border-bottom: 0.0625rem solid var(--vulcan-color-border);
+  }
+
+  .vulcan-DataTable-module__td__kjyJu {
+    color: var(--vulcan-color-fg-muted);
+  }
+
+  .vulcan-DataTable-module__primary__XZ12G {
+    font-weight: var(--vulcan-weight-semibold);
+    color: var(--vulcan-color-fg);
+  }
+
+  .vulcan-DataTable-module__td__kjyJu.vulcan-DataTable-module__end__lvtpL {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vulcan-DataTable-module__checkCell__akiaf {
+    width: 3rem;
+  }
+
+  .vulcan-DataTable-module__expandCell__MLEZk {
+    width: 3rem;
+    padding: 0 var(--vulcan-space-2);
+    text-align: end;
+  }
+
+  .vulcan-DataTable-module__row__1xdZM > * {
+    transition: background-color var(--vulcan-duration-fast) ease;
+  }
+  .vulcan-DataTable-module__row__1xdZM:hover > *,
+  .vulcan-DataTable-module__row__1xdZM[data-selected] > * {
+    background: color-mix(in srgb, var(--vulcan-color-fg) 3.5%, transparent);
+  }
+  .vulcan-DataTable-module__row__1xdZM[data-expanded] > * {
+    background: var(--vulcan-color-accent-subtle);
+  }
+
+  .vulcan-DataTable-module__clickable__fe8D2 {
+    cursor: pointer;
+  }
+
+  .vulcan-DataTable-module__checkbox__EPVgi {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    vertical-align: middle;
+    accent-color: var(--vulcan-color-accent);
+    cursor: pointer;
+  }
+
+  .vulcan-DataTable-module__expandButton__XBHNk {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--vulcan-color-fg-muted);
+    background: none;
+    border: 0;
+    border-radius: var(--vulcan-radius-md);
+    cursor: pointer;
+  }
+  .vulcan-DataTable-module__expandButton__XBHNk:hover {
+    color: var(--vulcan-color-fg);
+    background: color-mix(in srgb, var(--vulcan-color-fg) 6%, transparent);
+  }
+  .vulcan-DataTable-module__expandIcon__XOBZs {
+    transition: transform var(--vulcan-duration-fast) var(--vulcan-ease-out);
+  }
+  .vulcan-DataTable-module__expandButton__XBHNk[aria-expanded="true"] {
+    color: var(--vulcan-color-accent);
+  }
+  .vulcan-DataTable-module__expandButton__XBHNk[aria-expanded="true"] .vulcan-DataTable-module__expandIcon__XOBZs {
+    transform: rotate(90deg);
+  }
+
+  .vulcan-DataTable-module__editorRow__b-JHj > td {
+    padding: 0;
+    background: var(--vulcan-color-bg-subtle);
+    border-bottom: 0.0625rem solid var(--vulcan-color-border);
+  }
+
+  .vulcan-DataTable-module__editor__-czaQ {
+    padding: var(--vulcan-space-6);
+    animation: vulcan-DataTable-module__vulcan-table-editor-in__0ceAQ var(--vulcan-duration-normal) var(--vulcan-ease-out);
+  }
+  .vulcan-DataTable-module__editorIndented__TgODm {
+    padding-left: 4.5rem;
+  }
+
+  .vulcan-DataTable-module__empty__s0Jz2 {
+    height: 6rem;
+    font-size: var(--vulcan-text-sm);
+    color: var(--vulcan-color-fg-muted);
+    text-align: center;
+    list-style: none;
+  }
+  td.vulcan-DataTable-module__empty__s0Jz2 {
+    border-bottom: 0.0625rem solid var(--vulcan-color-border);
+  }
+
+  /* ---- Cards (phones) ---- */
+  .vulcan-DataTable-module__cards__AtWz8 {
+    display: none;
+  }
+
+  /* ---- Pagination ---- */
+  .vulcan-DataTable-module__footer__1nvuh {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--vulcan-space-3) var(--vulcan-space-4);
+    padding: var(--vulcan-space-3) var(--vulcan-space-4);
+    font-size: 0.8125rem;
+    color: var(--vulcan-color-fg-muted);
+    background: var(--vulcan-color-bg-subtle);
+  }
+
+  .vulcan-DataTable-module__pageSize__221LS {
+    display: flex;
+    align-items: center;
+    gap: var(--vulcan-space-2);
+  }
+
+  .vulcan-DataTable-module__select__X3whc {
+    height: 2rem;
+    padding: 0 var(--vulcan-space-2);
+    font: inherit;
+    color: var(--vulcan-color-fg);
+    background: var(--vulcan-color-bg-elevated);
+    border: 0.0625rem solid var(--vulcan-color-border-strong);
+    border-radius: var(--vulcan-radius-md);
+    cursor: pointer;
+  }
+
+  .vulcan-DataTable-module__pages__ik6S2 {
+    display: flex;
+    align-items: center;
+    gap: var(--vulcan-space-1);
+  }
+
+  .vulcan-DataTable-module__pageButton__XIj1j,
+  .vulcan-DataTable-module__pageNumber__oqi1W {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 var(--vulcan-space-1);
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    color: var(--vulcan-color-fg);
+    background: none;
+    border: 0;
+    border-radius: var(--vulcan-radius-md);
+    cursor: pointer;
+  }
+  .vulcan-DataTable-module__pageButton__XIj1j:hover:not(:disabled),
+  .vulcan-DataTable-module__pageNumber__oqi1W:hover {
+    background: color-mix(in srgb, var(--vulcan-color-fg) 6%, transparent);
+  }
+  .vulcan-DataTable-module__pageButton__XIj1j:disabled {
+    color: var(--vulcan-color-fg-muted);
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .vulcan-DataTable-module__pageNumber__oqi1W[aria-current="page"] {
+    font-weight: var(--vulcan-weight-semibold);
+    color: var(--vulcan-color-accent-fg);
+    background: var(--vulcan-color-accent);
+  }
+
+  .vulcan-DataTable-module__pageGap__cHN-u {
+    min-width: 1.5rem;
+    text-align: center;
+  }
+
+  .vulcan-DataTable-module__pageOf__oIqkR {
+    display: none;
+  }
+
+  /* ---- Editor panel (phones) ---- */
+  .vulcan-DataTable-module__panel__10oL- {
+    position: fixed;
+    inset: 0;
+    z-index: var(--vulcan-z-modal);
+    display: flex;
+    flex-direction: column;
+    color: var(--vulcan-color-fg);
+    background: var(--vulcan-color-bg-elevated);
+    animation: vulcan-DataTable-module__vulcan-table-panel-in__cPk78 var(--vulcan-duration-normal) var(--vulcan-ease-out);
+  }
+
+  .vulcan-DataTable-module__panelHeader__88TH1 {
+    display: flex;
+    align-items: center;
+    gap: var(--vulcan-space-2);
+    min-height: 3.75rem;
+    padding: var(--vulcan-space-2) var(--vulcan-space-2) var(--vulcan-space-2)
+      max(var(--vulcan-space-1), env(safe-area-inset-left));
+    border-bottom: 0.0625rem solid var(--vulcan-color-border);
+  }
+
+  .vulcan-DataTable-module__panelClose__vS8th {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--vulcan-color-fg);
+    background: none;
+    border: 0;
+    border-radius: var(--vulcan-radius-md);
+    cursor: pointer;
+  }
+  .vulcan-DataTable-module__panelClose__vS8th .vulcan-DataTable-module__icon__fFE5M {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .vulcan-DataTable-module__panelTitles__--Tuh {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .vulcan-DataTable-module__panelEyebrow__-eLjC {
+    font-family: var(--vulcan-font-mono);
+    font-size: 0.6875rem;
+    font-weight: var(--vulcan-weight-medium);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--vulcan-color-accent);
+  }
+
+  .vulcan-DataTable-module__panelTitle__E1k31 {
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--vulcan-font-heading);
+    font-size: var(--vulcan-text-lg);
+    font-weight: var(--vulcan-heading-weight);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .vulcan-DataTable-module__panelBody__L-aYI {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--vulcan-space-6) var(--vulcan-space-4)
+      max(var(--vulcan-space-6), env(safe-area-inset-bottom));
+  }
+
+  /* ---- Phones ---- */
+  @media (max-width: 47.999rem) {
+    .vulcan-DataTable-module__root__HvZz- {
+      overflow: visible;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .vulcan-DataTable-module__toolbar__4lbQW {
+      padding: 0 0 var(--vulcan-space-3);
+    }
+
+    .vulcan-DataTable-module__toolbarMain__Labyi {
+      flex: 1 1 100%;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .vulcan-DataTable-module__search__2y-yM {
+      width: 100%;
+      height: 2.75rem;
+    }
+
+    .vulcan-DataTable-module__mobileControls__GqDG- {
+      display: flex;
+      gap: var(--vulcan-space-2);
+    }
+
+    .vulcan-DataTable-module__mobileButton__-M0Hr {
+      position: relative;
+      display: inline-flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      gap: var(--vulcan-space-2);
+      min-width: 0;
+      height: 2.75rem;
+      padding: 0 var(--vulcan-space-3);
+      font: inherit;
+      font-size: var(--vulcan-text-sm);
+      font-weight: var(--vulcan-weight-medium);
+      color: var(--vulcan-color-fg);
+      background: var(--vulcan-color-bg-elevated);
+      border: 0.0625rem solid var(--vulcan-color-border-strong);
+      border-radius: var(--vulcan-radius-md);
+      cursor: pointer;
+    }
+
+    .vulcan-DataTable-module__sortSelect__M6mXr {
+      width: 100%;
+      height: 100%;
+      font: inherit;
+      color: inherit;
+      text-align: center;
+      background: transparent;
+      border: 0;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .vulcan-DataTable-module__filters__pr7iY {
+      display: none;
+    }
+    .vulcan-DataTable-module__filters__pr7iY[data-open] {
+      display: flex;
+    }
+
+    .vulcan-DataTable-module__chip__ycmug {
+      height: 2.75rem;
+    }
+
+    .vulcan-DataTable-module__bulkBar__8Loiv {
+      position: sticky;
+      bottom: max(var(--vulcan-space-4), env(safe-area-inset-bottom));
+      z-index: 2;
+      order: 10;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      margin-top: var(--vulcan-space-3);
+      padding: 0.625rem 0.625rem 0.625rem var(--vulcan-space-4);
+      color: var(--vulcan-color-fg-inverse);
+      background: var(--vulcan-color-bg-inverse);
+      border: 0;
+      border-radius: var(--vulcan-radius-lg);
+      box-shadow: var(--vulcan-shadow-lg);
+    }
+    .vulcan-DataTable-module__bulkCount__o-cMr {
+      margin: 0;
+      color: inherit;
+    }
+    .vulcan-DataTable-module__bulkActions__UQKtf {
+      grid-column: 1 / -1;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .vulcan-DataTable-module__bulkActions__UQKtf > * {
+      flex-shrink: 0;
+    }
+    .vulcan-DataTable-module__ghostButton__tu3uT,
+    .vulcan-DataTable-module__ghostButton__tu3uT:hover {
+      height: 2.5rem;
+      color: inherit;
+      background: transparent;
+    }
+
+    .vulcan-DataTable-module__tableWrap__z7VfA {
+      display: none;
+    }
+
+    .vulcan-DataTable-module__cards__AtWz8 {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .vulcan-DataTable-module__card__wyFIC {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      padding: 0.875rem var(--vulcan-space-4);
+      background: var(--vulcan-color-bg-elevated);
+      border: 0.0625rem solid var(--vulcan-color-border);
+      border-radius: var(--vulcan-radius-lg);
+    }
+    .vulcan-DataTable-module__card__wyFIC[data-selected] {
+      background: var(--vulcan-color-accent-subtle);
+      border-color: var(--vulcan-color-accent);
+    }
+
+    .vulcan-DataTable-module__cardHeader__uOvSQ {
+      display: flex;
+      align-items: center;
+      gap: var(--vulcan-space-3);
+    }
+
+    .vulcan-DataTable-module__cardTitleButton__HeJve {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--vulcan-space-2);
+      min-width: 0;
+      min-height: 2.75rem;
+      margin: calc(-1 * var(--vulcan-space-2)) 0;
+      padding: 0;
+      font: inherit;
+      color: var(--vulcan-color-fg-muted);
+      text-align: start;
+      background: none;
+      border: 0;
+      border-radius: var(--vulcan-radius-sm);
+      cursor: pointer;
+    }
+
+    .vulcan-DataTable-module__cardTitle__GY3wN {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.9375rem;
+      font-weight: var(--vulcan-weight-semibold);
+      line-height: 1.3;
+      color: var(--vulcan-color-fg);
+    }
+
+    .vulcan-DataTable-module__cardFields__l0lao {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--vulcan-space-1) var(--vulcan-space-3);
+      margin: 0;
+      font-size: 0.8125rem;
+    }
+    .vulcan-DataTable-module__cardFieldsIndented__NJ-5f {
+      margin-left: 1.75rem;
+    }
+
+    .vulcan-DataTable-module__cardField__Y2y5M {
+      display: contents;
+    }
+    .vulcan-DataTable-module__cardField__Y2y5M dt {
+      align-self: center;
+      font-family: var(--vulcan-font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vulcan-color-fg-muted);
+    }
+    .vulcan-DataTable-module__cardField__Y2y5M dd {
+      margin: 0;
+      color: var(--vulcan-color-fg);
+    }
+
+    .vulcan-DataTable-module__empty__s0Jz2 {
+      padding: var(--vulcan-space-8) 0;
+      height: auto;
+    }
+
+    .vulcan-DataTable-module__footer__1nvuh {
+      justify-content: center;
+      margin-top: var(--vulcan-space-3);
+      padding: var(--vulcan-space-3) 0 0;
+      background: transparent;
+    }
+    .vulcan-DataTable-module__pageSize__221LS,
+    .vulcan-DataTable-module__range__3L84r,
+    .vulcan-DataTable-module__pageNumber__oqi1W,
+    .vulcan-DataTable-module__pageGap__cHN-u {
+      display: none;
+    }
+    .vulcan-DataTable-module__pageOf__oIqkR {
+      display: inline;
+      padding: 0 var(--vulcan-space-2);
+    }
+    .vulcan-DataTable-module__pageButton__XIj1j {
+      min-width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+
+  @keyframes vulcan-DataTable-module__vulcan-table-editor-in__0ceAQ {
+    from {
+      opacity: 0;
+      transform: translateY(-0.25rem);
+    }
+  }
+
+  @keyframes vulcan-DataTable-module__vulcan-table-panel-in__cPk78 {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
     }
   }
 }

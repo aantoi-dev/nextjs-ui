@@ -7,4 +7,7 @@ import { Avatar, getInitials } from "./components/Avatar/Avatar.js";
 import { UserMenu } from "./components/UserMenu/UserMenu.js";
 import { isActiveHref } from "./utils/link.js";
 import { Navbar } from "./components/Navbar/Navbar.js";
-export { Avatar, Button, Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger, Input, Navbar, UserMenu, cx, getInitials, isActiveHref };
+import { Badge } from "./components/Badge/Badge.js";
+import { defaultLabels } from "./components/DataTable/types.js";
+import { DataTable } from "./components/DataTable/DataTable.js";
+export { Avatar, Badge, Button, DataTable, Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger, Input, Navbar, UserMenu, cx, defaultLabels as dataTableDefaultLabels, getInitials, isActiveHref };
