@@ -1,0 +1,10 @@
+export default function Page() {
+  return (
+    <main style={{ maxWidth: 720, margin: "0 auto", padding: "48px 24px" }}>
+      <h1>Équipe</h1>
+      <p style={{ color: "var(--obs-color-fg-muted)" }}>
+        Page de démonstration pour la navigation.
+      </p>
+    </main>
+  );
+}

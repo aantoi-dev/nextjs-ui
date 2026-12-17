@@ -1,0 +1,42 @@
+@layer obsidian.components {
+  .avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: var(--obs-radius-full);
+    color: var(--obs-color-accent);
+    background: var(--obs-color-accent-subtle);
+    box-shadow: inset 0 0 0 1px var(--obs-color-border);
+    user-select: none;
+  }
+
+  .sm {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.6875rem;
+  }
+  .md {
+    width: 2rem;
+    height: 2rem;
+    font-size: var(--obs-text-xs);
+  }
+  .lg {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: var(--obs-text-sm);
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .initials {
+    font-weight: var(--obs-weight-semibold);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+}
