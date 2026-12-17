@@ -54,6 +54,8 @@ export default function Page() {
 | `Navbar`                                                                  | client | responsive top bar: logo left, links centered, profile right; frosted glass in light mode, basalt with a glowing underline in dark mode; side drawer below 1024px; compact 48px bar on phones in landscape |
 | `UserMenu`                                                                | client | avatar button opening an account menu (name, email, entries, danger action)                                                                                                                                |
 | `Avatar`                                                                  | client | round picture with initials fallback, `size`: sm · md · lg                                                                                                                                                 |
+| `Badge`                                                                   | server | status pill, `variant`: neutral · accent · success · danger · outline, `dot`                                                                                                                               |
+| `DataTable`                                                               | client | search, column filters, sorting, pagination, row selection with bulk actions, editor panel under a clicked row; cards and a full-screen editor on phones; client or server mode                            |
 
 ### Navbar with Next.js
 
@@ -102,6 +104,49 @@ Render `<SiteNavbar />` at the top of `<body>` in `app/layout.tsx`. Tips:
 - For notched phones in landscape, export `viewport = { viewportFit: "cover" }` from your root layout: the navbar pads itself with the safe-area insets.
 
 No `transpilePackages` is needed: the package ships pre-built ESM.
+
+### DataTable
+
+Define the columns in a client component (they hold render functions):
+
+```tsx
+"use client";
+import { Badge, DataTable, type DataTableColumn } from "@vulcan/ui";
+
+const columns: DataTableColumn<Project>[] = [
+  { id: "name", header: "Nom", sortable: true, width: "30%" }, // first column = row title
+  { id: "owner", header: "Responsable", filter: { type: "select" } },
+  {
+    id: "status",
+    header: "Statut",
+    filter: { type: "select" },
+    cell: (p) => <Badge>{p.status}</Badge>,
+  },
+  { id: "budget", header: "Budget", sortable: true, align: "end", searchable: false },
+  { id: "updatedAt", header: "Mis à jour", sortable: true, hideOnMobile: true },
+];
+
+export function ProjectsTable({ projects }: { projects: Project[] }) {
+  return (
+    <DataTable
+      data={projects}
+      columns={columns}
+      getRowId={(p) => p.id}
+      label="Projets"
+      selectable
+      bulkActions={({ selectedIds, clearSelection }) => <Button size="sm">Archiver</Button>}
+      renderEditor={(project, { close }) => <ProjectForm project={project} onDone={close} />}
+    />
+  );
+}
+```
+
+- **Columns**: `value` (defaults to `row[id]`) drives sorting, filters and search; `cell` renders the content. Filters are `{ type: "select" }` (options default to the distinct values) or `{ type: "text" }`.
+- **Client mode** (default): pass every row; the table searches (case and accent insensitive), filters, sorts and paginates.
+- **Server mode**: set `manual`, pass only the current page and `rowCount`, and handle `onQueryChange`, which receives the whole query (`search`, `filters`, `sort`, `page`, `pageSize`) once per user action, e.g. to update `searchParams`. Every piece can also be controlled on its own (`search` / `onSearchChange`, `page` / `onPageChange`…). `loading` dims the rows while a page loads.
+- **Editor**: `renderEditor` opens under the clicked row (one at a time), and full screen on phones. Call `close()` after saving.
+- **Phones** (below 48rem): rows become cards titled by the first column, filters fold behind a "Filtres" button, sorting moves to a menu and the selection bar floats at the bottom.
+- Texts are French by default; override any of them with `labels`.
 
 ## Theming
 

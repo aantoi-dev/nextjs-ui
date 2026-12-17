@@ -43,7 +43,10 @@
   --vulcan-red-600: #c92a2a;
   --vulcan-red-700: #a51d1d;
 
+  --vulcan-green-50: #e6f4ea;
+  --vulcan-green-300: #7bd28d;
   --vulcan-green-500: #2f9e44;
+  --vulcan-green-700: #1f6f30;
 
   /* ---- Typography ("Coulée": Space Grotesk headings, Inter text, JetBrains Mono code) ----
    * The library ships font names only. Load the fonts in your app (e.g. next/font)
@@ -121,6 +124,9 @@
   --vulcan-color-bg-muted: var(--vulcan-basalt-100);
   /* Raised surfaces: menus, drawers, dialogs */
   --vulcan-color-bg-elevated: var(--vulcan-basalt-0);
+  /* Contrasting surfaces, e.g. a floating action bar */
+  --vulcan-color-bg-inverse: var(--vulcan-basalt-900);
+  --vulcan-color-fg-inverse: var(--vulcan-basalt-25);
   --vulcan-color-fg: var(--vulcan-basalt-900);
   --vulcan-color-fg-muted: var(--vulcan-basalt-600);
   --vulcan-color-fg-subtle: var(--vulcan-basalt-500);
@@ -136,6 +142,8 @@
   --vulcan-color-danger-hover: var(--vulcan-red-700);
   --vulcan-color-danger-fg: var(--vulcan-basalt-0);
   --vulcan-color-success: var(--vulcan-green-500);
+  --vulcan-color-success-fg: var(--vulcan-green-700);
+  --vulcan-color-success-subtle: var(--vulcan-green-50);
 
   --vulcan-color-focus-ring: var(--vulcan-lava-600);
   --vulcan-color-overlay: rgb(18 16 14 / 0.5);
@@ -194,6 +202,8 @@
   --vulcan-color-bg-subtle: var(--vulcan-basalt-900);
   --vulcan-color-bg-muted: var(--vulcan-basalt-800);
   --vulcan-color-bg-elevated: var(--vulcan-basalt-900);
+  --vulcan-color-bg-inverse: var(--vulcan-basalt-800);
+  --vulcan-color-fg-inverse: var(--vulcan-basalt-25);
   --vulcan-color-fg: var(--vulcan-basalt-25);
   --vulcan-color-fg-muted: var(--vulcan-basalt-400);
   --vulcan-color-fg-subtle: var(--vulcan-basalt-500);
@@ -208,6 +218,8 @@
   --vulcan-color-danger: var(--vulcan-red-400);
   --vulcan-color-danger-hover: var(--vulcan-red-300);
   --vulcan-color-danger-fg: var(--vulcan-basalt-950);
+  --vulcan-color-success-fg: var(--vulcan-green-300);
+  --vulcan-color-success-subtle: rgb(47 158 68 / 0.2);
 
   --vulcan-color-focus-ring: var(--vulcan-lava-400);
   --vulcan-color-overlay: rgb(0 0 0 / 0.65);
@@ -246,6 +258,8 @@
     --vulcan-color-bg-subtle: var(--vulcan-basalt-900);
     --vulcan-color-bg-muted: var(--vulcan-basalt-800);
     --vulcan-color-bg-elevated: var(--vulcan-basalt-900);
+    --vulcan-color-bg-inverse: var(--vulcan-basalt-800);
+    --vulcan-color-fg-inverse: var(--vulcan-basalt-25);
     --vulcan-color-fg: var(--vulcan-basalt-25);
     --vulcan-color-fg-muted: var(--vulcan-basalt-400);
     --vulcan-color-fg-subtle: var(--vulcan-basalt-500);
@@ -260,6 +274,8 @@
     --vulcan-color-danger: var(--vulcan-red-400);
     --vulcan-color-danger-hover: var(--vulcan-red-300);
     --vulcan-color-danger-fg: var(--vulcan-basalt-950);
+    --vulcan-color-success-fg: var(--vulcan-green-300);
+    --vulcan-color-success-subtle: rgb(47 158 68 / 0.2);
 
     --vulcan-color-focus-ring: var(--vulcan-lava-400);
     --vulcan-color-overlay: rgb(0 0 0 / 0.65);

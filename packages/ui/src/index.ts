@@ -8,6 +8,8 @@ export * from "./components/Dialog";
 export * from "./components/Avatar";
 export * from "./components/UserMenu";
 export * from "./components/Navbar";
+export * from "./components/Badge";
+export * from "./components/DataTable";
 export { cx } from "./utils/cx";
 export { isActiveHref } from "./utils/link";
 export type { LinkComponent, LinkComponentProps } from "./utils/link";
