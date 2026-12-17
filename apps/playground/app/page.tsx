@@ -21,6 +21,19 @@ export default function Page() {
       </header>
 
       <section>
+        <h6>Styles globaux</h6>
+        <h2>Typographie</h2>
+        <h3>Titre 3 · Basalte, scorie et pierre ponce</h3>
+        <h4>Titre 4 · Cartographier une éruption</h4>
+        <h5>Titre 5 · Température de surface</h5>
+        <p>
+          Le texte courant reste calme pour laisser la couleur aux actions. Un{" "}
+          <a href="/projets">lien dans le texte</a> se repère sans casser le rythme de la ligne, et
+          le <code>code en ligne</code> garde sa propre texture.
+        </p>
+      </section>
+
+      <section>
         <h2>Button (rendu serveur)</h2>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <Button>Primary</Button>
