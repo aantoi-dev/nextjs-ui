@@ -63,7 +63,7 @@ export function DialogContent({
         {children && <div className={styles.body}>{children}</div>}
         {!hideCloseButton && (
           <RadixDialog.Close className={styles.close} aria-label={closeLabel}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <svg width="1rem" height="1rem" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path
                 d="M4 4l8 8M12 4l-8 8"
                 stroke="currentColor"

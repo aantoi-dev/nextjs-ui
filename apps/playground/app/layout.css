@@ -1,0 +1,17 @@
+/* Page container. Phones (portrait, and landscape up to 500px tall) keep a centered
+   720px column; tablets and desktops use the full page width, with the same side
+   padding as the navbar so content lines up with the logo. */
+.page {
+  width: 100%;
+  max-width: 45rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+@media (min-width: 48rem) and (min-height: 31.3125rem) {
+  .page {
+    max-width: none;
+    padding-left: max(var(--vulcan-space-4), env(safe-area-inset-left));
+    padding-right: max(var(--vulcan-space-4), env(safe-area-inset-right));
+  }
+}

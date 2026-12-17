@@ -15,7 +15,7 @@ export function SignupForm() {
         e.preventDefault();
         setSubmitted(true);
       }}
-      style={{ display: "grid", gap: 16, maxWidth: 360 }}
+      style={{ display: "grid", gap: "1rem", maxWidth: "22.5rem" }}
     >
       <Input
         label="Email"

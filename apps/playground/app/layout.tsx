@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@vulcan/ui/styles.css";
 import "./fonts.css";
+import "./layout.css";
 import { fontVariables } from "./fonts";
 import { SiteNavbar } from "./site-navbar";
 

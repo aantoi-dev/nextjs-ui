@@ -19,7 +19,7 @@
     -webkit-backdrop-filter: var(--vulcan-navbar-backdrop);
     backdrop-filter: var(--vulcan-navbar-backdrop);
     /* Inset shadow instead of a border: the bar is exactly --vulcan-navbar-bar-height tall */
-    box-shadow: inset 0 -1px 0 var(--vulcan-navbar-border);
+    box-shadow: inset 0 -0.0625rem 0 var(--vulcan-navbar-border);
     /* Notch / dynamic island when the app uses viewport-fit=cover */
     padding-top: env(safe-area-inset-top);
   }
@@ -65,8 +65,8 @@
     border-radius: var(--vulcan-radius-sm);
   }
   .logo:focus-visible {
-    outline: 2px solid var(--vulcan-color-focus-ring);
-    outline-offset: 4px;
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.25rem;
   }
   .logo :is(img, svg) {
     display: block;
@@ -97,8 +97,8 @@
     background: var(--vulcan-color-bg-muted);
   }
   .menuButton:focus-visible {
-    outline: 2px solid var(--vulcan-color-focus-ring);
-    outline-offset: 2px;
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.125rem;
   }
 
   /* ---- Inline links (desktop) ---- */
@@ -146,8 +146,8 @@
     background: var(--vulcan-navbar-link-hover-bg);
   }
   .link:focus-visible {
-    outline: 2px solid var(--vulcan-color-focus-ring);
-    outline-offset: -2px;
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: -0.125rem;
     border-radius: max(var(--vulcan-navbar-link-radius), var(--vulcan-radius-md));
   }
   /* Accent underline at the bottom of the bar (shown when --vulcan-navbar-underline is 1) */
@@ -157,8 +157,8 @@
     left: var(--vulcan-space-3);
     right: var(--vulcan-space-3);
     bottom: 0;
-    height: 2px;
-    border-radius: 2px 2px 0 0;
+    height: 0.125rem;
+    border-radius: 0.125rem 0.125rem 0 0;
     background: var(--vulcan-color-accent);
     opacity: var(--vulcan-navbar-underline);
     transform: scaleX(0);
@@ -223,7 +223,7 @@
     background: var(--vulcan-navbar-drawer-bg);
     -webkit-backdrop-filter: var(--vulcan-navbar-drawer-backdrop);
     backdrop-filter: var(--vulcan-navbar-drawer-backdrop);
-    border-right: 1px solid var(--vulcan-navbar-drawer-border);
+    border-right: 0.0625rem solid var(--vulcan-navbar-drawer-border);
     box-shadow: var(--vulcan-shadow-lg);
     animation: vulcan-navbar-slide-in var(--vulcan-duration-normal) var(--vulcan-ease-out);
   }
@@ -241,7 +241,7 @@
     flex-shrink: 0;
     height: var(--vulcan-navbar-bar-height);
     padding: 0 var(--vulcan-space-2) 0 var(--vulcan-space-4);
-    box-shadow: inset 0 -1px 0 var(--vulcan-navbar-drawer-border);
+    box-shadow: inset 0 -0.0625rem 0 var(--vulcan-navbar-drawer-border);
   }
   .drawerHeader .menuButton {
     margin-left: 0;
@@ -257,7 +257,7 @@
   .drawerList {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 0.125rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -270,12 +270,12 @@
     gap: var(--vulcan-space-3);
     min-height: 3rem;
     margin: 0 var(--vulcan-navbar-drawer-item-inset);
-    padding: 0 var(--vulcan-space-4) 0 calc(var(--vulcan-space-4) - 3px);
+    padding: 0 var(--vulcan-space-4) 0 calc(var(--vulcan-space-4) - 0.1875rem);
     font-size: var(--vulcan-text-md);
     font-weight: var(--vulcan-weight-medium);
     color: var(--vulcan-color-fg-muted);
     text-decoration: none;
-    border-left: 3px solid transparent;
+    border-left: 0.1875rem solid transparent;
     border-radius: var(--vulcan-navbar-drawer-item-radius);
     transition:
       background-color var(--vulcan-duration-fast) ease,
@@ -286,8 +286,8 @@
     background: var(--vulcan-color-bg-muted);
   }
   .drawerLink:focus-visible {
-    outline: 2px solid var(--vulcan-color-focus-ring);
-    outline-offset: -2px;
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: -0.125rem;
   }
   .drawerLink[data-active] {
     color: var(--vulcan-navbar-drawer-active-fg);
@@ -298,11 +298,11 @@
   .drawerFooter {
     flex-shrink: 0;
     padding: var(--vulcan-space-4);
-    box-shadow: inset 0 1px 0 var(--vulcan-navbar-drawer-border);
+    box-shadow: inset 0 0.0625rem 0 var(--vulcan-navbar-drawer-border);
   }
 
   /* No backdrop-filter support: fall back to opaque surfaces so text stays readable */
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @supports not ((backdrop-filter: blur(0.0625rem)) or (-webkit-backdrop-filter: blur(0.0625rem))) {
     .navbar {
       background: var(--vulcan-color-bg);
     }
@@ -312,7 +312,7 @@
   }
 
   /* Phones in landscape: tighter drawer rows so more entries fit */
-  @media (orientation: landscape) and (max-height: 500px) {
+  @media (orientation: landscape) and (max-height: 31.25rem) {
     .drawerLink {
       min-height: 2.5rem;
       font-size: var(--vulcan-text-sm);
@@ -327,9 +327,9 @@
 
   .srOnly {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
+    width: 0.0625rem;
+    height: 0.0625rem;
+    margin: -0.0625rem;
     padding: 0;
     overflow: hidden;
     clip: rect(0 0 0 0);

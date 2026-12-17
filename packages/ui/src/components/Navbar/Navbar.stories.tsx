@@ -58,7 +58,7 @@ const meta = {
   render: (args) => (
     <>
       <Navbar {...args} />
-      <main style={{ padding: 24, maxWidth: 720, margin: "0 auto" }}>
+      <main style={{ padding: "1.5rem", maxWidth: "45rem", margin: "0 auto" }}>
         {Array.from({ length: 12 }, (_, i) => (
           <p key={i} style={{ color: "var(--vulcan-color-fg-muted)" }}>
             Contenu de la page, paragraphe {i + 1}. Faites défiler pour vérifier que la barre reste
