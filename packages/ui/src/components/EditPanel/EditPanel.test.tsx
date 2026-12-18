@@ -177,6 +177,39 @@ describe("EditPanel", () => {
     expect(onSubmit.mock.results[0]?.value).toBe("Fogo");
   });
 
+  it("lets the browser validate the form by default", async () => {
+    const onSubmit = vi.fn((event: FormEvent<HTMLFormElement>) => event.preventDefault());
+    render(
+      <EditPanel
+        defaultOpen
+        title="Projet"
+        onSubmit={onSubmit}
+        footer={<Button type="submit">Enregistrer</Button>}
+      >
+        <Input label="Email" type="email" required />
+      </EditPanel>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it("leaves validation to the caller with noValidate", async () => {
+    const onSubmit = vi.fn((event: FormEvent<HTMLFormElement>) => event.preventDefault());
+    render(
+      <EditPanel
+        defaultOpen
+        title="Projet"
+        onSubmit={onSubmit}
+        noValidate
+        footer={<Button type="submit">Enregistrer</Button>}
+      >
+        <Input label="Email" type="email" required />
+      </EditPanel>,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Enregistrer" }));
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
+
   it("works controlled and accepts custom labels", async () => {
     function Controlled() {
       const [open, setOpen] = useState(true);

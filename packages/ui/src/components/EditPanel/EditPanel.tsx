@@ -64,6 +64,12 @@ export interface EditPanelProps {
    * `type="submit"` button in the footer submits the fields of the body.
    */
   onSubmit?: (event: FormEvent<HTMLFormElement>) => void;
+  /**
+   * Turns off the browser's own validation of that form (`noValidate`), for forms
+   * that validate in JavaScript and show their own messages. Needs `onSubmit`.
+   * @default false
+   */
+  noValidate?: boolean;
   /** Action buttons, in a footer that stays at the bottom while the body scrolls. */
   footer?: ReactNode;
   /** Panel body, typically the form fields. */
@@ -117,6 +123,7 @@ export function EditPanel({
   onDiscard,
   submitting = false,
   onSubmit,
+  noValidate = false,
   footer,
   children,
   labels: labelsProp,
@@ -223,7 +230,7 @@ export function EditPanel({
           </div>
 
           {onSubmit ? (
-            <form className={styles.main} onSubmit={onSubmit}>
+            <form className={styles.main} onSubmit={onSubmit} noValidate={noValidate}>
               {content}
             </form>
           ) : (
