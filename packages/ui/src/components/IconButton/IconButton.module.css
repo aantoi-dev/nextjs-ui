@@ -1,0 +1,81 @@
+@layer vulcan.components {
+  .button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: var(--vulcan-color-fg-muted);
+    background: transparent;
+    border: 0.0625rem solid transparent;
+    border-radius: var(--vulcan-radius-md);
+    cursor: pointer;
+    transition:
+      color var(--vulcan-duration-fast) ease,
+      background-color var(--vulcan-duration-fast) ease,
+      border-color var(--vulcan-duration-fast) ease;
+  }
+  .button:focus-visible {
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.125rem;
+  }
+  .button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .icon {
+    display: inline-flex;
+    font-size: 1.25em;
+  }
+  .icon > svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  .sm {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.875rem;
+  }
+  .md {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1rem;
+  }
+  .lg {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.125rem;
+  }
+
+  .ghost:hover:not(:disabled) {
+    color: var(--vulcan-color-fg);
+    background: var(--vulcan-color-bg-muted);
+  }
+
+  .secondary {
+    color: var(--vulcan-color-fg);
+    background: var(--vulcan-color-bg-elevated);
+    border-color: var(--vulcan-color-border-strong);
+  }
+  .secondary:hover:not(:disabled) {
+    background: var(--vulcan-color-bg-muted);
+  }
+
+  /* On a photo: same look in both themes. */
+  .overlay {
+    color: #fff;
+    background: rgb(18 16 14 / 0.35);
+    border-color: rgb(255 255 255 / 0.35);
+    border-radius: var(--vulcan-radius-full);
+    backdrop-filter: blur(0.625rem);
+  }
+  .overlay:hover:not(:disabled) {
+    background: rgb(18 16 14 / 0.55);
+    border-color: rgb(255 255 255 / 0.6);
+  }
+  .overlay:focus-visible {
+    outline-color: var(--vulcan-lava-300);
+  }
+}

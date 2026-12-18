@@ -57,6 +57,14 @@ export default function Page() {
 | `Badge`                                                                   | server | status pill, `variant`: neutral · accent · success · danger · outline, `dot`                                                                                                                               |
 | `DataTable`                                                               | client | search, column filters, sorting, pagination, row selection with bulk actions, editor panel under a clicked row; cards and a full-screen editor on phones; client or server mode                            |
 | `EditPanel`, `EditPanelClose`                                             | client | side panel for a form: fixed header and footer, scrolling body, unsaved-changes banner, locked saving state; `size`: sm · md · lg, full screen on phones                                                   |
+| `IconButton`                                                              | server | icon-only button with a required `label`; `variant`: ghost · secondary · overlay (round, translucent, for photos), `size`: sm · md · lg                                                                    |
+| `Progress`                                                                | server | thin bar with `role="progressbar"`; `value`, `max`, `label`, `valueText`; turns green when complete                                                                                                        |
+| `HeroBanner`, `HeroBannerChip`                                            | server | wide photo banner (`src` or `media`) with a gradient, eyebrow, title, description, `meta` chips, `previous` / `next` slots and an `aside` that moves under the photo on phones                             |
+| `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`                          | client | underlined tabs (Radix), arrow keys, sideways scroll on phones, optional `icon` per tab                                                                                                                    |
+| `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`      | client | bordered cards that fold, one open at a time (Radix); `start` / `end` slots in the header                                                                                                                  |
+| `NumberField`                                                             | client | compact numeric field: mono digits, `suffix` unit, target as placeholder, `hideLabel`; text input with `inputMode="decimal"`                                                                               |
+| `Select`                                                                  | client | compact select (Radix): options with a `description`, `placeholder`, `menuTitle` / `menuHint`, `mono`                                                                                                      |
+| `Checkbox`                                                                | client | native checkbox with a custom box; `shape`: square · round, `size`, `hideLabel` (2.75rem touch area)                                                                                                       |
 
 ### Navbar with Next.js
 
@@ -208,6 +216,10 @@ export function EditProject({ project }: { project: Project }) {
 - **Unsaved changes**: while `dirty`, Escape, a click outside, the close button and `EditPanelClose` show a banner in place of the footer: "Quitter sans enregistrer" calls `onDiscard` then closes, "Continuer l'édition" (or Escape) goes back to the form.
 - **Saving**: while `submitting`, the panel cannot be closed and its fields and buttons are disabled; screen readers hear "Enregistrement en cours…".
 - Open and close it controlled (`open` / `onOpenChange`) or not (`defaultOpen`, `trigger`). Texts are French by default; override them with `labels`.
+
+### Workout log (playground)
+
+The playground's `/programmes` page puts these components together in a sports program screen: `HeroBanner` with `IconButton` arrows to switch program, `Tabs` for the weeks, then each session's exercises with one row per set (`NumberField` for reps and load, `Select` for the RPE, a round `Checkbox` for "done"). Larger screens show every session as a card; phones show them in an `Accordion`. The workout-specific pieces (set rows, status rules) live in the playground, not in the library.
 
 ## Theming
 

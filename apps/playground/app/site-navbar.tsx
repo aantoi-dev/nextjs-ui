@@ -7,6 +7,7 @@ import { Navbar, UserMenu, type NavbarItem } from "@vulcan/ui";
 const items: NavbarItem[] = [
   { label: "Accueil", href: "/" },
   { label: "Projets", href: "/projets" },
+  { label: "Programmes", href: "/programmes" },
   { label: "Équipe", href: "/equipe" },
   { label: "Contact", href: "/contact" },
 ];

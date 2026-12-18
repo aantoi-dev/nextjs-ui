@@ -1,0 +1,189 @@
+@layer vulcan.components {
+  .root {
+    --vulcan-hero-pad-x: var(--vulcan-space-4);
+    --vulcan-hero-aside-width: 16.25rem;
+    position: relative;
+  }
+
+  .media {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: var(--vulcan-hero-height, 22.5rem);
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(135deg, #1f140f, #4a1d0c 45%, #a8400f 80%, #e8790f);
+  }
+
+  .image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .image > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgb(12 10 9 / 0.88) 0%,
+      rgb(12 10 9 / 0.45) 45%,
+      rgb(12 10 9 / 0.05) 100%
+    );
+  }
+
+  .previous,
+  .next {
+    position: absolute;
+    z-index: 1;
+    top: var(--vulcan-space-3);
+  }
+  .previous {
+    left: var(--vulcan-space-3);
+  }
+  .next {
+    right: var(--vulcan-space-3);
+  }
+
+  .content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vulcan-space-2);
+    padding: 4.5rem var(--vulcan-hero-pad-x) 1.25rem;
+  }
+
+  .eyebrow {
+    font-family: var(--vulcan-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--vulcan-eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--vulcan-lava-300);
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--vulcan-font-heading);
+    font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+    font-weight: var(--vulcan-heading-weight);
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .description {
+    max-width: 42.5rem;
+    margin: 0;
+    font-size: var(--vulcan-text-sm);
+    line-height: 1.5;
+    color: rgb(255 255 255 / 0.82);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin-top: 0.125rem;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    height: 1.75rem;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: var(--vulcan-weight-medium);
+    color: #fff;
+    white-space: nowrap;
+    background: rgb(255 255 255 / 0.1);
+    border: 0.0625rem solid rgb(255 255 255 / 0.3);
+    border-radius: var(--vulcan-radius-full);
+    backdrop-filter: blur(0.375rem);
+  }
+  .chipIcon {
+    display: inline-flex;
+  }
+  .chipIcon > svg {
+    width: 0.8125rem;
+    height: 0.8125rem;
+  }
+
+  /* Phones: the aside sits under the photo, on the page background. */
+  .aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vulcan-space-3);
+    padding: var(--vulcan-space-4);
+    background: var(--vulcan-color-bg-elevated);
+    border-bottom: 0.0625rem solid var(--vulcan-color-border);
+  }
+
+  @media (min-width: 48rem) {
+    .root {
+      --vulcan-hero-pad-x: var(--vulcan-space-10);
+    }
+    .root[data-arrows] {
+      --vulcan-hero-pad-x: 6rem;
+    }
+
+    .media {
+      min-height: var(--vulcan-hero-height, 23.75rem);
+    }
+
+    .previous,
+    .next {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .previous {
+      left: var(--vulcan-space-6);
+    }
+    .next {
+      right: var(--vulcan-space-6);
+    }
+
+    .content {
+      gap: var(--vulcan-space-3);
+      padding: var(--vulcan-space-12) var(--vulcan-hero-pad-x) var(--vulcan-space-10);
+    }
+    .root[data-aside] .content {
+      padding-right: calc(var(--vulcan-hero-pad-x) + var(--vulcan-hero-aside-width) + 2.5rem);
+    }
+
+    .description {
+      font-size: var(--vulcan-text-md);
+      line-height: 1.55;
+    }
+    .meta {
+      gap: var(--vulcan-space-2);
+      margin-top: 0.375rem;
+    }
+
+    /* On the photo: light text and translucent tracks. */
+    .aside {
+      --vulcan-color-fg: #fff;
+      --vulcan-color-fg-muted: rgb(255 255 255 / 0.8);
+      --vulcan-progress-track: rgb(255 255 255 / 0.2);
+      --vulcan-progress-fill: var(--vulcan-lava-300);
+      position: absolute;
+      right: var(--vulcan-hero-pad-x);
+      bottom: var(--vulcan-space-10);
+      width: var(--vulcan-hero-aside-width);
+      padding: 0;
+      color: #fff;
+      background: none;
+      border: 0;
+    }
+  }
+}
