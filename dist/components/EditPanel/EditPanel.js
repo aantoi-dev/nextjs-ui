@@ -51,7 +51,7 @@ function WarningIcon() {
 * footer, scrolling body, unsaved-changes confirmation and a locked saving state.
 * Full screen on phones (below 48rem).
 */
-function EditPanel({ open: openProp, defaultOpen = false, onOpenChange, trigger, title, eyebrow, description, size = "md", dirty = false, onDiscard, submitting = false, onSubmit, footer, children, labels: labelsProp, className }) {
+function EditPanel({ open: openProp, defaultOpen = false, onOpenChange, trigger, title, eyebrow, description, size = "md", dirty = false, onDiscard, submitting = false, onSubmit, noValidate = false, footer, children, labels: labelsProp, className }) {
 	const labels = {
 		...defaultLabels,
 		...labelsProp
@@ -163,6 +163,7 @@ function EditPanel({ open: openProp, defaultOpen = false, onOpenChange, trigger,
 				onSubmit ? /* @__PURE__ */ jsx("form", {
 					className: EditPanel_module_default.main,
 					onSubmit,
+					noValidate,
 					children: content
 				}) : /* @__PURE__ */ jsx("div", {
 					className: EditPanel_module_default.main,

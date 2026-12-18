@@ -42,6 +42,12 @@ export interface EditPanelProps {
      * `type="submit"` button in the footer submits the fields of the body.
      */
     onSubmit?: (event: FormEvent<HTMLFormElement>) => void;
+    /**
+     * Turns off the browser's own validation of that form (`noValidate`), for forms
+     * that validate in JavaScript and show their own messages. Needs `onSubmit`.
+     * @default false
+     */
+    noValidate?: boolean;
     /** Action buttons, in a footer that stays at the bottom while the body scrolls. */
     footer?: ReactNode;
     /** Panel body, typically the form fields. */
@@ -57,4 +63,4 @@ export declare const EditPanelClose: import("react").ForwardRefExoticComponent<R
  * footer, scrolling body, unsaved-changes confirmation and a locked saving state.
  * Full screen on phones (below 48rem).
  */
-export declare function EditPanel({ open: openProp, defaultOpen, onOpenChange, trigger, title, eyebrow, description, size, dirty, onDiscard, submitting, onSubmit, footer, children, labels: labelsProp, className, }: EditPanelProps): import("react").JSX.Element;
+export declare function EditPanel({ open: openProp, defaultOpen, onOpenChange, trigger, title, eyebrow, description, size, dirty, onDiscard, submitting, onSubmit, noValidate, footer, children, labels: labelsProp, className, }: EditPanelProps): import("react").JSX.Element;
