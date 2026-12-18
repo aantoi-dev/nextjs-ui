@@ -1,6 +1,7 @@
 "use client";
 import * as RadixDialog from "@radix-ui/react-dialog";
-import { Fragment, useCallback, useId, useMemo, useState } from "react";
+import { Fragment, useId, useMemo, useState } from "react";
+import { useControllableState } from "../../hooks/useControllableState.js";
 import { useMediaQuery } from "../../hooks/useMediaQuery.js";
 import { cx } from "../../utils/cx.js";
 import DataTable_module_default from "./DataTable.module.css.js";
@@ -11,15 +12,6 @@ import { jsx, jsxs } from "react/jsx-runtime";
 // src/components/DataTable/DataTable.tsx
 /** Phones: cards instead of rows, and the editor opens as a full-screen panel. */
 var MOBILE_QUERY = "(max-width: 47.999rem)";
-function useControllable(value, defaultValue, onChange) {
-	const [inner, setInner] = useState(defaultValue);
-	const controlled = value !== void 0;
-	const set = useCallback((next) => {
-		if (!controlled) setInner(next);
-		onChange?.(next);
-	}, [controlled, onChange]);
-	return [controlled ? value : inner, set];
-}
 function Checkbox({ checked, indeterminate = false, label, onChange }) {
 	return /* @__PURE__ */ jsx("input", {
 		type: "checkbox",
@@ -83,13 +75,13 @@ function DataTable({ data, columns, getRowId, label, manual = false, rowCount, l
 	const id = useId();
 	const isMobile = useMediaQuery(MOBILE_QUERY);
 	const [filtersOpen, setFiltersOpen] = useState(false);
-	const [search, setSearchState] = useControllable(searchProp, defaultSearch, onSearchChange);
-	const [filters, setFiltersState] = useControllable(filtersProp, defaultFilters, onFiltersChange);
-	const [sort, setSortState] = useControllable(sortProp, defaultSort, onSortChange);
-	const [page, setPageState] = useControllable(pageProp, defaultPage, onPageChange);
-	const [pageSize, setPageSizeState] = useControllable(pageSizeProp, defaultPageSize, onPageSizeChange);
-	const [selectedIds, setSelectedIds] = useControllable(selectedProp, defaultSelectedIds, onSelectionChange);
-	const [expandedId, setExpandedId] = useControllable(expandedProp, defaultExpandedId, onExpandedChange);
+	const [search, setSearchState] = useControllableState(searchProp, defaultSearch, onSearchChange);
+	const [filters, setFiltersState] = useControllableState(filtersProp, defaultFilters, onFiltersChange);
+	const [sort, setSortState] = useControllableState(sortProp, defaultSort, onSortChange);
+	const [page, setPageState] = useControllableState(pageProp, defaultPage, onPageChange);
+	const [pageSize, setPageSizeState] = useControllableState(pageSizeProp, defaultPageSize, onPageSizeChange);
+	const [selectedIds, setSelectedIds] = useControllableState(selectedProp, defaultSelectedIds, onSelectionChange);
+	const [expandedId, setExpandedId] = useControllableState(expandedProp, defaultExpandedId, onExpandedChange);
 	const processed = useMemo(() => manual ? [...data] : processRows(data, columns, {
 		search,
 		filters,

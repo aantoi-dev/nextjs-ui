@@ -118,6 +118,11 @@
   /* Space the sticky bar takes. Reuse it, e.g. html { scroll-padding-top: var(--vulcan-navbar-height); } */
   --vulcan-navbar-height: var(--vulcan-navbar-bar-height);
 
+  /* ---- Edit panel: widths on screens of 48rem and wider (full screen below) ---- */
+  --vulcan-edit-panel-width-sm: 24rem;
+  --vulcan-edit-panel-width-md: 32rem;
+  --vulcan-edit-panel-width-lg: 48rem;
+
   /* ---- Semantic tokens: light theme ---- */
   --vulcan-color-bg: var(--vulcan-basalt-25);
   --vulcan-color-bg-subtle: var(--vulcan-basalt-50);

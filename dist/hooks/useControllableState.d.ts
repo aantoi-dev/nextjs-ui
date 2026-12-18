@@ -1,0 +1,6 @@
+/**
+ * State that a parent may control: `value` wins when defined, otherwise the
+ * component keeps its own state starting at `defaultValue`. `onChange` is called
+ * on every change either way.
+ */
+export declare function useControllableState<V>(value: V | undefined, defaultValue: V, onChange: ((value: V) => void) | undefined): [V, (value: V) => void];
