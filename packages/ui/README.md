@@ -56,6 +56,7 @@ export default function Page() {
 | `Avatar`                                                                  | client | round picture with initials fallback, `size`: sm · md · lg                                                                                                                                                 |
 | `Badge`                                                                   | server | status pill, `variant`: neutral · accent · success · danger · outline, `dot`                                                                                                                               |
 | `DataTable`                                                               | client | search, column filters, sorting, pagination, row selection with bulk actions, editor panel under a clicked row; cards and a full-screen editor on phones; client or server mode                            |
+| `EditPanel`, `EditPanelClose`                                             | client | side panel for a form: fixed header and footer, scrolling body, unsaved-changes banner, locked saving state; `size`: sm · md · lg, full screen on phones                                                   |
 
 ### Navbar with Next.js
 
@@ -147,6 +148,66 @@ export function ProjectsTable({ projects }: { projects: Project[] }) {
 - **Editor**: `renderEditor` opens under the clicked row (one at a time), and full screen on phones. Call `close()` after saving.
 - **Phones** (below 48rem): rows become cards titled by the first column, filters fold behind a "Filtres" button, sorting moves to a menu and the selection bar floats at the bottom.
 - Texts are French by default; override any of them with `labels`.
+
+### EditPanel
+
+A modal panel that slides in from the right to hold a form. It is independent of `DataTable`: open it from any button.
+
+```tsx
+"use client";
+import { Button, EditPanel, EditPanelClose, Input } from "@vulcan/ui";
+
+export function EditProject({ project }: { project: Project }) {
+  const [open, setOpen] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSaving(true);
+    await updateProject(new FormData(event.currentTarget));
+    setSaving(false);
+    setDirty(false);
+    setOpen(false);
+  }
+
+  return (
+    <EditPanel
+      open={open}
+      onOpenChange={setOpen}
+      trigger={<Button>Modifier</Button>}
+      eyebrow="Modifier le projet"
+      title={project.name}
+      description="Mis à jour le 8 déc. 2026"
+      size="md"
+      dirty={dirty}
+      onDiscard={() => setDirty(false)}
+      submitting={saving}
+      onSubmit={save}
+      footer={
+        <>
+          <EditPanelClose asChild>
+            <Button variant="secondary">Annuler</Button>
+          </EditPanelClose>
+          <Button type="submit" loading={saving}>
+            Enregistrer
+          </Button>
+        </>
+      }
+    >
+      <div onChange={() => setDirty(true)}>
+        <Input name="name" label="Nom" defaultValue={project.name} />
+      </div>
+    </EditPanel>
+  );
+}
+```
+
+- **Sizes**: `sm` 24rem, `md` 32rem (default), `lg` 48rem, set by the `--vulcan-edit-panel-width-*` tokens. Below 48rem the panel is full screen.
+- **Form**: with `onSubmit`, the body and the footer sit in one `<form>`, so a `type="submit"` button in the footer submits the fields.
+- **Unsaved changes**: while `dirty`, Escape, a click outside, the close button and `EditPanelClose` show a banner in place of the footer: "Quitter sans enregistrer" calls `onDiscard` then closes, "Continuer l'édition" (or Escape) goes back to the form.
+- **Saving**: while `submitting`, the panel cannot be closed and its fields and buttons are disabled; screen readers hear "Enregistrement en cours…".
+- Open and close it controlled (`open` / `onOpenChange`) or not (`defaultOpen`, `trigger`). Texts are French by default; override them with `labels`.
 
 ## Theming
 
