@@ -1,0 +1,83 @@
+@layer vulcan.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .list {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 0.0625rem solid var(--vulcan-color-border);
+  }
+  .list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .trigger {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.375rem;
+    height: 3.25rem;
+    padding: 0 var(--vulcan-space-4);
+    font-family: inherit;
+    font-size: var(--vulcan-text-sm);
+    font-weight: var(--vulcan-weight-medium);
+    color: var(--vulcan-color-fg-subtle);
+    white-space: nowrap;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: color var(--vulcan-duration-fast) ease;
+  }
+  .trigger:hover:not(:disabled) {
+    color: var(--vulcan-color-fg);
+  }
+  .trigger[data-state="active"] {
+    font-weight: var(--vulcan-weight-semibold);
+    color: var(--vulcan-color-fg);
+  }
+  .trigger[data-state="active"]::after {
+    content: "";
+    position: absolute;
+    right: 0.625rem;
+    bottom: -0.0625rem;
+    left: 0.625rem;
+    height: 0.1875rem;
+    background: var(--vulcan-color-accent);
+    border-radius: 0.1875rem 0.1875rem 0 0;
+  }
+  .trigger:focus-visible {
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: -0.25rem;
+    border-radius: var(--vulcan-radius-md);
+  }
+  .trigger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .icon {
+    display: inline-flex;
+    color: var(--vulcan-color-success-fg);
+  }
+  .icon > svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .content:focus-visible {
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.25rem;
+  }
+
+  @media (max-width: 47.999rem) {
+    .trigger {
+      height: 3rem;
+      padding: 0 0.875rem;
+    }
+  }
+}

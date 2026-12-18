@@ -1,0 +1,109 @@
+@layer vulcan.components {
+  .root {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vulcan-space-3);
+  }
+
+  .item {
+    background: var(--vulcan-color-bg-elevated);
+    border: 0.0625rem solid var(--vulcan-color-border);
+    border-radius: var(--vulcan-radius-lg);
+  }
+  .item[data-state="open"] {
+    border-color: var(--vulcan-color-border-strong);
+  }
+
+  .header {
+    margin: 0;
+    font: inherit;
+  }
+
+  .trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--vulcan-space-3);
+    width: 100%;
+    padding: 0.875rem;
+    font: inherit;
+    color: var(--vulcan-color-fg);
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: inherit;
+    cursor: pointer;
+  }
+  .trigger:focus-visible {
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: -0.125rem;
+  }
+
+  .start,
+  .end {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .label {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .chevron {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--vulcan-color-fg-muted);
+    transition: transform var(--vulcan-duration-normal) var(--vulcan-ease-out);
+  }
+  .trigger[data-state="open"] .chevron {
+    transform: rotate(180deg);
+  }
+
+  .content {
+    overflow: hidden;
+  }
+  .content[data-state="open"] {
+    animation: vulcan-accordion-open var(--vulcan-duration-normal) var(--vulcan-ease-out);
+  }
+  .content[data-state="closed"] {
+    animation: vulcan-accordion-close var(--vulcan-duration-normal) var(--vulcan-ease-out);
+  }
+
+  .inner {
+    border-top: 0.0625rem solid var(--vulcan-color-border);
+  }
+
+  @media (min-width: 48rem) {
+    .trigger {
+      gap: var(--vulcan-space-4);
+      padding: 1.125rem 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chevron {
+      transition: none;
+    }
+    .content[data-state] {
+      animation: none;
+    }
+  }
+
+  @keyframes vulcan-accordion-open {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes vulcan-accordion-close {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}

@@ -1,0 +1,359 @@
+/* Sports program screen: cards on larger screens (variant B), accordion on phones (variant A). */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: var(--vulcan-font-mono);
+  font-weight: 500;
+}
+
+.eyebrow,
+.eyebrowAccent {
+  font-family: var(--vulcan-font-mono);
+  font-size: 0.65625rem;
+  font-weight: 500;
+  letter-spacing: var(--vulcan-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--vulcan-color-fg-subtle);
+}
+.eyebrowAccent {
+  font-size: 0.6875rem;
+  color: var(--vulcan-color-accent);
+}
+
+/* ---------- Hero aside ---------- */
+.heroProgress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.heroProgressLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--vulcan-color-fg-muted);
+}
+.heroProgressLabel .mono {
+  color: var(--vulcan-color-fg);
+}
+
+/* ---------- Week tabs ---------- */
+.weekTabs {
+  padding: 0 0.25rem;
+  background: var(--vulcan-color-bg);
+}
+.shortLabel {
+  display: none;
+}
+
+.week {
+  padding: 1.25rem 1rem 2rem;
+}
+
+.weekHead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+}
+.weekTitle {
+  margin: 0.25rem 0 0;
+  font-size: 1.375rem;
+}
+.weekProgress {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--vulcan-color-fg-muted);
+}
+.weekProgress > span {
+  flex-shrink: 0;
+}
+.weekProgress strong {
+  color: var(--vulcan-color-fg);
+}
+
+/* ---------- Sessions ---------- */
+.cards {
+  display: none;
+}
+
+.sessionTitles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.sessionTitle {
+  font-family: var(--vulcan-font-heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--vulcan-color-fg);
+}
+.sessionMeta {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--vulcan-color-fg-muted);
+}
+
+.disc,
+.discDone {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.discDone {
+  color: var(--vulcan-color-success-fg);
+  background: var(--vulcan-color-success-subtle);
+  border-radius: 999rem;
+}
+.discDone svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.disc svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.discTrack,
+.discFill {
+  fill: none;
+  stroke-width: 3;
+}
+.discTrack {
+  stroke: var(--vulcan-color-bg-muted);
+}
+.discFill {
+  stroke: var(--vulcan-color-accent);
+  stroke-linecap: round;
+}
+.disc > span {
+  position: relative;
+  font-family: var(--vulcan-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--vulcan-color-fg-subtle);
+}
+.disc > span[data-started] {
+  color: var(--vulcan-color-accent);
+}
+
+.rule {
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  font-size: 0.8125rem;
+  color: var(--vulcan-color-fg-muted);
+  background: var(--vulcan-color-bg-subtle);
+  border-top: 1px solid var(--vulcan-color-border);
+  border-radius: 0 0 var(--vulcan-radius-lg) var(--vulcan-radius-lg);
+}
+
+/* ---------- Exercise log ---------- */
+.exercise {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.875rem 0.875rem 0.625rem;
+  border-top: 1px solid var(--vulcan-color-border);
+}
+.exercise:first-child {
+  border-top: 0;
+}
+
+.exerciseHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.exerciseTitles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.exerciseName {
+  margin: 0;
+  font-family: var(--vulcan-font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--vulcan-color-fg);
+}
+.target {
+  font-family: var(--vulcan-font-mono);
+  font-size: 0.71875rem;
+  color: var(--vulcan-color-fg-muted);
+}
+.validated,
+.setCount {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-top: 0.125rem;
+  font-size: 0.75rem;
+}
+.validated {
+  font-weight: 500;
+  color: var(--vulcan-color-success-fg);
+}
+.setCount {
+  font-family: var(--vulcan-font-mono);
+  color: var(--vulcan-color-fg-subtle);
+}
+.setCount[data-started] {
+  color: var(--vulcan-color-accent);
+}
+
+.setTable {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.setHeader,
+.setRow {
+  display: grid;
+  grid-template-columns: 1.625rem minmax(0, 4rem) minmax(0, 5.25rem) minmax(0, 4.25rem) 2.75rem;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+.setHeader {
+  font-family: var(--vulcan-font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: var(--vulcan-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--vulcan-color-fg-subtle);
+}
+.center {
+  text-align: center;
+}
+.setNumber {
+  font-family: var(--vulcan-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--vulcan-color-fg);
+}
+.setRow[data-done] .setNumber {
+  color: var(--vulcan-color-fg-muted);
+}
+.noLoad {
+  padding-left: 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--vulcan-color-fg-subtle);
+}
+
+.asPlanned {
+  margin-left: -0.5rem;
+  color: var(--vulcan-color-accent);
+}
+
+/* ---------- Larger screens: variant B ---------- */
+@media (min-width: 48rem) {
+  .weekTabs {
+    padding: 0 2.25rem;
+  }
+
+  .week {
+    padding: 2rem 2.5rem 3rem;
+  }
+  .weekHead {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .weekTitle {
+    font-size: 1.625rem;
+  }
+  .weekProgress {
+    width: 17.5rem;
+  }
+
+  .accordion {
+    display: none;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--vulcan-color-bg-elevated);
+    border: 1px solid var(--vulcan-color-border);
+    border-radius: var(--vulcan-radius-lg);
+  }
+  .card[data-complete] {
+    border-color: color-mix(in srgb, var(--vulcan-color-success) 45%, var(--vulcan-color-border));
+  }
+  .cardHead {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.125rem 1.125rem 1rem;
+    border-bottom: 1px solid var(--vulcan-color-border);
+  }
+  .cardTop {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .cardHeading {
+    margin: 0;
+    font: inherit;
+  }
+  .cardHeading .sessionTitle {
+    font-size: 1.1875rem;
+  }
+  .cardProgress {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: var(--vulcan-font-mono);
+    font-size: 0.75rem;
+    color: var(--vulcan-color-fg-muted);
+  }
+  .cardProgress > span {
+    flex-shrink: 0;
+  }
+
+  .card .exercise {
+    padding: 0.875rem 1rem 0.625rem;
+  }
+}
+
+/* ---------- Phones: short week labels ---------- */
+@media (max-width: 47.999rem) {
+  .longLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .shortLabel {
+    display: inline;
+  }
+}
