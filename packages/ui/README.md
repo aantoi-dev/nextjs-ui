@@ -205,6 +205,7 @@ export function EditProject({ project }: { project: Project }) {
 
 - **Sizes**: `sm` 24rem, `md` 32rem (default), `lg` 48rem, set by the `--vulcan-edit-panel-width-*` tokens. Below 48rem the panel is full screen.
 - **Form**: with `onSubmit`, the body and the footer sit in one `<form>`, so a `type="submit"` button in the footer submits the fields.
+- **Validation**: the browser validates that form before `onSubmit` (required, email, url…). When the form validates in JavaScript and shows its own messages (react-hook-form, Zod), pass `noValidate` so the browser does not block the submit with its own bubbles.
 - **Unsaved changes**: while `dirty`, Escape, a click outside, the close button and `EditPanelClose` show a banner in place of the footer: "Quitter sans enregistrer" calls `onDiscard` then closes, "Continuer l'édition" (or Escape) goes back to the form.
 - **Saving**: while `submitting`, the panel cannot be closed and its fields and buttons are disabled; screen readers hear "Enregistrement en cours…".
 - Open and close it controlled (`open` / `onOpenChange`) or not (`defaultOpen`, `trigger`). Texts are French by default; override them with `labels`.
