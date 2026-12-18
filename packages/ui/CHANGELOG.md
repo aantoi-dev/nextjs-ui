@@ -1,5 +1,12 @@
 # @vulcan/ui
 
+## 0.5.0
+
+### Minor Changes
+
+- ffa2e0f: Add `noValidate` to `EditPanel`: turns off the browser's own validation of the panel's form, for forms that validate in JavaScript and show their own messages.
+- 12d1ebe: Add `IconButton`, `Progress`, `HeroBanner` (+ `HeroBannerChip`), `Tabs`, `Accordion`, `NumberField`, `Select` and `Checkbox`, used by the new sports program screen of the playground (`/programmes`). New dependencies: `@radix-ui/react-tabs`, `@radix-ui/react-accordion`, `@radix-ui/react-select`.
+
 ## 0.4.0
 
 ### Minor Changes
