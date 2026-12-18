@@ -5,6 +5,8 @@ import {
   Badge,
   Button,
   DataTable,
+  EditPanel,
+  EditPanelClose,
   Input,
   type BadgeVariant,
   type DataTableColumn,
@@ -160,46 +162,127 @@ function ProjectForm({
   );
 }
 
+function NewProjectPanel({ onCreate }: { onCreate: (project: Project) => void }) {
+  const [open, setOpen] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [formKey, setFormKey] = useState(0);
+
+  const reset = () => {
+    setDirty(false);
+    setFormKey((key) => key + 1);
+  };
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    setSubmitting(true);
+    // Fake request so the saving state is visible.
+    setTimeout(() => {
+      onCreate({
+        id: `p${Date.now()}`,
+        name: String(form.get("name")),
+        owner: String(form.get("owner")) || OWNERS[0]!,
+        status: (form.get("status") as Status | null) ?? "Brouillon",
+        budget: Number(form.get("budget")) || 0,
+        updatedAt: new Date(),
+      });
+      setSubmitting(false);
+      reset();
+      setOpen(false);
+    }, 1200);
+  };
+
+  return (
+    <EditPanel
+      open={open}
+      onOpenChange={setOpen}
+      trigger={<Button>Nouveau projet</Button>}
+      eyebrow="Création"
+      title="Nouveau projet"
+      description="Il apparaîtra en brouillon dans la liste."
+      dirty={dirty}
+      submitting={submitting}
+      onDiscard={reset}
+      onSubmit={submit}
+      footer={
+        <>
+          <EditPanelClose asChild>
+            <Button variant="secondary">Annuler</Button>
+          </EditPanelClose>
+          <Button type="submit" loading={submitting}>
+            {submitting ? "Création…" : "Créer le projet"}
+          </Button>
+        </>
+      }
+    >
+      <div
+        key={formKey}
+        onChange={() => setDirty(true)}
+        style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}
+      >
+        <h6>Informations</h6>
+        <Input name="name" label="Nom du projet" placeholder="Ex. Coulée de Fogo" required />
+        <Input name="owner" label="Responsable" placeholder={OWNERS[0]} />
+        <Input
+          name="budget"
+          label="Budget (€)"
+          type="number"
+          inputMode="numeric"
+          hint="Hors taxes"
+        />
+        <Input name="site" label="Site" placeholder="Volcan, pays" />
+        <Input name="notes" label="Notes" placeholder="Visible par toute l'équipe" />
+      </div>
+    </EditPanel>
+  );
+}
+
 export function ProjectsTable() {
   const [projects, setProjects] = useState(INITIAL);
 
   return (
-    <DataTable
-      data={projects}
-      columns={columns}
-      getRowId={(row) => row.id}
-      label="Projets"
-      defaultPageSize={10}
-      defaultSort={{ columnId: "name", direction: "asc" }}
-      selectable
-      labels={{ count: (n) => `${n} projet${n > 1 ? "s" : ""}` }}
-      bulkActions={({ selectedIds, clearSelection }) => (
-        <>
-          <Button size="sm" variant="secondary">
-            Exporter
-          </Button>
-          <Button
-            size="sm"
-            variant="danger"
-            onClick={() => {
-              setProjects((all) => all.filter((p) => !selectedIds.includes(p.id)));
-              clearSelection();
+    <div style={{ display: "grid", gap: "1rem", gridTemplateColumns: "minmax(0, 1fr)" }}>
+      <div style={{ display: "flex", justifyContent: "flex-end" }}>
+        <NewProjectPanel onCreate={(project) => setProjects((all) => [project, ...all])} />
+      </div>
+      <DataTable
+        data={projects}
+        columns={columns}
+        getRowId={(row) => row.id}
+        label="Projets"
+        defaultPageSize={10}
+        defaultSort={{ columnId: "name", direction: "asc" }}
+        selectable
+        labels={{ count: (n) => `${n} projet${n > 1 ? "s" : ""}` }}
+        bulkActions={({ selectedIds, clearSelection }) => (
+          <>
+            <Button size="sm" variant="secondary">
+              Exporter
+            </Button>
+            <Button
+              size="sm"
+              variant="danger"
+              onClick={() => {
+                setProjects((all) => all.filter((p) => !selectedIds.includes(p.id)));
+                clearSelection();
+              }}
+            >
+              Supprimer
+            </Button>
+          </>
+        )}
+        renderEditor={(project, { close }) => (
+          <ProjectForm
+            project={project}
+            onCancel={close}
+            onSave={(saved) => {
+              setProjects((all) => all.map((p) => (p.id === saved.id ? saved : p)));
+              close();
             }}
-          >
-            Supprimer
-          </Button>
-        </>
-      )}
-      renderEditor={(project, { close }) => (
-        <ProjectForm
-          project={project}
-          onCancel={close}
-          onSave={(saved) => {
-            setProjects((all) => all.map((p) => (p.id === saved.id ? saved : p)));
-            close();
-          }}
-        />
-      )}
-    />
+          />
+        )}
+      />
+    </div>
   );
 }

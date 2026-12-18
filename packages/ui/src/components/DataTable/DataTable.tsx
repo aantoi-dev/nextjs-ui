@@ -1,15 +1,8 @@
 "use client";
 
 import * as RadixDialog from "@radix-ui/react-dialog";
-import {
-  Fragment,
-  useCallback,
-  useId,
-  useMemo,
-  useState,
-  type MouseEvent,
-  type ReactNode,
-} from "react";
+import { Fragment, useId, useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import { useControllableState } from "../../hooks/useControllableState";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { cx } from "../../utils/cx";
 import styles from "./DataTable.module.css";
@@ -135,23 +128,6 @@ export interface DataTableProps<T> {
   className?: string;
 }
 
-function useControllable<V>(
-  value: V | undefined,
-  defaultValue: V,
-  onChange: ((value: V) => void) | undefined,
-): [V, (value: V) => void] {
-  const [inner, setInner] = useState(defaultValue);
-  const controlled = value !== undefined;
-  const set = useCallback(
-    (next: V) => {
-      if (!controlled) setInner(next);
-      onChange?.(next);
-    },
-    [controlled, onChange],
-  );
-  return [controlled ? value : inner, set];
-}
-
 function Checkbox({
   checked,
   indeterminate = false,
@@ -261,21 +237,25 @@ export function DataTable<T>({
   const isMobile = useMediaQuery(MOBILE_QUERY);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  const [search, setSearchState] = useControllable(searchProp, defaultSearch, onSearchChange);
-  const [filters, setFiltersState] = useControllable(filtersProp, defaultFilters, onFiltersChange);
-  const [sort, setSortState] = useControllable(sortProp, defaultSort, onSortChange);
-  const [page, setPageState] = useControllable(pageProp, defaultPage, onPageChange);
-  const [pageSize, setPageSizeState] = useControllable(
+  const [search, setSearchState] = useControllableState(searchProp, defaultSearch, onSearchChange);
+  const [filters, setFiltersState] = useControllableState(
+    filtersProp,
+    defaultFilters,
+    onFiltersChange,
+  );
+  const [sort, setSortState] = useControllableState(sortProp, defaultSort, onSortChange);
+  const [page, setPageState] = useControllableState(pageProp, defaultPage, onPageChange);
+  const [pageSize, setPageSizeState] = useControllableState(
     pageSizeProp,
     defaultPageSize,
     onPageSizeChange,
   );
-  const [selectedIds, setSelectedIds] = useControllable(
+  const [selectedIds, setSelectedIds] = useControllableState(
     selectedProp,
     defaultSelectedIds,
     onSelectionChange,
   );
-  const [expandedId, setExpandedId] = useControllable(
+  const [expandedId, setExpandedId] = useControllableState(
     expandedProp,
     defaultExpandedId,
     onExpandedChange,
