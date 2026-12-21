@@ -22,7 +22,7 @@ export function Field({
 }) {
   return (
     <View style={[styles.field, style]}>
-      {label && (
+      {!!label && (
         // The control has the same accessible name: reading both would repeat it.
         <Text size="sm" weight="medium" aria-hidden>
           {label}
@@ -35,7 +35,7 @@ export function Field({
           {error}
         </Text>
       ) : (
-        hint && (
+        !!hint && (
           <Text size="xs" tone="muted">
             {hint}
           </Text>

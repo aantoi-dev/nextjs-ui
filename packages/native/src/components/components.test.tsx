@@ -292,3 +292,16 @@ describe("Input", () => {
     expect(screen.getByText("magnifier").closest("[aria-hidden]")).not.toBeNull();
   });
 });
+
+describe("empty texts", () => {
+  it("renders nothing for them: a phone refuses a text outside <Text>", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    show(
+      <Dialog open onOpenChange={() => {}} title="Delete" description="" closeLabel="Close">
+        <Input label="" hint="" error="" />
+      </Dialog>,
+    );
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+});

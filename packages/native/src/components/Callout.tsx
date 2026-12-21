@@ -46,7 +46,7 @@ export function Callout({
       </View>
       <View style={styles.body}>
         <Text tone="muted" style={styles.text}>
-          {title && (
+          {!!title && (
             <Text weight="semibold" style={styles.text}>
               {title}{" "}
             </Text>

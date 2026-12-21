@@ -44,7 +44,7 @@ export function Avatar({ name, src, size = "md", decorative = false }: AvatarPro
         },
       ]}
     >
-      {src && failedSrc !== src ? (
+      {!!src && failedSrc !== src ? (
         <Image source={{ uri: src }} style={styles.image} onError={() => setFailedSrc(src)} />
       ) : (
         <Text

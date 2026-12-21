@@ -163,7 +163,7 @@ export function LineChart({
               strokeWidth={1.5}
               strokeDasharray="6 4"
             />
-            {r.label && (
+            {!!r.label && (
               <SvgText
                 x={plotRight + 8}
                 y={y(r.value) + 4}
@@ -234,7 +234,7 @@ export function LineChart({
             />
           );
         })}
-        {endLabel && lastDatum && (
+        {!!endLabel && lastDatum && (
           <>
             <SvgText
               x={xs.center(last) + 14}
@@ -245,7 +245,7 @@ export function LineChart({
             >
               {withUnit(lastDatum.value)}
             </SvgText>
-            {endCaption && (
+            {!!endCaption && (
               <SvgText
                 x={xs.center(last) + 14}
                 y={y(lastDatum.value) + 15}

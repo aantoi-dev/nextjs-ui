@@ -63,7 +63,7 @@ export function Dialog({
             >
               {title}
             </Text>
-            {description && (
+            {!!description && (
               <Text size="sm" tone="muted">
                 {description}
               </Text>

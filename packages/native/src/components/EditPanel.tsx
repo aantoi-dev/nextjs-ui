@@ -100,11 +100,11 @@ export function EditPanel({
       >
         <View style={[styles.header, { borderColor: colors.border }]}>
           <View style={styles.titles}>
-            {eyebrow && <Heading level={6}>{eyebrow}</Heading>}
+            {!!eyebrow && <Heading level={6}>{eyebrow}</Heading>}
             <Heading level={4} style={styles.title}>
               {title}
             </Heading>
-            {description && (
+            {!!description && (
               <Text size="sm" tone="muted">
                 {description}
               </Text>

@@ -35,7 +35,7 @@ export function Delta({ value, trend = "flat", sentiment = "neutral", note }: De
           {value}
         </Text>
       </View>
-      {note && (
+      {!!note && (
         <Text tone="subtle" style={styles.small}>
           {note}
         </Text>
@@ -76,7 +76,7 @@ export function StatTile({ label, value, unit, icon: Icon, delta, style }: StatT
       </View>
       <Text style={[styles.value, { fontFamily: fonts.heading }]}>
         {value}
-        {unit && (
+        {!!unit && (
           <Text weight="medium" tone="muted" style={styles.unit}>
             {" "}
             {unit}

@@ -38,13 +38,13 @@ export function ChartCard({
           <Heading level={3} style={styles.title}>
             {title}
           </Heading>
-          {description && (
+          {!!description && (
             <Text tone="muted" style={styles.description}>
               {description}
             </Text>
           )}
         </View>
-        {actions && <View style={styles.actions}>{actions}</View>}
+        {!!actions && <View style={styles.actions}>{actions}</View>}
       </View>
       <View style={styles.body}>{children}</View>
       {footer}

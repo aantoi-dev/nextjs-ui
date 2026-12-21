@@ -46,7 +46,7 @@ export function HeroBanner({
           <Scrim />
         </View>
         <View style={styles.content}>
-          {eyebrow && (
+          {!!eyebrow && (
             <Text size="xs" mono weight="medium" style={styles.eyebrow}>
               {eyebrow}
             </Text>
@@ -54,18 +54,18 @@ export function HeroBanner({
           <Heading level={1} style={styles.title}>
             {title}
           </Heading>
-          {description && (
+          {!!description && (
             <Text size="sm" style={styles.description}>
               {description}
             </Text>
           )}
-          {meta && <View style={styles.meta}>{meta}</View>}
+          {!!meta && <View style={styles.meta}>{meta}</View>}
         </View>
         {/* Last, so that the text never covers the buttons. */}
-        {previous && <View style={[styles.arrow, { left: tokens.space[3] }]}>{previous}</View>}
-        {next && <View style={[styles.arrow, { right: tokens.space[3] }]}>{next}</View>}
+        {!!previous && <View style={[styles.arrow, { left: tokens.space[3] }]}>{previous}</View>}
+        {!!next && <View style={[styles.arrow, { right: tokens.space[3] }]}>{next}</View>}
       </View>
-      {aside && (
+      {!!aside && (
         <View
           style={[styles.aside, { backgroundColor: colors.bgElevated, borderColor: colors.border }]}
         >

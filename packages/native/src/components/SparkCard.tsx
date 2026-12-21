@@ -67,7 +67,7 @@ export function SparkCard({
         <View style={styles.figure}>
           <Text style={[styles.value, { fontFamily: fonts.heading }]}>
             {value}
-            {unit && (
+            {!!unit && (
               <Text weight="medium" tone="muted" style={styles.unit}>
                 {" "}
                 {unit}

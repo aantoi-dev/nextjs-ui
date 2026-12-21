@@ -74,7 +74,7 @@ export function UserMenu({ user, items, triggerLabel = "Menu du compte", testID 
               <Text size="sm" weight="semibold">
                 {user.name}
               </Text>
-              {user.email && (
+              {!!user.email && (
                 <Text size="xs" tone="muted" numberOfLines={1}>
                   {user.email}
                 </Text>

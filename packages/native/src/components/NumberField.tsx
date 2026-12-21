@@ -87,7 +87,7 @@ export function NumberField({
           ]}
           {...props}
         />
-        {suffix && (
+        {!!suffix && (
           <View style={styles.suffix} aria-hidden>
             <Text size="xs" tone="subtle" mono maxFontSizeMultiplier={MAX_SCALE}>
               {suffix}

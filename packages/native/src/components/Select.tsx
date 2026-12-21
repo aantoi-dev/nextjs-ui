@@ -126,7 +126,7 @@ export function Select({
             <Heading level={6} style={{ color: colors.fgSubtle, fontSize: 11 }}>
               {menuTitle ?? label}
             </Heading>
-            {menuHint && (
+            {!!menuHint && (
               <Text size="xs" tone="subtle">
                 {menuHint}
               </Text>
@@ -164,7 +164,7 @@ export function Select({
                   >
                     {option.label}
                   </Text>
-                  {option.description && (
+                  {!!option.description && (
                     <Text size="sm" tone="muted" style={styles.fill}>
                       {option.description}
                     </Text>

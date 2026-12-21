@@ -183,7 +183,7 @@ export function StackedBarChart({
                 {withUnit(total)}
               </Text>
             </View>
-            {footer && <TooltipTitle>{footer}</TooltipTitle>}
+            {!!footer && <TooltipTitle>{footer}</TooltipTitle>}
           </>
         ),
         text: `${title} : ${series
