@@ -53,6 +53,8 @@ export interface LineChartProps {
   formatValue?: (value: number) => string;
   /** Unit added after values in the tooltip and the end label, e.g. "kg". */
   unit?: string;
+  /** Colour of the line and its dots. @default the chart line colour of the theme */
+  color?: string;
   /** Light wash under the line. @default true */
   area?: boolean;
   /** Dot on every point, not only on highlighted ones. @default false */
@@ -87,6 +89,7 @@ export function LineChart({
   ticks: ticksProp,
   formatValue = formatNumber,
   unit,
+  color,
   area = true,
   showPoints = false,
   band,
@@ -99,6 +102,7 @@ export function LineChart({
   accessibilityHint = "Balayez vers le haut ou le bas pour parcourir les points.",
 }: LineChartProps) {
   const { colors, chart, fonts } = useTheme();
+  const lineColor = color ?? chart.line;
   const withUnit = (v: number) => (unit ? `${formatValue(v)} ${unit}` : formatValue(v));
   const left = inset?.left ?? 44;
   const right = inset?.right ?? (endLabel ? 96 : 14);
@@ -175,7 +179,7 @@ export function LineChart({
         {area && last > 0 && (
           <Polygon
             points={`${xs.center(0)},${bottom} ${path} ${xs.center(last)},${bottom}`}
-            fill={chart.line}
+            fill={lineColor}
             fillOpacity={0.1}
           />
         )}
@@ -193,7 +197,7 @@ export function LineChart({
           <Polyline
             points={path}
             fill="none"
-            stroke={chart.line}
+            stroke={lineColor}
             strokeWidth={2}
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -225,7 +229,7 @@ export function LineChart({
               cx={cx}
               cy={cy}
               r={warning || active === i ? 5 : 4}
-              fill={warning ? colors.warning : chart.line}
+              fill={warning ? colors.warning : lineColor}
               {...outline}
             />
           );
