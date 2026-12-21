@@ -132,7 +132,7 @@ export function AccordionTrigger({ start, end, label, testID, children }: Accord
     >
       {start}
       <View style={styles.label}>{children}</View>
-      {end}
+      {end ? <View>{end}</View> : null}
       <Animated.View style={{ transform: [{ rotate }] }}>
         <Glyph name="chevron" size={18} color={colors.fgMuted} />
       </Animated.View>

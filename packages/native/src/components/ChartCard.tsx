@@ -108,7 +108,14 @@ const styles = StyleSheet.create({
   description: { fontSize: 13, lineHeight: 20 },
   actions: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: tokens.space[3] },
   body: { gap: tokens.space[1], minWidth: 0 },
-  legend: { flexDirection: "row", flexWrap: "wrap", columnGap: tokens.space[4], rowGap: 6 },
+  // Shrinks, so that a long legend wraps instead of leaving the card.
+  legend: {
+    flexShrink: 1,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    columnGap: tokens.space[4],
+    rowGap: 6,
+  },
   item: { flexDirection: "row", alignItems: "center", gap: 8 },
   itemLabel: { fontSize: 12.5, lineHeight: 18 },
   square: { width: 10, height: 10, borderRadius: 3 },

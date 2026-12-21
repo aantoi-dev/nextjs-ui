@@ -283,3 +283,12 @@ describe("overlays", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });
+
+describe("Input", () => {
+  it("shows an icon that assistive technologies skip", () => {
+    const Magnifier = () => <NativeText>magnifier</NativeText>;
+    show(<Input label="Search" startIcon={Magnifier} />);
+    expect(screen.getByRole("textbox", { name: "Search" })).toBeInTheDocument();
+    expect(screen.getByText("magnifier").closest("[aria-hidden]")).not.toBeNull();
+  });
+});
