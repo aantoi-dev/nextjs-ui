@@ -1,5 +1,11 @@
 # @vulcan/ui
 
+## 0.6.0
+
+### Minor Changes
+
+- 6267a03: Dashboard components: `StatTile` and `Delta`, `SegmentedControl`, `Sparkline`, `SparkCard`, `ChartCard`, `ChartLegend`, `LineChart`, `StackedBarChart` and `Callout`. New tokens: `--vulcan-chart-*` (series palette, grid, axis, band) and `--vulcan-color-warning*`.
+
 ## 0.5.0
 
 ### Minor Changes
