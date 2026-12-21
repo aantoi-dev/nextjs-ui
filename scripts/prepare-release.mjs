@@ -7,12 +7,14 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { join } from "node:path";
 
 const root = process.cwd();
-const pkgDir = join(root, "packages/ui");
+/** Folder of the package in packages/: `ui` (default) or `native`. */
+const name = process.argv[2] ?? "ui";
+const pkgDir = join(root, "packages", name);
 const outDir = join(root, "release");
 const stageDir = join(outDir, "package");
 
 if (!existsSync(join(pkgDir, "dist/index.js"))) {
-  console.error("✖ packages/ui/dist is missing: run `npm run build` first.");
+  console.error(`✖ packages/${name}/dist is missing: run \`npm run build\` first.`);
   process.exit(1);
 }
 

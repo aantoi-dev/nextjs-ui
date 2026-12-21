@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["react-native", "vite/client"],
+    "paths": { "@vulcan/native": ["../../packages/native/src"] }
+  },
+  "include": ["src"]
+}

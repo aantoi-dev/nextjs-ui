@@ -7,14 +7,16 @@
     "apps/*"
   ],
   "scripts": {
-    "build": "npm run build -w @vulcan/ui",
-    "test": "npm run test -w @vulcan/ui",
-    "typecheck": "npm run typecheck -w @vulcan/ui",
+    "build": "npm run build -w @vulcan/ui -w @vulcan/native",
+    "test": "npm run test -w @vulcan/ui -w @vulcan/native",
+    "typecheck": "npm run typecheck -w @vulcan/ui -w @vulcan/native -w gallery",
     "lint": "eslint .",
     "format": "prettier --write .",
     "storybook": "npm run storybook -w @vulcan/ui",
     "playground": "npm run build && npm run dev -w playground",
     "playground:build": "npm run build -w playground",
+    "gallery": "npm run dev -w gallery",
+    "gallery:build": "npm run build -w gallery",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "cdn:prepare": "node scripts/publish-cdn.mjs"
