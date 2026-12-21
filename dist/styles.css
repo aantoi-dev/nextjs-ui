@@ -36,7 +36,10 @@
   --vulcan-lava-700: #b83d0d;
   --vulcan-lava-800: #8f300b;
 
+  --vulcan-ember-50: #fff4e0;
+  --vulcan-ember-300: #ffc078;
   --vulcan-ember-500: #f59f00;
+  --vulcan-ember-700: #a34f00;
 
   --vulcan-red-300: #fca5a5;
   --vulcan-red-400: #f87171;
@@ -149,6 +152,24 @@
   --vulcan-color-success: var(--vulcan-green-500);
   --vulcan-color-success-fg: var(--vulcan-green-700);
   --vulcan-color-success-subtle: var(--vulcan-green-50);
+  --vulcan-color-warning: var(--vulcan-ember-500);
+  --vulcan-color-warning-fg: var(--vulcan-ember-700);
+  --vulcan-color-warning-subtle: var(--vulcan-ember-50);
+
+  /* Charts: categorical series in a fixed order, checked for colour-blind readers
+     (adjacent pairs). Assign them in order, never by rank. */
+  --vulcan-chart-1: #257de0;
+  --vulcan-chart-2: #f47230;
+  --vulcan-chart-3: #00b894;
+  --vulcan-chart-4: #f2a600;
+  --vulcan-chart-5: #ee7fac;
+  --vulcan-chart-6: #008a17;
+  --vulcan-chart-7: #6a4ce2;
+  --vulcan-chart-8: #ec4647;
+  --vulcan-chart-line: var(--vulcan-color-accent);
+  --vulcan-chart-grid: #ece7e2;
+  --vulcan-chart-axis: var(--vulcan-basalt-300);
+  --vulcan-chart-band: var(--vulcan-basalt-50);
 
   --vulcan-color-focus-ring: var(--vulcan-lava-600);
   --vulcan-color-overlay: rgb(18 16 14 / 0.5);
@@ -225,6 +246,20 @@
   --vulcan-color-danger-fg: var(--vulcan-basalt-950);
   --vulcan-color-success-fg: var(--vulcan-green-300);
   --vulcan-color-success-subtle: rgb(47 158 68 / 0.2);
+  --vulcan-color-warning-fg: var(--vulcan-ember-300);
+  --vulcan-color-warning-subtle: rgb(255 169 77 / 0.16);
+
+  --vulcan-chart-1: #338ced;
+  --vulcan-chart-2: #e76624;
+  --vulcan-chart-3: #00a888;
+  --vulcan-chart-4: #d28e05;
+  --vulcan-chart-5: #e24d8b;
+  --vulcan-chart-6: #0aac23;
+  --vulcan-chart-7: #9887ef;
+  --vulcan-chart-8: #eb6263;
+  --vulcan-chart-grid: #2a2623;
+  --vulcan-chart-axis: var(--vulcan-basalt-700);
+  --vulcan-chart-band: #24201d;
 
   --vulcan-color-focus-ring: var(--vulcan-lava-400);
   --vulcan-color-overlay: rgb(0 0 0 / 0.65);
@@ -281,6 +316,20 @@
     --vulcan-color-danger-fg: var(--vulcan-basalt-950);
     --vulcan-color-success-fg: var(--vulcan-green-300);
     --vulcan-color-success-subtle: rgb(47 158 68 / 0.2);
+    --vulcan-color-warning-fg: var(--vulcan-ember-300);
+    --vulcan-color-warning-subtle: rgb(255 169 77 / 0.16);
+
+    --vulcan-chart-1: #338ced;
+    --vulcan-chart-2: #e76624;
+    --vulcan-chart-3: #00a888;
+    --vulcan-chart-4: #d28e05;
+    --vulcan-chart-5: #e24d8b;
+    --vulcan-chart-6: #0aac23;
+    --vulcan-chart-7: #9887ef;
+    --vulcan-chart-8: #eb6263;
+    --vulcan-chart-grid: #2a2623;
+    --vulcan-chart-axis: var(--vulcan-basalt-700);
+    --vulcan-chart-band: #24201d;
 
     --vulcan-color-focus-ring: var(--vulcan-lava-400);
     --vulcan-color-overlay: rgb(0 0 0 / 0.65);
@@ -3386,6 +3435,659 @@
     .vulcan-Checkbox-module__box__OCPee {
       transition: none;
     }
+  }
+}
+@layer vulcan.components {
+  .vulcan-StatTile-module__tile__cc3pF {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    min-width: 0;
+    padding: 1.25rem 1.375rem;
+    border: 1px solid var(--vulcan-color-border);
+    border-radius: var(--vulcan-radius-lg);
+    background: var(--vulcan-color-bg-elevated);
+  }
+  .vulcan-StatTile-module__label__9KUrr {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--vulcan-color-fg-muted);
+    font-size: 0.84375rem;
+    font-weight: var(--vulcan-weight-medium);
+  }
+  .vulcan-StatTile-module__icon__wCq85 {
+    display: inline-flex;
+    color: var(--vulcan-color-accent);
+  }
+  .vulcan-StatTile-module__icon__wCq85 > svg {
+    width: 0.9375rem;
+    height: 0.9375rem;
+  }
+  .vulcan-StatTile-module__value__-MPgI {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    color: var(--vulcan-color-fg);
+    font-family: var(--vulcan-font-heading);
+    font-size: 2.125rem;
+    font-weight: var(--vulcan-weight-semibold);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .vulcan-StatTile-module__unit__05i-O {
+    color: var(--vulcan-color-fg-muted);
+    font-family: var(--vulcan-font-sans);
+    font-size: 0.9375rem;
+    font-weight: var(--vulcan-weight-medium);
+    letter-spacing: 0;
+  }
+
+  .vulcan-StatTile-module__sm__z9WUb {
+    gap: 0.375rem;
+    padding: 0.875rem 0.875rem 1rem;
+  }
+  .vulcan-StatTile-module__sm__z9WUb .vulcan-StatTile-module__label__9KUrr {
+    font-size: 0.78125rem;
+  }
+  .vulcan-StatTile-module__sm__z9WUb .vulcan-StatTile-module__value__-MPgI {
+    font-size: 1.625rem;
+  }
+  .vulcan-StatTile-module__sm__z9WUb .vulcan-StatTile-module__unit__05i-O {
+    font-size: 0.8125rem;
+  }
+
+  /* Delta */
+  .vulcan-StatTile-module__delta__CeKLp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem 0.375rem;
+    font-size: 0.8125rem;
+  }
+  .vulcan-StatTile-module__deltaValue__1vHKK {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: var(--vulcan-weight-semibold);
+  }
+  .vulcan-StatTile-module__positive__35g9x {
+    color: var(--vulcan-color-success-fg);
+  }
+  .vulcan-StatTile-module__negative__xn-VO {
+    color: var(--vulcan-color-danger);
+  }
+  .vulcan-StatTile-module__neutral__7KRqs {
+    color: var(--vulcan-color-fg-muted);
+  }
+  .vulcan-StatTile-module__deltaNote__O5U8Q {
+    color: var(--vulcan-color-fg-subtle);
+  }
+}
+@layer vulcan.components {
+  .vulcan-SegmentedControl-module__fieldset__LIZ8R {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .vulcan-SegmentedControl-module__fullWidth__unSMm {
+    display: flex;
+    width: 100%;
+  }
+  .vulcan-SegmentedControl-module__legend__ipr2B {
+    float: left; /* keeps the legend inside the flex column */
+    width: 100%;
+    padding: 0;
+    color: var(--vulcan-color-fg);
+    font-size: var(--vulcan-text-sm);
+    font-weight: var(--vulcan-weight-medium);
+  }
+  .vulcan-SegmentedControl-module__legend__ipr2B + .vulcan-SegmentedControl-module__track__wz5iS {
+    clear: both;
+  }
+
+  .vulcan-SegmentedControl-module__track__wz5iS {
+    display: inline-grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 0.125rem;
+    padding: 0.1875rem;
+    border-radius: 0.625rem;
+    background: var(--vulcan-color-bg-muted);
+  }
+  .vulcan-SegmentedControl-module__fullWidth__unSMm .vulcan-SegmentedControl-module__track__wz5iS {
+    display: grid;
+  }
+  .vulcan-SegmentedControl-module__sm__CfD41 {
+    height: 2.125rem;
+  }
+  .vulcan-SegmentedControl-module__md__2ixuM {
+    height: 2.5rem;
+  }
+  .vulcan-SegmentedControl-module__lg__2Kt7- {
+    height: 2.75rem;
+  }
+
+  .vulcan-SegmentedControl-module__option__8voVw {
+    position: relative;
+    display: flex;
+    min-width: 0;
+  }
+  .vulcan-SegmentedControl-module__input__IEP3u {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .vulcan-SegmentedControl-module__input__IEP3u:disabled {
+    cursor: not-allowed;
+  }
+  .vulcan-SegmentedControl-module__text__5WlQL {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0 0.875rem;
+    border-radius: 0.4375rem;
+    color: var(--vulcan-color-fg-muted);
+    font-size: 0.84375rem;
+    font-weight: var(--vulcan-weight-medium);
+    white-space: nowrap;
+    transition:
+      background-color var(--vulcan-duration-fast) var(--vulcan-ease-out),
+      color var(--vulcan-duration-fast) var(--vulcan-ease-out);
+  }
+  .vulcan-SegmentedControl-module__sm__CfD41 .vulcan-SegmentedControl-module__text__5WlQL {
+    padding: 0 0.625rem;
+    font-size: 0.78125rem;
+  }
+  .vulcan-SegmentedControl-module__input__IEP3u:hover:not(:checked, :disabled) + .vulcan-SegmentedControl-module__text__5WlQL {
+    color: var(--vulcan-color-fg);
+  }
+  .vulcan-SegmentedControl-module__input__IEP3u:checked + .vulcan-SegmentedControl-module__text__5WlQL {
+    background: var(--vulcan-color-bg-elevated);
+    box-shadow: var(--vulcan-shadow-sm);
+    color: var(--vulcan-color-fg);
+    font-weight: var(--vulcan-weight-semibold);
+  }
+  .vulcan-SegmentedControl-module__input__IEP3u:focus-visible + .vulcan-SegmentedControl-module__text__5WlQL {
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.0625rem;
+  }
+  .vulcan-SegmentedControl-module__input__IEP3u:disabled + .vulcan-SegmentedControl-module__text__5WlQL {
+    opacity: 0.45;
+  }
+
+  .vulcan-SegmentedControl-module__srOnly__qnGcR {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vulcan-SegmentedControl-module__text__5WlQL {
+      transition: none;
+    }
+  }
+}
+@layer vulcan.components {
+  .vulcan-Sparkline-module__sparkline__smMA- {
+    display: block;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+  .vulcan-Sparkline-module__line__nOLpK {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .vulcan-Sparkline-module__last__PEICd {
+    fill: var(--vulcan-chart-highlight, var(--vulcan-color-accent));
+    stroke: var(--vulcan-chart-surface, var(--vulcan-color-bg-elevated));
+    stroke-width: 2;
+  }
+}
+@layer vulcan.components {
+  .vulcan-SparkCard-module__card__jYF5V {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.625rem;
+    min-width: 0;
+    padding: 1rem 1.125rem;
+    border: 1px solid var(--vulcan-color-border);
+    border-radius: var(--vulcan-radius-lg);
+    background: var(--vulcan-color-bg-elevated);
+    color: var(--vulcan-color-fg);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      border-color var(--vulcan-duration-fast) var(--vulcan-ease-out),
+      background-color var(--vulcan-duration-fast) var(--vulcan-ease-out);
+  }
+  .vulcan-SparkCard-module__card__jYF5V:hover {
+    border-color: var(--vulcan-color-border-strong);
+  }
+  .vulcan-SparkCard-module__card__jYF5V:focus-visible {
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.125rem;
+  }
+  .vulcan-SparkCard-module__card__jYF5V[aria-pressed="true"] {
+    border-color: var(--vulcan-color-accent);
+    box-shadow: inset 0 0 0 0.03125rem var(--vulcan-color-accent);
+    background: var(--vulcan-color-accent-subtle);
+  }
+
+  .vulcan-SparkCard-module__top__3YJ4z {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .vulcan-SparkCard-module__title__-FOBM {
+    overflow: hidden;
+    font-size: 0.875rem;
+    font-weight: var(--vulcan-weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .vulcan-SparkCard-module__tag__SYFjG {
+    flex-shrink: 0;
+    color: var(--vulcan-color-accent);
+    font-size: 0.71875rem;
+    font-weight: var(--vulcan-weight-medium);
+  }
+  .vulcan-SparkCard-module__bottom__-Aw3f {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+  .vulcan-SparkCard-module__figure__iHm-n {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+  .vulcan-SparkCard-module__value__UxFfM {
+    font-family: var(--vulcan-font-heading);
+    font-size: 1.5rem;
+    font-weight: var(--vulcan-weight-semibold);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .vulcan-SparkCard-module__unit__tUu0o {
+    color: var(--vulcan-color-fg-muted);
+    font-family: var(--vulcan-font-sans);
+    font-size: 0.8125rem;
+    font-weight: var(--vulcan-weight-medium);
+    letter-spacing: 0;
+  }
+  .vulcan-SparkCard-module__spark__xoCKI {
+    color: var(--vulcan-color-fg-muted);
+  }
+  .vulcan-SparkCard-module__card__jYF5V[aria-pressed="true"] .vulcan-SparkCard-module__spark__xoCKI {
+    color: var(--vulcan-color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vulcan-SparkCard-module__card__jYF5V {
+      transition: none;
+    }
+  }
+}
+@layer vulcan.components {
+  .vulcan-ChartCard-module__card__JJ-CK {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    min-width: 0;
+    padding: 1.375rem 1.5rem 1.25rem;
+    border: 1px solid var(--vulcan-color-border);
+    border-radius: var(--vulcan-radius-lg);
+    background: var(--vulcan-color-bg-elevated);
+  }
+  .vulcan-ChartCard-module__header__tG2eQ {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem 1rem;
+  }
+  .vulcan-ChartCard-module__heading__zmFWV {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+  .vulcan-ChartCard-module__title__YCckS {
+    margin: 0;
+    font-family: var(--vulcan-font-heading);
+    font-size: 1.1875rem;
+    font-weight: var(--vulcan-heading-weight);
+    letter-spacing: -0.01em;
+    line-height: var(--vulcan-leading-tight);
+  }
+  .vulcan-ChartCard-module__description__pVS8J {
+    margin: 0;
+    color: var(--vulcan-color-fg-muted);
+    font-size: 0.8125rem;
+  }
+  .vulcan-ChartCard-module__actions__AJccH {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .vulcan-ChartCard-module__body__1AZFu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  @media (max-width: 47.999rem) {
+    .vulcan-ChartCard-module__card__JJ-CK {
+      gap: 0.875rem;
+      padding: 1rem;
+    }
+    .vulcan-ChartCard-module__title__YCckS {
+      font-size: 1.0625rem;
+    }
+  }
+}
+@layer vulcan.components {
+  .vulcan-ChartLegend-module__legend__vBLGY {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vulcan-ChartLegend-module__item__qHdyB {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--vulcan-color-fg-muted);
+    font-size: 0.78125rem;
+    line-height: 1.4;
+  }
+  .vulcan-ChartLegend-module__mark__lDUsW {
+    flex-shrink: 0;
+    background: currentColor;
+  }
+  .vulcan-ChartLegend-module__square__t6Kfi {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 0.1875rem;
+  }
+  .vulcan-ChartLegend-module__dot__I3svU {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: var(--vulcan-radius-full);
+  }
+  .vulcan-ChartLegend-module__diamond__mpcps {
+    width: 0.5625rem;
+    height: 0.5625rem;
+    margin-inline: 0.0625rem;
+    border-radius: 0.09375rem;
+    transform: rotate(45deg);
+  }
+  .vulcan-ChartLegend-module__line__kFCEM {
+    width: 1rem;
+    height: 0.125rem;
+    border-radius: var(--vulcan-radius-full);
+  }
+  .vulcan-ChartLegend-module__dashed__LO-Hm {
+    width: 1rem;
+    height: 0;
+    background: none;
+    border-top: 0.125rem dashed currentColor;
+  }
+}
+/* Shared by LineChart and StackedBarChart. */
+@layer vulcan.components {
+  .vulcan-Chart-module__frame__R9dGn {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    border-radius: var(--vulcan-radius-md);
+    touch-action: pan-y;
+  }
+  .vulcan-Chart-module__frame__R9dGn:focus-visible {
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.25rem;
+  }
+
+  .vulcan-Chart-module__svg__2dd6K {
+    display: block;
+    overflow: visible;
+  }
+
+  .vulcan-Chart-module__grid__ZavOo {
+    stroke: var(--vulcan-chart-grid);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+  }
+  .vulcan-Chart-module__axis__P3Gez {
+    stroke: var(--vulcan-chart-axis);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+  }
+  .vulcan-Chart-module__tick__kZww7 {
+    fill: var(--vulcan-color-fg-subtle);
+    font-family: var(--vulcan-font-mono);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .vulcan-Chart-module__band__rJWiC {
+    fill: var(--vulcan-chart-band);
+  }
+  .vulcan-Chart-module__reference__YhFyR {
+    stroke: var(--vulcan-color-fg-subtle);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+  }
+  .vulcan-Chart-module__referenceLabel__MK3NF {
+    fill: var(--vulcan-color-fg-muted);
+    font-size: 0.71875rem;
+  }
+  .vulcan-Chart-module__crosshair__0N9Em {
+    stroke: var(--vulcan-color-fg-subtle);
+    stroke-width: 1;
+    shape-rendering: crispEdges;
+  }
+  .vulcan-Chart-module__endValue__UVl66 {
+    fill: var(--vulcan-color-fg);
+    font-size: 0.9375rem;
+    font-weight: var(--vulcan-weight-semibold);
+  }
+  .vulcan-Chart-module__endCaption__xIaIQ {
+    fill: var(--vulcan-color-fg-muted);
+    font-size: 0.75rem;
+  }
+
+  .vulcan-Chart-module__tooltip__wjmHf {
+    position: absolute;
+    z-index: 1;
+    width: max-content;
+    max-width: 15rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--vulcan-color-border);
+    border-radius: var(--vulcan-radius-lg);
+    background: var(--vulcan-color-bg-elevated);
+    box-shadow: var(--vulcan-shadow-lg);
+    color: var(--vulcan-color-fg);
+    font-size: 0.78125rem;
+    line-height: 1.45;
+    pointer-events: none;
+  }
+
+  /* Default tooltip content */
+  .vulcan-Chart-module__tipTitle__eb4Yl {
+    display: block;
+    color: var(--vulcan-color-fg-muted);
+    font-size: 0.75rem;
+  }
+  .vulcan-Chart-module__tipValue__No8wj {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: 0.9375rem;
+    font-weight: var(--vulcan-weight-semibold);
+  }
+  .vulcan-Chart-module__tipRows__s5H8D {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.1875rem 0.5rem;
+    margin: 0.375rem 0;
+  }
+  .vulcan-Chart-module__tipSwatch__klNoh {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 0.1875rem;
+  }
+  .vulcan-Chart-module__tipName__x4SI6 {
+    color: var(--vulcan-color-fg-muted);
+  }
+  .vulcan-Chart-module__tipNumber__ve5Zj {
+    font-family: var(--vulcan-font-mono);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  .vulcan-Chart-module__tipTotal__bkLht {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.375rem;
+    border-top: 1px solid var(--vulcan-color-border);
+    font-weight: var(--vulcan-weight-semibold);
+  }
+  .vulcan-Chart-module__tipFooter__Iuh-C {
+    margin-top: 0.25rem;
+    color: var(--vulcan-color-fg-muted);
+  }
+
+  .vulcan-Chart-module__srOnly__aWa-W {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@layer vulcan.components {
+  .vulcan-LineChart-module__line__FChLN {
+    fill: none;
+    stroke: var(--vulcan-chart-line);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .vulcan-LineChart-module__area__Kect- {
+    fill: var(--vulcan-chart-line);
+    fill-opacity: 0.1;
+  }
+  .vulcan-LineChart-module__point__7rGU6,
+  .vulcan-LineChart-module__highlight__rUZgI,
+  .vulcan-LineChart-module__warning__Ep6F2 {
+    stroke: var(--vulcan-chart-surface, var(--vulcan-color-bg-elevated));
+    stroke-width: 2;
+  }
+  .vulcan-LineChart-module__point__7rGU6 {
+    fill: var(--vulcan-chart-line);
+  }
+  .vulcan-LineChart-module__highlight__rUZgI {
+    fill: var(--vulcan-chart-highlight, var(--vulcan-color-accent));
+  }
+  .vulcan-LineChart-module__warning__Ep6F2 {
+    fill: var(--vulcan-color-warning);
+  }
+}
+@layer vulcan.components {
+  .vulcan-StackedBarChart-module__bar__8N5jC {
+    transition: opacity var(--vulcan-duration-fast) var(--vulcan-ease-out);
+  }
+  .vulcan-StackedBarChart-module__dimmed__TnCej {
+    opacity: 0.45;
+  }
+  .vulcan-StackedBarChart-module__total__41wST {
+    fill: var(--vulcan-color-fg);
+    font-size: 0.8125rem;
+    font-weight: var(--vulcan-weight-semibold);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vulcan-StackedBarChart-module__bar__8N5jC {
+      transition: none;
+    }
+  }
+}
+@layer vulcan.components {
+  .vulcan-Callout-module__callout__VjxW1 {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--vulcan-radius-lg);
+    font-size: 0.8125rem;
+    line-height: var(--vulcan-leading-normal);
+  }
+  .vulcan-Callout-module__icon__Wr6Y8 {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding-top: 0.0625rem;
+  }
+  .vulcan-Callout-module__text__zXbfk {
+    min-width: 0;
+    color: var(--vulcan-color-fg-muted);
+  }
+  .vulcan-Callout-module__title__Fxnov {
+    color: var(--vulcan-color-fg);
+    font-weight: var(--vulcan-weight-semibold);
+  }
+
+  .vulcan-Callout-module__info__8Bypu {
+    background: var(--vulcan-color-bg-subtle);
+  }
+  .vulcan-Callout-module__info__8Bypu .vulcan-Callout-module__icon__Wr6Y8 {
+    color: var(--vulcan-color-fg-muted);
+  }
+  .vulcan-Callout-module__success__TMOLr {
+    background: var(--vulcan-color-success-subtle);
+  }
+  .vulcan-Callout-module__success__TMOLr .vulcan-Callout-module__icon__Wr6Y8 {
+    color: var(--vulcan-color-success-fg);
+  }
+  .vulcan-Callout-module__warning__D4YVU {
+    background: var(--vulcan-color-warning-subtle);
+  }
+  .vulcan-Callout-module__warning__D4YVU .vulcan-Callout-module__icon__Wr6Y8 {
+    color: var(--vulcan-color-warning-fg);
+  }
+  .vulcan-Callout-module__danger__vebde {
+    background: color-mix(in srgb, var(--vulcan-color-danger) 12%, transparent);
+  }
+  .vulcan-Callout-module__danger__vebde .vulcan-Callout-module__icon__Wr6Y8 {
+    color: var(--vulcan-color-danger);
   }
 }
 /*$vite$:1*/

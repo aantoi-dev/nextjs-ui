@@ -1,0 +1,1 @@
+{"version":3,"file":"colors.js","names":[],"sources":["../../src/charts/colors.ts"],"sourcesContent":["/** Default colour of the series at `index`: the chart palette, in its fixed order. */\nexport function chartColor(index: number): string {\n  return `var(--vulcan-chart-${(index % 8) + 1})`;\n}\n"],"mappings":";;AACA,SAAgB,WAAW,OAAuB;CAChD,OAAO,sBAAuB,QAAQ,IAAK,EAAE;AAC/C"}
