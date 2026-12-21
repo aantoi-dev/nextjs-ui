@@ -1,0 +1,60 @@
+@layer vulcan.components {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    min-width: 0;
+    padding: 1.375rem 1.5rem 1.25rem;
+    border: 1px solid var(--vulcan-color-border);
+    border-radius: var(--vulcan-radius-lg);
+    background: var(--vulcan-color-bg-elevated);
+  }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem 1rem;
+  }
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+  .title {
+    margin: 0;
+    font-family: var(--vulcan-font-heading);
+    font-size: 1.1875rem;
+    font-weight: var(--vulcan-heading-weight);
+    letter-spacing: -0.01em;
+    line-height: var(--vulcan-leading-tight);
+  }
+  .description {
+    margin: 0;
+    color: var(--vulcan-color-fg-muted);
+    font-size: 0.8125rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  @media (max-width: 47.999rem) {
+    .card {
+      gap: 0.875rem;
+      padding: 1rem;
+    }
+    .title {
+      font-size: 1.0625rem;
+    }
+  }
+}

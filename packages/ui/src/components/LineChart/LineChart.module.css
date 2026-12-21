@@ -1,0 +1,28 @@
+@layer vulcan.components {
+  .line {
+    fill: none;
+    stroke: var(--vulcan-chart-line);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .area {
+    fill: var(--vulcan-chart-line);
+    fill-opacity: 0.1;
+  }
+  .point,
+  .highlight,
+  .warning {
+    stroke: var(--vulcan-chart-surface, var(--vulcan-color-bg-elevated));
+    stroke-width: 2;
+  }
+  .point {
+    fill: var(--vulcan-chart-line);
+  }
+  .highlight {
+    fill: var(--vulcan-chart-highlight, var(--vulcan-color-accent));
+  }
+  .warning {
+    fill: var(--vulcan-color-warning);
+  }
+}

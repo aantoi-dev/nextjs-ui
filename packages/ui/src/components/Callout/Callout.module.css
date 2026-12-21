@@ -1,0 +1,49 @@
+@layer vulcan.components {
+  .callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--vulcan-radius-lg);
+    font-size: 0.8125rem;
+    line-height: var(--vulcan-leading-normal);
+  }
+  .icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding-top: 0.0625rem;
+  }
+  .text {
+    min-width: 0;
+    color: var(--vulcan-color-fg-muted);
+  }
+  .title {
+    color: var(--vulcan-color-fg);
+    font-weight: var(--vulcan-weight-semibold);
+  }
+
+  .info {
+    background: var(--vulcan-color-bg-subtle);
+  }
+  .info .icon {
+    color: var(--vulcan-color-fg-muted);
+  }
+  .success {
+    background: var(--vulcan-color-success-subtle);
+  }
+  .success .icon {
+    color: var(--vulcan-color-success-fg);
+  }
+  .warning {
+    background: var(--vulcan-color-warning-subtle);
+  }
+  .warning .icon {
+    color: var(--vulcan-color-warning-fg);
+  }
+  .danger {
+    background: color-mix(in srgb, var(--vulcan-color-danger) 12%, transparent);
+  }
+  .danger .icon {
+    color: var(--vulcan-color-danger);
+  }
+}

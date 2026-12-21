@@ -1,0 +1,50 @@
+@layer vulcan.components {
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--vulcan-color-fg-muted);
+    font-size: 0.78125rem;
+    line-height: 1.4;
+  }
+  .mark {
+    flex-shrink: 0;
+    background: currentColor;
+  }
+  .square {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 0.1875rem;
+  }
+  .dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: var(--vulcan-radius-full);
+  }
+  .diamond {
+    width: 0.5625rem;
+    height: 0.5625rem;
+    margin-inline: 0.0625rem;
+    border-radius: 0.09375rem;
+    transform: rotate(45deg);
+  }
+  .line {
+    width: 1rem;
+    height: 0.125rem;
+    border-radius: var(--vulcan-radius-full);
+  }
+  .dashed {
+    width: 1rem;
+    height: 0;
+    background: none;
+    border-top: 0.125rem dashed currentColor;
+  }
+}
