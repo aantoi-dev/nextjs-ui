@@ -36,7 +36,10 @@
   --vulcan-lava-700: #b83d0d;
   --vulcan-lava-800: #8f300b;
 
+  --vulcan-ember-50: #fff4e0;
+  --vulcan-ember-300: #ffc078;
   --vulcan-ember-500: #f59f00;
+  --vulcan-ember-700: #a34f00;
 
   --vulcan-red-300: #fca5a5;
   --vulcan-red-400: #f87171;
@@ -149,6 +152,24 @@
   --vulcan-color-success: var(--vulcan-green-500);
   --vulcan-color-success-fg: var(--vulcan-green-700);
   --vulcan-color-success-subtle: var(--vulcan-green-50);
+  --vulcan-color-warning: var(--vulcan-ember-500);
+  --vulcan-color-warning-fg: var(--vulcan-ember-700);
+  --vulcan-color-warning-subtle: var(--vulcan-ember-50);
+
+  /* Charts: categorical series in a fixed order, checked for colour-blind readers
+     (adjacent pairs). Assign them in order, never by rank. */
+  --vulcan-chart-1: #257de0;
+  --vulcan-chart-2: #f47230;
+  --vulcan-chart-3: #00b894;
+  --vulcan-chart-4: #f2a600;
+  --vulcan-chart-5: #ee7fac;
+  --vulcan-chart-6: #008a17;
+  --vulcan-chart-7: #6a4ce2;
+  --vulcan-chart-8: #ec4647;
+  --vulcan-chart-line: var(--vulcan-color-accent);
+  --vulcan-chart-grid: #ece7e2;
+  --vulcan-chart-axis: var(--vulcan-basalt-300);
+  --vulcan-chart-band: var(--vulcan-basalt-50);
 
   --vulcan-color-focus-ring: var(--vulcan-lava-600);
   --vulcan-color-overlay: rgb(18 16 14 / 0.5);
@@ -225,6 +246,20 @@
   --vulcan-color-danger-fg: var(--vulcan-basalt-950);
   --vulcan-color-success-fg: var(--vulcan-green-300);
   --vulcan-color-success-subtle: rgb(47 158 68 / 0.2);
+  --vulcan-color-warning-fg: var(--vulcan-ember-300);
+  --vulcan-color-warning-subtle: rgb(255 169 77 / 0.16);
+
+  --vulcan-chart-1: #338ced;
+  --vulcan-chart-2: #e76624;
+  --vulcan-chart-3: #00a888;
+  --vulcan-chart-4: #d28e05;
+  --vulcan-chart-5: #e24d8b;
+  --vulcan-chart-6: #0aac23;
+  --vulcan-chart-7: #9887ef;
+  --vulcan-chart-8: #eb6263;
+  --vulcan-chart-grid: #2a2623;
+  --vulcan-chart-axis: var(--vulcan-basalt-700);
+  --vulcan-chart-band: #24201d;
 
   --vulcan-color-focus-ring: var(--vulcan-lava-400);
   --vulcan-color-overlay: rgb(0 0 0 / 0.65);
@@ -281,6 +316,20 @@
     --vulcan-color-danger-fg: var(--vulcan-basalt-950);
     --vulcan-color-success-fg: var(--vulcan-green-300);
     --vulcan-color-success-subtle: rgb(47 158 68 / 0.2);
+    --vulcan-color-warning-fg: var(--vulcan-ember-300);
+    --vulcan-color-warning-subtle: rgb(255 169 77 / 0.16);
+
+    --vulcan-chart-1: #338ced;
+    --vulcan-chart-2: #e76624;
+    --vulcan-chart-3: #00a888;
+    --vulcan-chart-4: #d28e05;
+    --vulcan-chart-5: #e24d8b;
+    --vulcan-chart-6: #0aac23;
+    --vulcan-chart-7: #9887ef;
+    --vulcan-chart-8: #eb6263;
+    --vulcan-chart-grid: #2a2623;
+    --vulcan-chart-axis: var(--vulcan-basalt-700);
+    --vulcan-chart-band: #24201d;
 
     --vulcan-color-focus-ring: var(--vulcan-lava-400);
     --vulcan-color-overlay: rgb(0 0 0 / 0.65);

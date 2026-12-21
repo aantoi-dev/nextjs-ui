@@ -1,0 +1,19 @@
+@layer vulcan.components {
+  .sparkline {
+    display: block;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+  .line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .last {
+    fill: var(--vulcan-chart-highlight, var(--vulcan-color-accent));
+    stroke: var(--vulcan-chart-surface, var(--vulcan-color-bg-elevated));
+    stroke-width: 2;
+  }
+}

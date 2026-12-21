@@ -65,6 +65,13 @@ export default function Page() {
 | `NumberField`                                                             | client | compact numeric field: mono digits, `suffix` unit, target as placeholder, `hideLabel`; text input with `inputMode="decimal"`                                                                               |
 | `Select`                                                                  | client | compact select (Radix): options with a `description`, `placeholder`, `menuTitle` / `menuHint`, `mono`                                                                                                      |
 | `Checkbox`                                                                | client | native checkbox with a custom box; `shape`: square · round, `size`, `hideLabel` (2.75rem touch area)                                                                                                       |
+| `StatTile`, `Delta`                                                       | server | key figure with `label`, `unit`, `icon` and a change (`trend` arrow, `sentiment` colour, `note`); `size`: sm · md                                                                                          |
+| `SegmentedControl`                                                        | client | a few exclusive choices side by side, on native radio buttons; `size`: sm · md · lg, `fullWidth`, `hideLabel`                                                                                              |
+| `Sparkline`, `SparkCard`                                                  | server | small trend line; toggle card with a figure and its sparkline, to pick the series of a larger chart                                                                                                        |
+| `ChartCard`, `ChartLegend`                                                | server | card with title, `actions` and `footer` for a chart; legend with square, diamond, dot or line marks                                                                                                        |
+| `LineChart`                                                               | client | SVG line over categories: highlighted or warning points, target `band`, `references`, `endLabel`, tooltip, arrow keys                                                                                      |
+| `StackedBarChart`                                                         | client | SVG stacked columns: palette in a fixed order, tooltip with total and `tooltipFooter`, arrow keys                                                                                                          |
+| `Callout`                                                                 | server | short message with an icon, `tone`: info · success · warning · danger                                                                                                                                      |
 
 ### Navbar with Next.js
 
@@ -221,6 +228,17 @@ export function EditProject({ project }: { project: Project }) {
 ### Workout log (playground)
 
 The playground's `/programmes` page puts these components together in a sports program screen: `HeroBanner` with `IconButton` arrows to switch program, `Tabs` for the weeks, then each session's exercises with one row per set (`NumberField` for reps and load, `Select` for the RPE, a round `Checkbox` for "done"). Larger screens show every session as a card; phones show them in an `Accordion`. The workout-specific pieces (set rows, status rules) live in the playground, not in the library.
+
+### Charts and progress dashboard (playground)
+
+The charts are plain SVG, with no charting library. Each has a single value axis: to compare two measures with different units, stack two charts and give them the same `inset`, so that the categories line up.
+
+```tsx
+<StackedBarChart label="Tonnage" unit="t" categories={weeks} series={groups} showXAxis={false} inset={inset} />
+<LineChart label="RPE moyen" data={rpe} domain={[6, 10]} band={{ from: 7, to: 8.5 }} inset={inset} />
+```
+
+Both can be explored with the pointer or, once focused, with the arrow keys; the active point is announced to screen readers. Offer the same figures as a table too. The `/suivi` page of the playground shows them together, with demo data; its 1RM estimate lives there, not in the library.
 
 ## Theming
 

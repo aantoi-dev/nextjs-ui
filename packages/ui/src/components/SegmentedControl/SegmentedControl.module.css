@@ -1,0 +1,117 @@
+@layer vulcan.components {
+  .fieldset {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .fullWidth {
+    display: flex;
+    width: 100%;
+  }
+  .legend {
+    float: left; /* keeps the legend inside the flex column */
+    width: 100%;
+    padding: 0;
+    color: var(--vulcan-color-fg);
+    font-size: var(--vulcan-text-sm);
+    font-weight: var(--vulcan-weight-medium);
+  }
+  .legend + .track {
+    clear: both;
+  }
+
+  .track {
+    display: inline-grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 0.125rem;
+    padding: 0.1875rem;
+    border-radius: 0.625rem;
+    background: var(--vulcan-color-bg-muted);
+  }
+  .fullWidth .track {
+    display: grid;
+  }
+  .sm {
+    height: 2.125rem;
+  }
+  .md {
+    height: 2.5rem;
+  }
+  .lg {
+    height: 2.75rem;
+  }
+
+  .option {
+    position: relative;
+    display: flex;
+    min-width: 0;
+  }
+  .input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .input:disabled {
+    cursor: not-allowed;
+  }
+  .text {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0 0.875rem;
+    border-radius: 0.4375rem;
+    color: var(--vulcan-color-fg-muted);
+    font-size: 0.84375rem;
+    font-weight: var(--vulcan-weight-medium);
+    white-space: nowrap;
+    transition:
+      background-color var(--vulcan-duration-fast) var(--vulcan-ease-out),
+      color var(--vulcan-duration-fast) var(--vulcan-ease-out);
+  }
+  .sm .text {
+    padding: 0 0.625rem;
+    font-size: 0.78125rem;
+  }
+  .input:hover:not(:checked, :disabled) + .text {
+    color: var(--vulcan-color-fg);
+  }
+  .input:checked + .text {
+    background: var(--vulcan-color-bg-elevated);
+    box-shadow: var(--vulcan-shadow-sm);
+    color: var(--vulcan-color-fg);
+    font-weight: var(--vulcan-weight-semibold);
+  }
+  .input:focus-visible + .text {
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.0625rem;
+  }
+  .input:disabled + .text {
+    opacity: 0.45;
+  }
+
+  .srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .text {
+      transition: none;
+    }
+  }
+}
