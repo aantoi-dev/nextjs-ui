@@ -1,10 +1,12 @@
 # Vulcan UI
 
-Monorepo for **[@vulcan/ui](packages/ui/README.md)**, a component library for Next.js applications.
+Monorepo of the Vulcan component libraries: **[@vulcan/ui](packages/ui/README.md)** for Next.js applications, **[@vulcan/native](packages/native/README.md)** for React Native ones.
 
 ```
-packages/ui/        the library (Vite + CSS Modules + Storybook + Vitest)
+packages/ui/        the web library (Vite + CSS Modules + Storybook + Vitest)
+packages/native/    the React Native library (StyleSheet + Vitest on react-native-web)
 apps/playground/    Next.js app for integration testing (RSC / SSR)
+apps/gallery/       the native components in a browser (Vite + react-native-web)
 scripts/            release packaging and CDN upload
 .github/workflows/  CI and release
 ```
@@ -17,9 +19,10 @@ Requires Node ≥ 20.19.
 npm install
 npm run storybook        # component catalog → http://localhost:6006
 npm run playground       # builds the library, then runs the Next.js app → http://localhost:3000
-npm test                 # Vitest tests
+npm run gallery          # native components in a browser → http://localhost:6007
+npm test                 # Vitest tests of both libraries
 npm run lint && npm run typecheck
-npm run build            # builds the library (also checks "use client" directives)
+npm run build            # builds both libraries (also checks "use client" directives)
 ```
 
 ### Adding a component
@@ -29,14 +32,20 @@ npm run build            # builds the library (also checks "use client" directiv
 3. Export the component from `packages/ui/src/index.ts`.
 4. Wrap CSS rules in `@layer vulcan.components { … }` and use only `--vulcan-*` tokens.
 
+### Changing a token
+
+`packages/ui/src/tokens/tokens.css` is the only source. After a change there, or in `packages/ui/src/charts/scale.ts`, run `npm run tokens -w @vulcan/native` and commit the generated files: CI checks them.
+
 ## Versioning and releases
+
+Each library has its own version.
 
 1. In every PR that changes the library, run `npm run changeset` and pick patch, minor or major.
 2. After the merge to `main`, CI opens a "Version Packages" PR (version bump and CHANGELOG).
 3. Merging that PR automatically publishes `vX.Y.Z`:
-   - a commit on the **`release`** branch containing the built package, tagged `vX.Y.Z` (→ `npm i github:aantoi-dev/nextjs-ui#vX.Y.Z`);
+   - a commit on the **`release`** branch containing the built package, tagged `vX.Y.Z` (→ `npm i github:aantoi-dev/nextjs-ui#vX.Y.Z`). `@vulcan/native` uses the **`release-native`** branch and the tag `native-vX.Y.Z`;
    - a **GitHub Release** with the `.tgz` attached;
-   - an upload to the **CDN**, if one is configured.
+   - for `@vulcan/ui`, an upload to the **CDN**, if one is configured.
 
 ### GitHub setup (one-time)
 

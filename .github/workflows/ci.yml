@@ -25,9 +25,13 @@ jobs:
       - run: npx prettier --check .
       - run: npm run typecheck
       - run: npm test
-      - name: Build library (+ "use client" check)
+      - name: Generated tokens of @vulcan/native are up to date
+        run: npm run tokens:check -w @vulcan/native
+      - name: Build libraries (+ "use client" check)
         run: npm run build
       - name: Build Next.js playground (RSC / SSR integration)
         run: npm run playground:build
       - name: Build Storybook
         run: npm run storybook:build -w @vulcan/ui
+      - name: Build the gallery of @vulcan/native
+        run: npm run gallery:build
