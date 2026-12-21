@@ -1,6 +1,6 @@
 {
   "name": "@vulcan/native",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Vulcan components for React Native: same names, props and tokens as @vulcan/ui.",
   "license": "MIT",
   "repository": {
