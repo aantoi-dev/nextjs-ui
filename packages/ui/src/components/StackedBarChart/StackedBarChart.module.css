@@ -1,0 +1,19 @@
+@layer vulcan.components {
+  .bar {
+    transition: opacity var(--vulcan-duration-fast) var(--vulcan-ease-out);
+  }
+  .dimmed {
+    opacity: 0.45;
+  }
+  .total {
+    fill: var(--vulcan-color-fg);
+    font-size: 0.8125rem;
+    font-weight: var(--vulcan-weight-semibold);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar {
+      transition: none;
+    }
+  }
+}
