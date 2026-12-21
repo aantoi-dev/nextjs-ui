@@ -1,0 +1,28 @@
+import { jsx as _jsx } from "react/jsx-runtime";
+import { createContext, useContext, useMemo } from "react";
+import { themes, tokens } from "./tokens.generated";
+export { tokens };
+const defaultFonts = {
+    sans: {
+        regular: "Inter_400Regular",
+        medium: "Inter_500Medium",
+        semibold: "Inter_600SemiBold",
+    },
+    heading: "SpaceGrotesk_600SemiBold",
+    mono: { regular: "JetBrainsMono_400Regular", medium: "JetBrainsMono_500Medium" },
+};
+const ThemeContext = createContext({
+    scheme: "light",
+    ...themes.light,
+    fonts: defaultFonts,
+});
+export function ThemeProvider({ scheme, fonts = defaultFonts, children }) {
+    const theme = useMemo(() => ({ scheme, ...themes[scheme], fonts }), [scheme, fonts]);
+    return _jsx(ThemeContext.Provider, { value: theme, children: children });
+}
+/** Colours, shadows and fonts of the current theme. Sizes do not change: see `tokens`. */
+export const useTheme = () => useContext(ThemeContext);
+/** A `#rrggbb` colour with an opacity between 0 and 1. */
+export const withAlpha = (hex, alpha) => `${hex}${Math.round(alpha * 255)
+    .toString(16)
+    .padStart(2, "0")}`;
