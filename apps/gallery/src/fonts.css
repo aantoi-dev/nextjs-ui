@@ -1,0 +1,25 @@
+/* The names @vulcan/native expects: one family per weight, as on a phone. */
+@font-face {
+  font-family: "Inter_400Regular";
+  src: url("@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf");
+}
+@font-face {
+  font-family: "Inter_500Medium";
+  src: url("@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf");
+}
+@font-face {
+  font-family: "Inter_600SemiBold";
+  src: url("@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf");
+}
+@font-face {
+  font-family: "SpaceGrotesk_600SemiBold";
+  src: url("@expo-google-fonts/space-grotesk/600SemiBold/SpaceGrotesk_600SemiBold.ttf");
+}
+@font-face {
+  font-family: "JetBrainsMono_400Regular";
+  src: url("@expo-google-fonts/jetbrains-mono/400Regular/JetBrainsMono_400Regular.ttf");
+}
+@font-face {
+  font-family: "JetBrainsMono_500Medium";
+  src: url("@expo-google-fonts/jetbrains-mono/500Medium/JetBrainsMono_500Medium.ttf");
+}
