@@ -7,6 +7,7 @@ import {
   AccordionTrigger,
   Badge,
   Button,
+  ExpandableCardGroup,
   HeroBanner,
   HeroBannerChip,
   IconButton,
@@ -21,6 +22,7 @@ import {
   PROGRAMS,
   currentWeek,
   demoLogs,
+  exerciseProgress,
   programProgress,
   sessionProgress,
   weekProgress,
@@ -29,7 +31,7 @@ import {
   type Session,
   type SetLog,
 } from "./data";
-import { ExerciseLog, type LogContext } from "./exercise-log";
+import { ExerciseCard, type LogContext } from "./exercise-card";
 import { ProgramArt } from "./program-art";
 import styles from "./programmes.module.css";
 
@@ -135,34 +137,56 @@ function SessionTitles({ s, sets }: { s: Session; sets?: string }) {
   );
 }
 
-/** Desktop (variant B): every session as a card listing all its exercises. */
-function SessionCard({ ctx, s }: { ctx: LogContext; s: Session }) {
+interface OpenExercise {
+  value: string;
+  onValueChange: (value: string) => void;
+}
+
+/** The exercises of a session as cards that open, one at a time. */
+function ExerciseGrid({ ctx, s, open }: { ctx: LogContext; s: Session; open: OpenExercise }) {
+  return (
+    <ExpandableCardGroup
+      className={styles.exercises}
+      minColumnWidth="20rem"
+      value={open.value}
+      onValueChange={open.onValueChange}
+    >
+      {s.exercises.map((e) => (
+        <ExerciseCard key={e.id} ctx={ctx} session={s} exercise={e} />
+      ))}
+    </ExpandableCardGroup>
+  );
+}
+
+/** Larger screens: every session in turn, its exercises in a grid of cards. */
+function SessionSection({ ctx, s, open }: { ctx: LogContext; s: Session; open: OpenExercise }) {
   const p = sessionProgress(ctx.logs, ctx.program, ctx.week, s);
   return (
-    <article className={styles.card} data-session={s.id} data-complete={p.complete || undefined}>
-      <header className={styles.cardHead}>
-        <div className={styles.cardTop}>
-          <h3 className={styles.cardHeading}>
+    <section className={styles.session} data-session={s.id} aria-labelledby={`session-${s.id}`}>
+      <header className={styles.sessionHead}>
+        <div className={styles.sessionHeading}>
+          <h3 id={`session-${s.id}`} className={styles.cardHeading}>
             <SessionTitles s={s} />
           </h3>
           <SessionBadge done={p.exercisesDone} total={p.exercises} />
         </div>
-        <div className={styles.cardProgress}>
-          <Progress
-            label={`Séries faites, séance ${s.letter}`}
-            value={p.setsDone}
-            max={p.sets}
-            valueText={`${p.setsDone} sur ${p.sets}`}
-          />
+        <div className={styles.sessionProgress}>
           <span>
-            {p.setsDone}/{p.sets} séries
+            Exercices validés{" "}
+            <strong className={styles.mono}>
+              {p.exercisesDone}/{p.exercises}
+            </strong>
           </span>
+          <Progress
+            label={`Exercices validés, séance ${s.letter}`}
+            value={p.exercisesDone}
+            max={p.exercises}
+            valueText={`${p.exercisesDone} sur ${p.exercises}`}
+          />
         </div>
       </header>
-      {s.exercises.map((e) => (
-        <ExerciseLog key={e.id} ctx={ctx} session={s} exercise={e} />
-      ))}
-    </article>
+      <ExerciseGrid ctx={ctx} s={s} open={open} />
+    </section>
   );
 }
 
@@ -171,10 +195,12 @@ function SessionAccordion({
   ctx,
   open,
   onOpenChange,
+  openExercise,
 }: {
   ctx: LogContext;
   open: string;
   onOpenChange: (id: string) => void;
+  openExercise: (s: Session) => OpenExercise;
 }) {
   const { program } = ctx;
   return (
@@ -190,9 +216,7 @@ function SessionAccordion({
               </span>
             </AccordionTrigger>
             <AccordionContent>
-              {s.exercises.map((e) => (
-                <ExerciseLog key={e.id} ctx={ctx} session={s} exercise={e} />
-              ))}
+              <ExerciseGrid ctx={ctx} s={s} open={openExercise(s)} />
               <p className={styles.rule}>
                 Un exercice est validé quand toutes ses séries sont cochées ; la séance, quand ses{" "}
                 {s.exercises.length} exercices le sont.
@@ -208,6 +232,9 @@ function SessionAccordion({
 const firstOpenSession = (logs: Logs, program: Program, week: number) =>
   program.sessions.find((s) => !sessionProgress(logs, program, week, s).complete) ?? null;
 
+const firstOpenExercise = ({ logs, program, week }: LogContext, s: Session) =>
+  s.exercises.find((e) => !exerciseProgress(logs, program, week, s, e).complete)?.id ?? "";
+
 export function ProgramScreen() {
   const [logs, setLogs] = useState<Logs>(demoLogs);
   const [index, setIndex] = useState(0);
@@ -219,23 +246,54 @@ export function ProgramScreen() {
   const resume = firstOpenSession(logs, program, week);
   const open = openByWeek[weekKey] ?? resume?.id ?? "";
 
-  const updateSet = (key: string, patch: Partial<SetLog>, defaults: SetLog) =>
+  // Open exercise card of each session; by default the next exercise of the session to resume.
+  const [openExercises, setOpenExercises] = useState<Record<string, string>>({});
+  const defaultExercise = (s: Session) =>
+    s.id === resume?.id ? firstOpenExercise({ program, week, logs, updateSet }, s) : "";
+  const openExercise = (s: Session): OpenExercise => {
+    const key = `${weekKey}/${s.id}`;
+    return {
+      value: openExercises[key] ?? defaultExercise(s),
+      onValueChange: (value) => setOpenExercises((all) => ({ ...all, [key]: value })),
+    };
+  };
+
+  function updateSet(key: string, patch: Partial<SetLog>, defaults: SetLog) {
+    // The defaults follow progress: pin them on the first edit, so that finishing
+    // an exercise (or a session) does not move what is open under the user's hands.
+    const session = program.sessions.find((s) => key.startsWith(`${weekKey}/${s.id}/`));
+    if (session) {
+      const sessionKey = `${weekKey}/${session.id}`;
+      setOpenExercises((all) =>
+        sessionKey in all ? all : { ...all, [sessionKey]: defaultExercise(session) },
+      );
+      setOpenByWeek((all) => (weekKey in all ? all : { ...all, [weekKey]: open }));
+    }
     setLogs((all) => ({ ...all, [key]: { ...defaults, ...all[key], ...patch } }));
+  }
   const ctx: LogContext = { program, week, logs, updateSet };
 
   const total = programProgress(logs, program);
   const previous = PROGRAMS[index - 1];
   const next = PROGRAMS[index + 1];
 
-  const goToSession = (sessionId: string) => {
-    setOpenByWeek((all) => ({ ...all, [weekKey]: sessionId }));
-    // Scroll to whichever layout is visible (cards or accordion).
+  const goToSession = (s: Session) => {
+    const exercise = firstOpenExercise(ctx, s);
+    setOpenByWeek((all) => ({ ...all, [weekKey]: s.id }));
+    setOpenExercises((all) => ({ ...all, [`${weekKey}/${s.id}`]: exercise }));
+    // Scroll to whichever layout is visible (sections or accordion), then focus the
+    // first field of the open exercise.
     requestAnimationFrame(() => {
-      const target = [
-        ...document.querySelectorAll<HTMLElement>(`[data-session="${sessionId}"]`),
-      ].find((el) => el.offsetParent !== null);
-      target?.scrollIntoView({ behavior: "smooth", block: "start" });
-      target?.querySelector<HTMLElement>("input, button")?.focus({ preventScroll: true });
+      const visible = (selector: string) =>
+        [...document.querySelectorAll<HTMLElement>(selector)].find(
+          (el) => el.offsetParent !== null,
+        );
+      const card = visible(`[data-exercise="${s.id}/${exercise}"]`);
+      const target = card ?? visible(`[data-session="${s.id}"]`);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      const field = target?.querySelector<HTMLElement>("input") ?? target?.querySelector("button");
+      field?.focus({ preventScroll: true });
     });
   };
 
@@ -293,7 +351,7 @@ export function ProgramScreen() {
               />
             </div>
             {resume ? (
-              <Button size="lg" fullWidth startIcon={I.play} onClick={() => goToSession(resume.id)}>
+              <Button size="lg" fullWidth startIcon={I.play} onClick={() => goToSession(resume)}>
                 {sessionProgress(logs, program, week, resume).setsDone ? "Reprendre" : "Commencer"}{" "}
                 la séance {resume.letter}
               </Button>
@@ -360,9 +418,9 @@ export function ProgramScreen() {
                 </div>
               </div>
 
-              <div className={styles.cards}>
+              <div className={styles.sessions}>
                 {program.sessions.map((s) => (
-                  <SessionCard key={s.id} ctx={ctx} s={s} />
+                  <SessionSection key={s.id} ctx={ctx} s={s} open={openExercise(s)} />
                 ))}
               </div>
               <div className={styles.accordion}>
@@ -370,6 +428,7 @@ export function ProgramScreen() {
                   ctx={ctx}
                   open={open}
                   onOpenChange={(id) => setOpenByWeek((all) => ({ ...all, [weekKey]: id }))}
+                  openExercise={openExercise}
                 />
               </div>
             </TabsContent>
