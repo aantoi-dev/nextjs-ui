@@ -30,4 +30,7 @@ import { ChartLegend } from "./components/ChartLegend/ChartLegend.js";
 import { LineChart } from "./components/LineChart/LineChart.js";
 import { StackedBarChart } from "./components/StackedBarChart/StackedBarChart.js";
 import { Callout } from "./components/Callout/Callout.js";
-export { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Avatar, Badge, Button, Callout, ChartCard, ChartLegend, Checkbox, DataTable, Delta, Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger, EditPanel, EditPanelClose, HeroBanner, HeroBannerChip, IconButton, Input, LineChart, Navbar, NumberField, Progress, SegmentedControl, Select, SparkCard, Sparkline, StackedBarChart, StatTile, Tabs, TabsContent, TabsList, TabsTrigger, UserMenu, chartColor, cx, defaultLabels as dataTableDefaultLabels, getInitials, isActiveHref };
+import { ProgressRing } from "./components/ProgressRing/ProgressRing.js";
+import { ExpandableCard, ExpandableCardGroup } from "./components/ExpandableCard/ExpandableCard.js";
+import { DetailPanes } from "./components/DetailPanes/DetailPanes.js";
+export { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Avatar, Badge, Button, Callout, ChartCard, ChartLegend, Checkbox, DataTable, Delta, DetailPanes, Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger, EditPanel, EditPanelClose, ExpandableCard, ExpandableCardGroup, HeroBanner, HeroBannerChip, IconButton, Input, LineChart, Navbar, NumberField, Progress, ProgressRing, SegmentedControl, Select, SparkCard, Sparkline, StackedBarChart, StatTile, Tabs, TabsContent, TabsList, TabsTrigger, UserMenu, chartColor, cx, defaultLabels as dataTableDefaultLabels, getInitials, isActiveHref };
