@@ -72,6 +72,9 @@ export default function Page() {
 | `LineChart`                                                               | client | SVG line over categories: highlighted or warning points, target `band`, `references`, `endLabel`, tooltip, arrow keys                                                                                      |
 | `StackedBarChart`                                                         | client | SVG stacked columns: palette in a fixed order, tooltip with total and `tooltipFooter`, arrow keys                                                                                                          |
 | `Callout`                                                                 | server | short message with an icon, `tone`: info · success · warning · danger                                                                                                                                      |
+| `ProgressRing`                                                            | server | round counter "value/max" in a ring that fills, then a green check once complete; `label`, `size`: sm · md                                                                                                 |
+| `ExpandableCard`, `ExpandableCardGroup`                                   | client | card whose header opens its detail; in a group, a grid with one card open at a time, the open one on a full row                                                                                            |
+| `DetailPanes`                                                             | client | a few sections side by side when their container is 40rem wide or more, behind segmented tabs below                                                                                                        |
 
 ### Navbar with Next.js
 
@@ -227,7 +230,7 @@ export function EditProject({ project }: { project: Project }) {
 
 ### Workout log (playground)
 
-The playground's `/programmes` page puts these components together in a sports program screen: `HeroBanner` with `IconButton` arrows to switch program, `Tabs` for the weeks, then each session's exercises with one row per set (`NumberField` for reps and load, `Select` for the RPE, a round `Checkbox` for "done"). Larger screens show every session as a card; phones show them in an `Accordion`. The workout-specific pieces (set rows, status rules) live in the playground, not in the library.
+The playground's `/programmes` page puts these components together in a sports program screen: `HeroBanner` with `IconButton` arrows to switch program, `Tabs` for the weeks, then each session's exercises with one row per set (`NumberField` for reps and load, `Select` for the RPE, a round `Checkbox` for "done"). Each exercise is an `ExpandableCard` with a `ProgressRing`, its target and last result; open, its `DetailPanes` show the sets, the history (estimated 1RM, `Delta`, `Sparkline`) and technique cues. Larger screens show one section per session with its cards in an `ExpandableCardGroup` grid; phones show the sessions in an `Accordion`, the cards in one column and the panes behind tabs. The workout-specific pieces (set rows, history, status rules) live in the playground, not in the library.
 
 ### Charts and progress dashboard (playground)
 
