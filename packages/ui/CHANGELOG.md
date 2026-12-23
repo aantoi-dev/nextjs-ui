@@ -1,5 +1,11 @@
 # @vulcan/ui
 
+## 0.7.0
+
+### Minor Changes
+
+- ae41c0a: Cards that open: `ExpandableCard` and `ExpandableCardGroup` (a grid with one card open at a time, the open one on a full row), `DetailPanes` (sections side by side on wide containers, segmented tabs on narrow ones) and `ProgressRing` (a "value/max" ring that turns into a check).
+
 ## 0.6.0
 
 ### Minor Changes
