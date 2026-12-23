@@ -1,0 +1,68 @@
+@layer vulcan.components {
+  .ring {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--vulcan-radius-full);
+  }
+  .sm {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .md {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .track {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .rail,
+  .fill {
+    fill: none;
+    stroke-width: 3;
+  }
+  .rail {
+    stroke: var(--vulcan-color-bg-muted);
+  }
+  .fill {
+    stroke: var(--vulcan-color-accent);
+    stroke-linecap: round;
+    transition: stroke-dashoffset var(--vulcan-duration-normal) var(--vulcan-ease-out);
+  }
+
+  .count {
+    position: relative;
+    font-family: var(--vulcan-font-mono);
+    font-size: 0.6875rem;
+    font-weight: var(--vulcan-weight-medium);
+    color: var(--vulcan-color-fg-subtle);
+  }
+  .md .count {
+    font-size: 0.75rem;
+  }
+  .ring[data-started] .count {
+    color: var(--vulcan-color-fg);
+  }
+
+  .complete {
+    color: var(--vulcan-color-success-fg);
+    background: var(--vulcan-color-success-subtle);
+  }
+  .check {
+    width: 45%;
+    height: 45%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fill {
+      transition: none;
+    }
+  }
+}

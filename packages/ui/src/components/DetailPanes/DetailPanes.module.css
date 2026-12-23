@@ -1,0 +1,94 @@
+@layer vulcan.components {
+  .root {
+    container-type: inline-size;
+  }
+
+  /* ---------- Narrow: segmented tabs, one pane at a time ---------- */
+  .list {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 0.125rem;
+    height: 2.75rem;
+    margin-bottom: var(--vulcan-space-4);
+    padding: 0.1875rem;
+    border-radius: 0.625rem;
+    background: var(--vulcan-color-bg-muted);
+  }
+  .tab {
+    min-width: 0;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 0.4375rem;
+    background: none;
+    color: var(--vulcan-color-fg-muted);
+    font: inherit;
+    font-size: 0.84375rem;
+    font-weight: var(--vulcan-weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--vulcan-duration-fast) var(--vulcan-ease-out),
+      color var(--vulcan-duration-fast) var(--vulcan-ease-out);
+  }
+  .tab:hover {
+    color: var(--vulcan-color-fg);
+  }
+  .tab[data-state="active"] {
+    background: var(--vulcan-color-bg-elevated);
+    box-shadow: var(--vulcan-shadow-sm);
+    color: var(--vulcan-color-fg);
+    font-weight: var(--vulcan-weight-semibold);
+  }
+  .tab:focus-visible,
+  .pane:focus-visible {
+    outline: 0.125rem solid var(--vulcan-color-focus-ring);
+    outline-offset: 0.0625rem;
+  }
+
+  .pane {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    min-width: 0;
+    border-radius: var(--vulcan-radius-sm);
+  }
+  .pane[data-state="inactive"] {
+    display: none;
+  }
+  .title {
+    display: none;
+    margin: 0;
+    font-family: var(--vulcan-font-sans);
+    font-size: var(--vulcan-text-sm);
+    font-weight: var(--vulcan-weight-semibold);
+    letter-spacing: 0;
+    color: var(--vulcan-color-fg);
+  }
+
+  /* ---------- Wide: every pane side by side ---------- */
+  @container (min-width: 40rem) {
+    .list {
+      display: none;
+    }
+    .panes {
+      display: flex;
+      gap: 2.25rem;
+    }
+    .pane,
+    .pane[data-state="inactive"] {
+      display: flex;
+      flex-basis: 0;
+      flex-shrink: 1;
+    }
+    .title {
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tab {
+      transition: none;
+    }
+  }
+}
