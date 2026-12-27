@@ -17,6 +17,8 @@ var drawerList = "vulcan-Navbar-module__drawerList__JOQ5C";
 var drawerLink = "vulcan-Navbar-module__drawerLink__X3slx";
 var drawerFooter = "vulcan-Navbar-module__drawerFooter__pHyQx";
 var srOnly = "vulcan-Navbar-module__srOnly__YP0SW";
+var badge = "vulcan-Navbar-module__badge__v-tk4";
+var menuDot = "vulcan-Navbar-module__menuDot__Kvy0C";
 var Navbar_module_default = {
 	navbar,
 	inner,
@@ -39,8 +41,10 @@ var Navbar_module_default = {
 	drawerList,
 	drawerLink,
 	drawerFooter,
-	srOnly
+	srOnly,
+	badge,
+	menuDot
 };
-export { center, Navbar_module_default as default, drawer, drawerFooter, drawerHeader, drawerLink, drawerList, drawerNav, end, inner, link, linkIcon, list, logo, menuButton, navbar, overlay, srOnly, start };
+export { badge, center, Navbar_module_default as default, drawer, drawerFooter, drawerHeader, drawerLink, drawerList, drawerNav, end, inner, link, linkIcon, list, logo, menuButton, menuDot, navbar, overlay, srOnly, start };
 
 //# sourceMappingURL=Navbar.module.css.js.map

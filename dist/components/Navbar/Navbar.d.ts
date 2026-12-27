@@ -7,6 +7,8 @@ export interface NavbarItem {
     icon?: ReactNode;
     /** Overrides the automatic active detection for this entry. */
     active?: boolean;
+    /** Count shown after the label, e.g. unread messages. Hidden at 0; "99+" above 99. */
+    badge?: number;
 }
 export interface NavbarProps extends Omit<ComponentPropsWithRef<"header">, "children"> {
     /** Logo (image, SVG or text), rendered on the left inside a link to `logoHref`. */
@@ -34,6 +36,8 @@ export interface NavbarProps extends Omit<ComponentPropsWithRef<"header">, "chil
     openMenuLabel?: string;
     /** @default "Fermer le menu" */
     closeMenuLabel?: string;
+    /** Spoken text of an entry's badge. @default (n) => `${n} non lu(s)` */
+    badgeLabel?: (count: number) => string;
 }
 /**
  * Responsive top navigation bar: logo left, section links centered, profile right.
@@ -44,4 +48,4 @@ export interface NavbarProps extends Omit<ComponentPropsWithRef<"header">, "chil
  * - < 1024px (phones, tablets portrait, phones in landscape): hamburger + left drawer.
  * - Bar 64px tall; compact 48px on phones in landscape (see --vulcan-navbar-bar-height).
  */
-export declare function Navbar({ logo, logoHref, logoLabel, items, activeHref, linkComponent: Link, profile, drawerFooter, navLabel, openMenuLabel, closeMenuLabel, className, ...props }: NavbarProps): import("react").JSX.Element;
+export declare function Navbar({ logo, logoHref, logoLabel, items, activeHref, linkComponent: Link, profile, drawerFooter, navLabel, openMenuLabel, closeMenuLabel, badgeLabel, className, ...props }: NavbarProps): import("react").JSX.Element;

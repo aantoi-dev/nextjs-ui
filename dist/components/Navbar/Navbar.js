@@ -8,6 +8,7 @@ import { jsx, jsxs } from "react/jsx-runtime";
 // src/components/Navbar/Navbar.tsx
 /** Width from which the section links are shown inline (keep in sync with Navbar.module.css). */
 var DESKTOP_QUERY = "(min-width: 64rem)";
+var unread = (count) => `${count} non lu${count > 1 ? "s" : ""}`;
 /**
 * Responsive top navigation bar: logo left, section links centered, profile right.
 * Its look follows the theme (--vulcan-navbar-* tokens): frosted glass with a tinted pill
@@ -17,7 +18,7 @@ var DESKTOP_QUERY = "(min-width: 64rem)";
 * - < 1024px (phones, tablets portrait, phones in landscape): hamburger + left drawer.
 * - Bar 64px tall; compact 48px on phones in landscape (see --vulcan-navbar-bar-height).
 */
-function Navbar({ logo, logoHref = "/", logoLabel = "Accueil", items, activeHref, linkComponent: Link = "a", profile, drawerFooter, navLabel = "Navigation principale", openMenuLabel = "Ouvrir le menu", closeMenuLabel = "Fermer le menu", className, ...props }) {
+function Navbar({ logo, logoHref = "/", logoLabel = "Accueil", items, activeHref, linkComponent: Link = "a", profile, drawerFooter, navLabel = "Navigation principale", openMenuLabel = "Ouvrir le menu", closeMenuLabel = "Fermer le menu", badgeLabel = unread, className, ...props }) {
 	const [open, setOpen] = useState(false);
 	const [lastActiveHref, setLastActiveHref] = useState(activeHref);
 	if (activeHref !== lastActiveHref) {
@@ -34,6 +35,7 @@ function Navbar({ logo, logoHref = "/", logoLabel = "Accueil", items, activeHref
 		return () => query.removeEventListener("change", onChange);
 	}, []);
 	const isActive = (item) => item.active ?? isActiveHref(item.href, activeHref);
+	const pending = items.reduce((sum, item) => sum + Math.max(item.badge ?? 0, 0), 0);
 	const renderLinks = (variant) => items.map((item) => {
 		const active = isActive(item);
 		return /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsxs(Link, {
@@ -42,11 +44,24 @@ function Navbar({ logo, logoHref = "/", logoLabel = "Accueil", items, activeHref
 			"data-active": active || void 0,
 			className: variant === "inline" ? Navbar_module_default.link : Navbar_module_default.drawerLink,
 			onClick: variant === "drawer" ? () => setOpen(false) : void 0,
-			children: [item.icon && /* @__PURE__ */ jsx("span", {
-				className: Navbar_module_default.linkIcon,
-				"aria-hidden": "true",
-				children: item.icon
-			}), /* @__PURE__ */ jsx("span", { children: item.label })]
+			children: [
+				item.icon && /* @__PURE__ */ jsx("span", {
+					className: Navbar_module_default.linkIcon,
+					"aria-hidden": "true",
+					children: item.icon
+				}),
+				/* @__PURE__ */ jsx("span", { children: item.label }),
+				(item.badge ?? 0) > 0 && /* @__PURE__ */ jsxs("span", {
+					className: Navbar_module_default.badge,
+					children: [/* @__PURE__ */ jsx("span", {
+						"aria-hidden": "true",
+						children: item.badge > 99 ? "99+" : item.badge
+					}), /* @__PURE__ */ jsx("span", {
+						className: Navbar_module_default.srOnly,
+						children: `, ${badgeLabel(item.badge)}`
+					})]
+				})
+			]
 		}) }, item.href);
 	});
 	return /* @__PURE__ */ jsx("header", {
@@ -60,10 +75,13 @@ function Navbar({ logo, logoHref = "/", logoLabel = "Accueil", items, activeHref
 					children: [/* @__PURE__ */ jsxs(RadixDialog.Root, {
 						open,
 						onOpenChange: setOpen,
-						children: [/* @__PURE__ */ jsx(RadixDialog.Trigger, {
+						children: [/* @__PURE__ */ jsxs(RadixDialog.Trigger, {
 							className: Navbar_module_default.menuButton,
-							"aria-label": openMenuLabel,
-							children: /* @__PURE__ */ jsx(MenuIcon, {})
+							"aria-label": pending > 0 ? `${openMenuLabel}, ${badgeLabel(pending)}` : openMenuLabel,
+							children: [/* @__PURE__ */ jsx(MenuIcon, {}), pending > 0 && /* @__PURE__ */ jsx("span", {
+								className: Navbar_module_default.menuDot,
+								"aria-hidden": "true"
+							})]
 						}), /* @__PURE__ */ jsxs(RadixDialog.Portal, { children: [/* @__PURE__ */ jsx(RadixDialog.Overlay, { className: Navbar_module_default.overlay }), /* @__PURE__ */ jsxs(RadixDialog.Content, {
 							className: Navbar_module_default.drawer,
 							"aria-describedby": void 0,
