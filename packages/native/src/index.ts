@@ -1,11 +1,15 @@
 export {
   ThemeProvider,
+  themes,
   tokens,
   useTheme,
   withAlpha,
   type ColorScheme,
   type Theme,
+  type ThemeChart,
+  type ThemeChartOverride,
   type ThemeColors,
+  type ThemeColorsOverride,
   type ThemeFonts,
   type ThemeProviderProps,
 } from "./theme";

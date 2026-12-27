@@ -40,6 +40,7 @@ import {
   TabsTrigger,
   Text,
   ThemeProvider,
+  type ThemeColorsOverride,
   Toast,
   tokens,
   UploadList,
@@ -77,8 +78,29 @@ const OPTIONS = ["6", "7", "8", "9", "10"].map((value) => ({
   description: `${10 - Number(value)} reps en réserve`,
 }));
 
-/** `?theme=dark` and `?tab=forms|charts|media|chat` open the gallery on a given view. */
+/**
+ * `?theme=dark` and `?tab=forms|charts|media|chat` open the gallery on a given view;
+ * `?brand=blue` shows it with an app's own palette.
+ */
 const query = new URLSearchParams(window.location.search);
+
+const bluePalette: ThemeColorsOverride = {
+  light: {
+    accent: "#0b6bcb",
+    accentHover: "#0957a6",
+    accentFg: "#ffffff",
+    accentSubtle: "#e8f1fc",
+    focusRing: "#0b6bcb",
+  },
+  dark: {
+    accent: "#5aa7f0",
+    accentHover: "#8cc3f5",
+    accentFg: "#0b0f14",
+    accentSubtle: "rgba(11, 107, 203, 0.2)",
+    focusRing: "#5aa7f0",
+  },
+};
+const palette = query.get("brand") === "blue" ? bluePalette : undefined;
 
 export function App() {
   const [scheme, setScheme] = useState<ColorScheme>(
@@ -86,7 +108,7 @@ export function App() {
   );
   return (
     <SafeAreaProvider>
-      <ThemeProvider scheme={scheme}>
+      <ThemeProvider scheme={scheme} colors={palette}>
         <Gallery onToggle={() => setScheme(scheme === "dark" ? "light" : "dark")} />
       </ThemeProvider>
     </SafeAreaProvider>
@@ -522,7 +544,7 @@ function Media() {
             onRemove={() => {}}
             onRetry={() => {}}
           />
-          <ThemeProvider scheme="dark">
+          <ThemeProvider scheme="dark" colors={palette}>
             <View
               style={{
                 alignItems: "center",
