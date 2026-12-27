@@ -5,7 +5,10 @@ export { themes, tokens };
 export type ColorScheme = "light" | "dark";
 export type ThemeColors = (typeof themes)["light"]["colors"];
 export type ThemeChart = (typeof themes)["light"]["chart"];
-/** Colours to change in each scheme. A colour left out keeps its Vulcan value. */
+/**
+ * Colours to change in each scheme. A colour left out keeps its Vulcan value, except
+ * `accentSolid` and `accentSolidHover`, which follow `accent` and `accentHover` unless given.
+ */
 export interface ThemeColorsOverride {
     light?: Partial<ThemeColors>;
     dark?: Partial<ThemeColors>;
@@ -44,7 +47,8 @@ export interface ThemeProviderProps {
     scheme: ColorScheme;
     /**
      * The app's palette, merged over Vulcan's. Keep the text on a colour readable: `accentFg`
-     * on `accent`, `dangerFg` on `danger`. Define it outside the component, or memoise it, so
+     * on `accentSolid` (the fill of buttons, counts, own messages, checked boxes), `accent`
+     * on the page (text, icons, lines), `dangerFg` on `danger`. Define it outside the component, or memoise it, so
      * the theme does not change on every render.
      */
     colors?: ThemeColorsOverride;

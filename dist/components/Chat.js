@@ -42,7 +42,7 @@ export function ConversationListItem({ name, avatarSrc, preview, time, unread = 
 }
 function Count({ value }) {
     const { colors } = useTheme();
-    return (_jsx(View, { style: [styles.count, { backgroundColor: colors.accent }], children: _jsx(Text, { size: "xs", weight: "semibold", style: [styles.countText, { color: colors.accentFg }], children: value > 99 ? "99+" : value }) }));
+    return (_jsx(View, { style: [styles.count, { backgroundColor: colors.accentSolid }], children: _jsx(Text, { size: "xs", weight: "semibold", style: [styles.countText, { color: colors.accentFg }], children: value > 99 ? "99+" : value }) }));
 }
 /** Top of a conversation: who it is with. */
 export function ChatHeader({ name, avatarSrc, description, onBack, backLabel = "Retour", actions, safeArea = true, }) {
@@ -91,7 +91,7 @@ export function Message({ own = false, author, children = "", time, showMeta = t
         : own
             ? editing
                 ? { backgroundColor: colors.accentSubtle, borderWidth: 2, borderColor: colors.accent }
-                : { backgroundColor: colors.accent }
+                : { backgroundColor: colors.accentSolid }
             : scheme === "dark"
                 ? { backgroundColor: colors.bgMuted }
                 : { backgroundColor: colors.bgElevated, borderWidth: 1, borderColor: colors.border };
@@ -173,7 +173,7 @@ export function MessageComposer({ value, onChangeText, onSubmit, editing = false
                             },
                         ] }), _jsx(Pressable, { role: "button", "aria-label": editing ? l.save : l.send, "aria-disabled": disabled || empty, disabled: disabled || empty, onPress: submit, style: [
                             styles.send,
-                            { backgroundColor: disabled || empty ? colors.bgMuted : colors.accent },
+                            { backgroundColor: disabled || empty ? colors.bgMuted : colors.accentSolid },
                         ], children: _jsx(Glyph, { name: editing ? "check" : "send", size: 20, color: disabled || empty ? colors.fgSubtle : colors.accentFg, strokeWidth: editing ? 2.2 : 1.7 }) })] })] }));
 }
 const styles = StyleSheet.create({

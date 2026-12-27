@@ -16,8 +16,8 @@ export function Checkbox({ label, hideLabel = false, checked, onCheckedChange, s
                     justifyContent: "center",
                     borderWidth: 1.5,
                     borderRadius: shape === "round" ? tokens.radius.full : 6,
-                    borderColor: checked ? colors.accent : invalid ? colors.danger : colors.borderStrong,
-                    backgroundColor: checked ? colors.accent : colors.bg,
+                    borderColor: checked ? colors.accentSolid : invalid ? colors.danger : colors.borderStrong,
+                    backgroundColor: checked ? colors.accentSolid : colors.bg,
                     opacity: disabled ? 0.45 : 1,
                 }, children: checked && (_jsx(Glyph, { name: "check", size: box * 0.65, color: colors.accentFg, strokeWidth: 2.2 })) }), !hideLabel && (_jsx(Text, { size: "sm", style: { flexShrink: 1 }, children: label }))] }));
 }

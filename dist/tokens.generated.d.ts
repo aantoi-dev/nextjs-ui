@@ -61,6 +61,8 @@ export declare const themes: {
             accentHover: string;
             accentFg: string;
             accentSubtle: string;
+            accentSolid: string;
+            accentSolidHover: string;
             danger: string;
             dangerHover: string;
             dangerFg: string;
@@ -102,6 +104,8 @@ export declare const themes: {
             accentHover: string;
             accentFg: string;
             accentSubtle: string;
+            accentSolid: string;
+            accentSolidHover: string;
             danger: string;
             dangerHover: string;
             dangerFg: string;

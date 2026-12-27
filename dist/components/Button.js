@@ -12,7 +12,7 @@ export function Button({ variant = "primary", size = "md", loading = false, full
     const { colors, fonts, shadow } = useTheme();
     const { height, padding, fontSize } = SIZES[size];
     const look = {
-        primary: { bg: colors.accent, pressed: colors.accentHover, fg: colors.accentFg },
+        primary: { bg: colors.accentSolid, pressed: colors.accentSolidHover, fg: colors.accentFg },
         secondary: { bg: colors.bg, pressed: colors.bgMuted, fg: colors.fg },
         ghost: { bg: "transparent", pressed: colors.bgMuted, fg: colors.fg },
         danger: { bg: colors.danger, pressed: colors.dangerHover, fg: colors.dangerFg },

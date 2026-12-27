@@ -22,7 +22,12 @@ export function ThemeProvider({ scheme, colors, chart, fonts = defaultFonts, chi
     const customChart = chart?.[scheme];
     const theme = useMemo(() => {
         const base = themes[scheme];
-        const merged = { ...base.colors, ...custom };
+        const merged = {
+            ...base.colors,
+            ...custom,
+            accentSolid: custom?.accentSolid ?? custom?.accent ?? base.colors.accentSolid,
+            accentSolidHover: custom?.accentSolidHover ?? custom?.accentHover ?? base.colors.accentSolidHover,
+        };
         return {
             scheme,
             colors: merged,
