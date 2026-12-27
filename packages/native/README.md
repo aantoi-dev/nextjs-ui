@@ -62,7 +62,8 @@ const palette: ThemeColorsOverride = {
 ```
 
 - Change a colour with the ones that go with it: `accent` with `accentHover`, `accentFg`, `accentSubtle` and `focusRing`.
-- Keep the text readable on its colour: `accentFg` on `accent`, `dangerFg` on `danger`, at least 4.5:1.
+- `accent` colours text, icons and lines on the page; `accentSolid` and `accentSolidHover` fill the surfaces that carry `accentFg`: primary buttons, counts, own messages, checked boxes, the tab badge. They follow `accent` and `accentHover` unless you give them, for a deep brand colour on buttons that would read too dark as text.
+- Keep the text readable on its colour: `accentFg` on `accentSolid`, `accent` on `bg`, `dangerFg` on `danger`, at least 4.5:1.
 - `themes` holds the default palettes, to start from or to read a value.
 
 ## Components

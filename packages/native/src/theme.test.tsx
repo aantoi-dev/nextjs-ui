@@ -58,6 +58,35 @@ describe("ThemeProvider colors", () => {
     expect(read().line).toBe("#123456");
   });
 
+  it("fills solid surfaces with the accent unless they are given apart", () => {
+    function Solid() {
+      const { colors } = useTheme();
+      return <Text testID="solid">{`${colors.accentSolid} ${colors.accentSolidHover}`}</Text>;
+    }
+    const readSolid = () => screen.getByTestId("solid").textContent;
+    const { rerender } = render(
+      <ThemeProvider
+        scheme="light"
+        colors={{ light: { accent: "#0b6bcb", accentHover: "#0957a6" } }}
+      >
+        <Solid />
+      </ThemeProvider>,
+    );
+    expect(readSolid()).toBe("#0b6bcb #0957a6");
+
+    rerender(
+      <ThemeProvider
+        scheme="dark"
+        colors={{
+          dark: { accent: "#e64b76", accentSolid: "#92022f", accentSolidHover: "#a80c3e" },
+        }}
+      >
+        <Solid />
+      </ThemeProvider>,
+    );
+    expect(readSolid()).toBe("#92022f #a80c3e");
+  });
+
   it("does not change the default palettes", () => {
     render(
       <ThemeProvider scheme="light" colors={brand}>

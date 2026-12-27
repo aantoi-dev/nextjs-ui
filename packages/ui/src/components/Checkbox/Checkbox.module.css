@@ -68,8 +68,8 @@
   }
   .input:checked + .box {
     color: var(--vulcan-color-accent-fg);
-    background: var(--vulcan-color-accent);
-    border-color: var(--vulcan-color-accent);
+    background: var(--vulcan-color-accent-solid);
+    border-color: var(--vulcan-color-accent-solid);
   }
   .input:focus-visible + .box {
     outline: 0.125rem solid var(--vulcan-color-focus-ring);

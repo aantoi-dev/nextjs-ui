@@ -132,7 +132,7 @@ export function ConversationListItem({
 function Count({ value }: { value: number }) {
   const { colors } = useTheme();
   return (
-    <View style={[styles.count, { backgroundColor: colors.accent }]}>
+    <View style={[styles.count, { backgroundColor: colors.accentSolid }]}>
       <Text size="xs" weight="semibold" style={[styles.countText, { color: colors.accentFg }]}>
         {value > 99 ? "99+" : value}
       </Text>
@@ -311,7 +311,7 @@ export function Message({
     : own
       ? editing
         ? { backgroundColor: colors.accentSubtle, borderWidth: 2, borderColor: colors.accent }
-        : { backgroundColor: colors.accent }
+        : { backgroundColor: colors.accentSolid }
       : scheme === "dark"
         ? { backgroundColor: colors.bgMuted }
         : { backgroundColor: colors.bgElevated, borderWidth: 1, borderColor: colors.border };
@@ -569,7 +569,7 @@ export function MessageComposer({
           onPress={submit}
           style={[
             styles.send,
-            { backgroundColor: disabled || empty ? colors.bgMuted : colors.accent },
+            { backgroundColor: disabled || empty ? colors.bgMuted : colors.accentSolid },
           ]}
         >
           <Glyph

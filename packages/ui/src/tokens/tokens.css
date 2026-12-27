@@ -145,6 +145,11 @@
   --vulcan-color-accent-hover: var(--vulcan-lava-800);
   --vulcan-color-accent-fg: var(--vulcan-basalt-0);
   --vulcan-color-accent-subtle: var(--vulcan-lava-50);
+  /* Surfaces that carry accent-fg text: buttons, counts, own messages, checked boxes.
+     The accent by default; set them apart for a deep brand colour whose text accents
+     would be too dark on the page. Declared again with each accent. */
+  --vulcan-color-accent-solid: var(--vulcan-color-accent);
+  --vulcan-color-accent-solid-hover: var(--vulcan-color-accent-hover);
 
   --vulcan-color-danger: var(--vulcan-red-600);
   --vulcan-color-danger-hover: var(--vulcan-red-700);
@@ -240,6 +245,8 @@
   --vulcan-color-accent-hover: var(--vulcan-lava-300);
   --vulcan-color-accent-fg: var(--vulcan-basalt-950);
   --vulcan-color-accent-subtle: rgb(232 89 12 / 0.18);
+  --vulcan-color-accent-solid: var(--vulcan-color-accent);
+  --vulcan-color-accent-solid-hover: var(--vulcan-color-accent-hover);
 
   --vulcan-color-danger: var(--vulcan-red-400);
   --vulcan-color-danger-hover: var(--vulcan-red-300);
@@ -310,6 +317,8 @@
     --vulcan-color-accent-hover: var(--vulcan-lava-300);
     --vulcan-color-accent-fg: var(--vulcan-basalt-950);
     --vulcan-color-accent-subtle: rgb(232 89 12 / 0.18);
+    --vulcan-color-accent-solid: var(--vulcan-color-accent);
+    --vulcan-color-accent-solid-hover: var(--vulcan-color-accent-hover);
 
     --vulcan-color-danger: var(--vulcan-red-400);
     --vulcan-color-danger-hover: var(--vulcan-red-300);

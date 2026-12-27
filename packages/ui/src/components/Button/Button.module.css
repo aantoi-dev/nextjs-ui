@@ -49,12 +49,12 @@
 
   /* Variants */
   .primary {
-    background: var(--vulcan-color-accent);
+    background: var(--vulcan-color-accent-solid);
     color: var(--vulcan-color-accent-fg);
     box-shadow: var(--vulcan-shadow-sm);
   }
   .primary:hover:not(:disabled) {
-    background: var(--vulcan-color-accent-hover);
+    background: var(--vulcan-color-accent-solid-hover);
   }
 
   .secondary {

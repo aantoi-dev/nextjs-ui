@@ -86,7 +86,10 @@ export function TabBar({ items, label }: { items: TabBarItem[]; label: string })
               {badge > 0 && (
                 <View
                   aria-hidden
-                  style={[styles.badge, { backgroundColor: colors.accent, borderColor: colors.bg }]}
+                  style={[
+                    styles.badge,
+                    { backgroundColor: colors.accentSolid, borderColor: colors.bg },
+                  ]}
                 >
                   <Text
                     size="xs"
