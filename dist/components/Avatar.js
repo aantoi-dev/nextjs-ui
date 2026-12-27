@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Image, StyleSheet, View } from "react-native";
 import { tokens, useTheme } from "../theme";
 import { Text } from "./Text";
-const SIZES = { sm: [28, 11], md: [32, 12], lg: [40, 14] };
+const SIZES = { sm: [28, 11], md: [32, 12], lg: [40, 14], xl: [48, 17] };
 /** Initials from a name: "Ada Lovelace" → "AL", "ada" → "A". */
 export function getInitials(name) {
     const parts = name.trim().split(/\s+/).filter(Boolean);

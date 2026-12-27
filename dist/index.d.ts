@@ -5,6 +5,7 @@ export * from "./components/Avatar";
 export * from "./components/Badge";
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./components/Button";
 export * from "./components/Callout";
+export * from "./components/Chat";
 export * from "./components/Camera";
 export * from "./components/ChartCard";
 export * from "./components/Checkbox";

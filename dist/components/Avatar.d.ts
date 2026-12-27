@@ -1,4 +1,4 @@
-export type AvatarSize = "sm" | "md" | "lg";
+export type AvatarSize = "sm" | "md" | "lg" | "xl";
 export interface AvatarProps {
     /** Person's name: used for the label and the initials fallback. */
     name: string;

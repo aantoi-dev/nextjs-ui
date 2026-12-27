@@ -15,6 +15,10 @@ export interface TabBarItem {
     active: boolean;
     onPress: () => void;
     testID?: string;
+    /** Count on the icon, e.g. unread messages. Hidden at 0; "99+" above 99. */
+    badge?: number;
+    /** Spoken text of the badge. @default (n) => `${n} non lu(s)` */
+    badgeLabel?: (count: number) => string;
 }
 /** Main navigation, at the bottom of the screen. The same on both systems. */
 export declare function TabBar({ items, label }: {
