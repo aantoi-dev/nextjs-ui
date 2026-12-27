@@ -37,9 +37,10 @@ Other fonts: give their names to `ThemeProvider` (`fonts`).
 - **Actions**: `Button`, `IconButton`
 - **Forms**: `Input`, `NumberField`, `Checkbox`, `Select`, `SegmentedControl`, `EditPanel`
 - **Display**: `Badge`, `Avatar`, `Callout`, `Accordion`, `HeroBanner`, `HeroBannerChip`, `Progress`, `StatTile`, `Delta`
-- **Navigation**: `Navbar`, `UserMenu`, `TabBar`, `TabsList`, `TabsTrigger`
+- **Navigation**: `Navbar`, `UserMenu`, `TabBar` (with a `badge` per tab), `TabsList`, `TabsTrigger`
 - **Charts**: `ChartCard`, `ChartLegend`, `LineChart`, `StackedBarChart`, `Sparkline`, `SparkCard`
 - **Media**: `MediaGrid`, `MediaTile`, `UploadList`, `ShutterButton`, `RecordingTimer`, `VideoControls`, `formatDuration`
+- **Messaging**: `ConversationListItem`, `ChatHeader`, `ChatNotice` (read only, offline), `Message`, `DateSeparator`, `TypingIndicator`, `MessageComposer`, `splitLinks`
 - **Feedback**: `Toast`, `EmptyState`
 - **Overlays**: `Dialog`, `DialogFooter`, `Sheet`, `SheetAction`
 - **Theme**: `ThemeProvider`, `useTheme()` (colours, chart colours, shadows, fonts), `tokens` (space, radius, text sizes)
@@ -59,6 +60,8 @@ Other fonts: give their names to `ThemeProvider` (`fonts`).
 | Chart followed by pointer and arrows   | Finger, and the "adjustable" gestures of screen readers                                                  |
 | Chart heights in CSS units             | Numbers                                                                                                  |
 | `DataTable`                            | None: use a list of cards                                                                                |
+| `ChatLayout`, `MessageList`            | Your own screen and a `FlatList`, with `ConversationListItem` and `Message` as rows                      |
+| A “…” menu on a message                | A long press (`onLongPress`) that opens a `Sheet` of actions                                             |
 
 Screens are measured for a phone 390 points wide: fluid sizes are computed at that width.
 

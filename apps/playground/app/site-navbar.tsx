@@ -9,6 +9,7 @@ const items: NavbarItem[] = [
   { label: "Projets", href: "/projets" },
   { label: "Programmes", href: "/programmes" },
   { label: "Suivi", href: "/suivi" },
+  { label: "Messages", href: "/messages", badge: 3 },
   { label: "Équipe", href: "/equipe" },
   { label: "Contact", href: "/contact" },
 ];

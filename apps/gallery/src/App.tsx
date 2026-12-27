@@ -50,6 +50,7 @@ import {
   type IconComponent,
 } from "@vulcan/native";
 import { useState, type ReactNode } from "react";
+import { ChatDemo } from "./ChatDemo";
 import { ScrollView, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
@@ -66,6 +67,7 @@ const Home = icon("M3 11l9-8 9 8v10h-6v-6H9v6H3z");
 const List = icon("M4 6h16M4 12h16M4 18h16");
 const Bar = icon("M6 5v14M18 5v14M6 12h12M3 8v8M21 8v8");
 const Grid = icon("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z");
+const Bubble = icon("M4 5h16v11h-9l-5 4v-4H4z");
 const Moon = icon("M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z");
 
 const WEEKS = ["13 oct.", "20 oct.", "27 oct.", "3 nov.", "10 nov.", "17 nov.", "24 nov."];
@@ -75,7 +77,7 @@ const OPTIONS = ["6", "7", "8", "9", "10"].map((value) => ({
   description: `${10 - Number(value)} reps en réserve`,
 }));
 
-/** `?theme=dark` and `?tab=forms|charts|media` open the gallery on a given view. */
+/** `?theme=dark` and `?tab=forms|charts|media|chat` open the gallery on a given view. */
 const query = new URLSearchParams(window.location.search);
 
 export function App() {
@@ -96,6 +98,7 @@ const TABS = [
   { key: "forms", label: "Formulaires", icon: List, view: <Forms /> },
   { key: "charts", label: "Graphiques", icon: Bar, view: <Charts /> },
   { key: "media", label: "Médias", icon: Grid, view: null },
+  { key: "chat", label: "Messages", icon: Bubble, view: null },
 ];
 
 function Gallery({ onToggle }: { onToggle: () => void }) {
@@ -125,6 +128,8 @@ function Gallery({ onToggle }: { onToggle: () => void }) {
       />
       {tab === "media" ? (
         <Media />
+      ) : tab === "chat" ? (
+        <ChatDemo />
       ) : (
         <ScrollView style={{ flex: 1 }}>{TABS.find(({ key }) => key === tab)?.view}</ScrollView>
       )}
@@ -136,6 +141,7 @@ function Gallery({ onToggle }: { onToggle: () => void }) {
           icon: tabIcon,
           active: key === tab,
           onPress: () => setTab(key),
+          badge: key === "chat" && tab !== "chat" ? 2 : 0,
         }))}
       />
     </View>
