@@ -39,7 +39,9 @@ Other fonts: give their names to `ThemeProvider` (`fonts`).
 - **Display**: `Badge`, `Avatar`, `Callout`, `Accordion`, `HeroBanner`, `HeroBannerChip`, `Progress`, `StatTile`, `Delta`
 - **Navigation**: `Navbar`, `UserMenu`, `TabBar`, `TabsList`, `TabsTrigger`
 - **Charts**: `ChartCard`, `ChartLegend`, `LineChart`, `StackedBarChart`, `Sparkline`, `SparkCard`
-- **Overlays**: `Dialog`, `DialogFooter`
+- **Media**: `MediaGrid`, `MediaTile`, `UploadList`, `ShutterButton`, `RecordingTimer`, `VideoControls`, `formatDuration`
+- **Feedback**: `Toast`, `EmptyState`
+- **Overlays**: `Dialog`, `DialogFooter`, `Sheet`, `SheetAction`
 - **Theme**: `ThemeProvider`, `useTheme()` (colours, chart colours, shadows, fonts), `tokens` (space, radius, text sizes)
 
 ## Differences with the web
