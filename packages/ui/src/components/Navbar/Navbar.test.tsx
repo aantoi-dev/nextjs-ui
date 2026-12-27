@@ -98,4 +98,21 @@ describe("Navbar", () => {
     rerender(<Navbar logo="Vulcan" items={items} activeHref="/projets" />);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
+
+  it("shows an unread count on an entry and a dot on the menu button", () => {
+    render(
+      <Navbar
+        logo="Vulcan"
+        items={[
+          ...items,
+          { label: "Messages", href: "/messages", badge: 3 },
+          { label: "Agenda", href: "/agenda", badge: 0 },
+        ]}
+      />,
+    );
+    const link = within(inlineNav()).getByRole("link", { name: "Messages, 3 non lus" });
+    expect(link).toBeInTheDocument();
+    expect(within(inlineNav()).getByRole("link", { name: "Agenda" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ouvrir le menu, 3 non lus" })).toBeInTheDocument();
+  });
 });

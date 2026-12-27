@@ -3,7 +3,7 @@ import { Image, StyleSheet, View } from "react-native";
 import { tokens, useTheme } from "../theme";
 import { Text } from "./Text";
 
-export type AvatarSize = "sm" | "md" | "lg";
+export type AvatarSize = "sm" | "md" | "lg" | "xl";
 
 export interface AvatarProps {
   /** Person's name: used for the label and the initials fallback. */
@@ -16,7 +16,7 @@ export interface AvatarProps {
   decorative?: boolean;
 }
 
-const SIZES = { sm: [28, 11], md: [32, 12], lg: [40, 14] } as const;
+const SIZES = { sm: [28, 11], md: [32, 12], lg: [40, 14], xl: [48, 17] } as const;
 
 /** Initials from a name: "Ada Lovelace" → "AL", "ada" → "A". */
 export function getInitials(name: string): string {

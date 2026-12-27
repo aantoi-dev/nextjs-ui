@@ -1,0 +1,16 @@
+/* The messaging page fills the window under the navbar; only its panes scroll. */
+.layout {
+  height: calc(100dvh - var(--vulcan-navbar-height));
+}
+
+.listTop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--vulcan-space-3);
+  padding: 0 var(--vulcan-space-4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--vulcan-heading-4);
+}
