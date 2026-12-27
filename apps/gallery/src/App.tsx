@@ -14,17 +14,24 @@ import {
   Dialog,
   DialogFooter,
   EditPanel,
+  EmptyState,
   Heading,
   HeroBanner,
   HeroBannerChip,
   IconButton,
   Input,
   LineChart,
+  MediaGrid,
+  MediaTile,
   Navbar,
   NumberField,
   Progress,
+  RecordingTimer,
   SegmentedControl,
   Select,
+  Sheet,
+  SheetAction,
+  ShutterButton,
   SparkCard,
   StackedBarChart,
   StatTile,
@@ -33,9 +40,12 @@ import {
   TabsTrigger,
   Text,
   ThemeProvider,
+  Toast,
   tokens,
+  UploadList,
   UserMenu,
   useTheme,
+  VideoControls,
   type ColorScheme,
   type IconComponent,
 } from "@vulcan/native";
@@ -55,6 +65,7 @@ const icon = (d: string): IconComponent =>
 const Home = icon("M3 11l9-8 9 8v10h-6v-6H9v6H3z");
 const List = icon("M4 6h16M4 12h16M4 18h16");
 const Bar = icon("M6 5v14M18 5v14M6 12h12M3 8v8M21 8v8");
+const Grid = icon("M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z");
 const Moon = icon("M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10z");
 
 const WEEKS = ["13 oct.", "20 oct.", "27 oct.", "3 nov.", "10 nov.", "17 nov.", "24 nov."];
@@ -64,7 +75,7 @@ const OPTIONS = ["6", "7", "8", "9", "10"].map((value) => ({
   description: `${10 - Number(value)} reps en réserve`,
 }));
 
-/** `?theme=dark` and `?tab=charts|forms|overlays` open the gallery on a given view. */
+/** `?theme=dark` and `?tab=forms|charts|media` open the gallery on a given view. */
 const query = new URLSearchParams(window.location.search);
 
 export function App() {
@@ -84,6 +95,7 @@ const TABS = [
   { key: "display", label: "Affichage", icon: Home, view: <Display /> },
   { key: "forms", label: "Formulaires", icon: List, view: <Forms /> },
   { key: "charts", label: "Graphiques", icon: Bar, view: <Charts /> },
+  { key: "media", label: "Médias", icon: Grid, view: null },
 ];
 
 function Gallery({ onToggle }: { onToggle: () => void }) {
@@ -111,7 +123,11 @@ function Gallery({ onToggle }: { onToggle: () => void }) {
           </>
         }
       />
-      <ScrollView style={{ flex: 1 }}>{TABS.find(({ key }) => key === tab)?.view}</ScrollView>
+      {tab === "media" ? (
+        <Media />
+      ) : (
+        <ScrollView style={{ flex: 1 }}>{TABS.find(({ key }) => key === tab)?.view}</ScrollView>
+      )}
       <TabBar
         label="Navigation principale"
         items={TABS.map(({ key, label, icon: tabIcon }) => ({
@@ -398,5 +414,205 @@ function Charts() {
         />
       </ChartCard>
     </Stack>
+  );
+}
+
+const CameraIcon = icon("M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z");
+const Upload = icon("M12 16V4M7 9l5-5 5 5M4 20h16");
+const Trash = icon("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13");
+const Images = icon("M4 5h16v14H4zM4 15l5-5 5 5 2-2 4 4");
+
+const MEDIA = Array.from({ length: 10 }, (_, i) => ({
+  id: `m${i}`,
+  kind: i % 3 === 1 ? ("video" as const) : ("photo" as const),
+  duration: 8 + i * 3,
+  day: i < 4 ? "Aujourd'hui" : "Mardi 16 décembre",
+}));
+
+function Media() {
+  const [selecting, setSelecting] = useState(false);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [adding, setAdding] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [toast, setToast] = useState("");
+  const [playing, setPlaying] = useState(false);
+  const [position, setPosition] = useState(5);
+  const [rate, setRate] = useState(1);
+  const [recording, setRecording] = useState(false);
+  const toggle = (id: string) =>
+    setSelected((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
+  const count = selected.length;
+  const plural = count > 1 ? "s" : "";
+  const sections = ["Aujourd'hui", "Mardi 16 décembre"].map((title) => {
+    const data = MEDIA.filter(({ day }) => day === title);
+    return { title, count: `${data.length}`, data };
+  });
+  return (
+    <View style={{ flex: 1 }}>
+      <ScrollView style={{ flex: 1 }}>
+        <Stack>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: tokens.space[2] }}>
+            <Button onPress={() => setAdding(true)}>Ajouter</Button>
+            <Button
+              variant="secondary"
+              onPress={() => {
+                setSelecting(!selecting);
+                setSelected([]);
+              }}
+            >
+              {selecting ? "Terminer" : "Sélectionner"}
+            </Button>
+            {selecting && count > 0 && (
+              <IconButton
+                label={`Supprimer ${count} média${plural}`}
+                icon={Trash}
+                onPress={() => setDeleting(true)}
+              />
+            )}
+          </View>
+          <MediaGrid
+            scrollEnabled={false}
+            sections={sections}
+            keyExtractor={({ id }) => id}
+            renderItem={({ id, kind, duration }) =>
+              id === "m0" ? (
+                <MediaTile label="Photo 0" progress={64} />
+              ) : id === "m5" ? (
+                <MediaTile label="Vidéo 5" kind="video" error="Trop lourd" errorDetail="612 Mo" />
+              ) : (
+                <MediaTile
+                  label={`${kind === "video" ? "Vidéo" : "Photo"} ${id.slice(1)}`}
+                  kind={kind}
+                  duration={duration}
+                  selectable={selecting}
+                  selected={selected.includes(id)}
+                  onPress={() => selecting && toggle(id)}
+                  onLongPress={() => {
+                    setSelecting(true);
+                    toggle(id);
+                  }}
+                />
+              )
+            }
+          />
+          <UploadList
+            items={[
+              { key: "a", name: "squat-face.mp4", size: "42 Mo", status: "done" },
+              {
+                key: "b",
+                name: "squat-profil.mp4",
+                size: "38 Mo",
+                status: "uploading",
+                progress: 64,
+              },
+              {
+                key: "c",
+                name: "seance.mov",
+                status: "error",
+                error: "Trop lourd : 500 Mo maximum.",
+              },
+              { key: "d", name: "photo.heic", size: "3 Mo", status: "waiting" },
+            ]}
+            onRemove={() => {}}
+            onRetry={() => {}}
+          />
+          <ThemeProvider scheme="dark">
+            <View
+              style={{
+                alignItems: "center",
+                gap: tokens.space[4],
+                padding: tokens.space[4],
+                borderRadius: tokens.radius.lg,
+                backgroundColor: "#000000",
+              }}
+            >
+              {recording && <RecordingTimer seconds={12} />}
+              <ShutterButton
+                mode={recording ? "recording" : "video"}
+                onPress={() => setRecording(!recording)}
+              />
+              <VideoControls
+                position={position}
+                duration={14}
+                playing={playing}
+                onPlayPause={() => setPlaying(!playing)}
+                onSeek={setPosition}
+                onStep={(step) => setPosition((p) => Math.min(14, Math.max(0, p + step / 30)))}
+                rate={rate}
+                onRateChange={setRate}
+                style={{ alignSelf: "stretch" }}
+              />
+            </View>
+          </ThemeProvider>
+          <EmptyState
+            icon={Images}
+            title="Ta galerie est vide"
+            description="Filme une série pour vérifier ta technique."
+          >
+            <Button onPress={() => setAdding(true)}>Photo ou vidéo</Button>
+          </EmptyState>
+          <Sheet
+            open={adding}
+            onOpenChange={setAdding}
+            title="Ajouter à la galerie"
+            footer={
+              <Button variant="secondary" fullWidth onPress={() => setAdding(false)}>
+                Annuler
+              </Button>
+            }
+          >
+            <SheetAction
+              icon={CameraIcon}
+              label="Prendre une photo ou une vidéo"
+              onPress={() => setAdding(false)}
+            />
+            <SheetAction
+              icon={Images}
+              label="Choisir dans la photothèque"
+              onPress={() => setAdding(false)}
+            />
+            <SheetAction
+              icon={Upload}
+              label="Importer un fichier"
+              description="Jusqu'à 500 Mo par vidéo"
+              onPress={() => setAdding(false)}
+            />
+          </Sheet>
+          <Sheet
+            open={deleting}
+            onOpenChange={setDeleting}
+            tone="danger"
+            icon={Trash}
+            title={`Supprimer ${count} média${plural} ?`}
+            description="Ils seront aussi retirés de la galerie de ton coach."
+            footer={
+              <>
+                <Button
+                  variant="danger"
+                  fullWidth
+                  onPress={() => {
+                    setToast(`${count} média${plural} supprimé${plural}`);
+                    setSelected([]);
+                    setSelecting(false);
+                    setDeleting(false);
+                  }}
+                >
+                  Supprimer
+                </Button>
+                <Button variant="secondary" fullWidth onPress={() => setDeleting(false)}>
+                  Annuler
+                </Button>
+              </>
+            }
+          />
+        </Stack>
+      </ScrollView>
+      <Toast
+        open={toast !== ""}
+        onOpenChange={(open) => !open && setToast("")}
+        message={toast}
+        action={{ label: "Annuler", onPress: () => setToast("") }}
+      />
+    </View>
   );
 }
