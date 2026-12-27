@@ -31,6 +31,40 @@ const [loaded] = useFonts({
 
 Other fonts: give their names to `ThemeProvider` (`fonts`).
 
+### Colours
+
+Give `ThemeProvider` your palette with `colors`, one set per scheme. Each colour you give replaces Vulcan's; the others stay. The chart line follows `accent`; set `chart` to choose it, or other chart colours.
+
+```tsx
+import { ThemeProvider, type ThemeColorsOverride } from "@vulcan/native";
+
+// Outside the component, so the theme does not change on every render.
+const palette: ThemeColorsOverride = {
+  light: {
+    accent: "#0b6bcb",
+    accentHover: "#0957a6",
+    accentFg: "#ffffff",
+    accentSubtle: "#e8f1fc",
+    focusRing: "#0b6bcb",
+  },
+  dark: {
+    accent: "#5aa7f0",
+    accentHover: "#8cc3f5",
+    accentFg: "#0b0f14",
+    accentSubtle: "rgba(11, 107, 203, 0.2)",
+    focusRing: "#5aa7f0",
+  },
+};
+
+<ThemeProvider scheme={scheme} colors={palette}>
+  …
+</ThemeProvider>;
+```
+
+- Change a colour with the ones that go with it: `accent` with `accentHover`, `accentFg`, `accentSubtle` and `focusRing`.
+- Keep the text readable on its colour: `accentFg` on `accent`, `dangerFg` on `danger`, at least 4.5:1.
+- `themes` holds the default palettes, to start from or to read a value.
+
 ## Components
 
 - **Text**: `Text`, `Heading`
@@ -43,7 +77,7 @@ Other fonts: give their names to `ThemeProvider` (`fonts`).
 - **Messaging**: `ConversationListItem`, `ChatHeader`, `ChatNotice` (read only, offline), `Message`, `DateSeparator`, `TypingIndicator`, `MessageComposer`, `splitLinks`
 - **Feedback**: `Toast`, `EmptyState`
 - **Overlays**: `Dialog`, `DialogFooter`, `Sheet`, `SheetAction`
-- **Theme**: `ThemeProvider`, `useTheme()` (colours, chart colours, shadows, fonts), `tokens` (space, radius, text sizes)
+- **Theme**: `ThemeProvider` (`scheme`, `colors`, `chart`, `fonts`), `themes`, `useTheme()` (colours, chart colours, shadows, fonts), `tokens` (space, radius, text sizes)
 
 ## Differences with the web
 
