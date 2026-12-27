@@ -1,7 +1,8 @@
 import { jsx as _jsx } from "react/jsx-runtime";
 import { createContext, useContext, useMemo } from "react";
 import { themes, tokens } from "./tokens.generated";
-export { tokens };
+/** Sizes, and the default palettes to start a custom one from. */
+export { themes, tokens };
 const defaultFonts = {
     sans: {
         regular: "Inter_400Regular",
@@ -16,8 +17,20 @@ const ThemeContext = createContext({
     ...themes.light,
     fonts: defaultFonts,
 });
-export function ThemeProvider({ scheme, fonts = defaultFonts, children }) {
-    const theme = useMemo(() => ({ scheme, ...themes[scheme], fonts }), [scheme, fonts]);
+export function ThemeProvider({ scheme, colors, chart, fonts = defaultFonts, children, }) {
+    const custom = colors?.[scheme];
+    const customChart = chart?.[scheme];
+    const theme = useMemo(() => {
+        const base = themes[scheme];
+        const merged = { ...base.colors, ...custom };
+        return {
+            scheme,
+            colors: merged,
+            chart: { ...base.chart, line: merged.accent, ...customChart },
+            shadow: base.shadow,
+            fonts,
+        };
+    }, [scheme, custom, customChart, fonts]);
     return _jsx(ThemeContext.Provider, { value: theme, children: children });
 }
 /** Colours, shadows and fonts of the current theme. Sizes do not change: see `tokens`. */

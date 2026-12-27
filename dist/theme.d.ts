@@ -1,8 +1,20 @@
 import { type ReactNode } from "react";
 import { themes, tokens } from "./tokens.generated";
-export { tokens };
+/** Sizes, and the default palettes to start a custom one from. */
+export { themes, tokens };
 export type ColorScheme = "light" | "dark";
 export type ThemeColors = (typeof themes)["light"]["colors"];
+export type ThemeChart = (typeof themes)["light"]["chart"];
+/** Colours to change in each scheme. A colour left out keeps its Vulcan value. */
+export interface ThemeColorsOverride {
+    light?: Partial<ThemeColors>;
+    dark?: Partial<ThemeColors>;
+}
+/** Chart colours to change in each scheme. `line` follows `accent` unless it is given. */
+export interface ThemeChartOverride {
+    light?: Partial<ThemeChart>;
+    dark?: Partial<ThemeChart>;
+}
 /**
  * Font files by weight: React Native picks a file by its name, it does not derive a weight.
  * The library ships names only. Load the files in the app under these names (the ones of
@@ -23,17 +35,24 @@ export interface ThemeFonts {
 export interface Theme {
     scheme: ColorScheme;
     colors: ThemeColors;
-    chart: (typeof themes)["light"]["chart"];
+    chart: ThemeChart;
     shadow: (typeof themes)["light"]["shadow"];
     fonts: ThemeFonts;
 }
 export interface ThemeProviderProps {
     /** The app decides, e.g. from the system setting and the user's choice. */
     scheme: ColorScheme;
+    /**
+     * The app's palette, merged over Vulcan's. Keep the text on a colour readable: `accentFg`
+     * on `accent`, `dangerFg` on `danger`. Define it outside the component, or memoise it, so
+     * the theme does not change on every render.
+     */
+    colors?: ThemeColorsOverride;
+    chart?: ThemeChartOverride;
     fonts?: ThemeFonts;
     children: ReactNode;
 }
-export declare function ThemeProvider({ scheme, fonts, children }: ThemeProviderProps): import("react").JSX.Element;
+export declare function ThemeProvider({ scheme, colors, chart, fonts, children, }: ThemeProviderProps): import("react").JSX.Element;
 /** Colours, shadows and fonts of the current theme. Sizes do not change: see `tokens`. */
 export declare const useTheme: () => Theme;
 /** A `#rrggbb` colour with an opacity between 0 and 1. */

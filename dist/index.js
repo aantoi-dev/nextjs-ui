@@ -1,4 +1,4 @@
-export { ThemeProvider, tokens, useTheme, withAlpha, } from "./theme";
+export { ThemeProvider, themes, tokens, useTheme, withAlpha, } from "./theme";
 export { useReducedMotion } from "./useReducedMotion";
 export * from "./components/Accordion";
 export * from "./components/Avatar";
