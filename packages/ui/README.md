@@ -264,6 +264,19 @@ Both can be explored with the pointer or, once focused, with the arrow keys; the
 }
 ```
 
+- `--vulcan-color-accent` colours text, icons and lines on the page; `--vulcan-color-accent-solid` (and `-solid-hover`) fills the surfaces that carry `--vulcan-color-accent-fg` text: primary buttons, counts, own messages, checked boxes, the current page. The solid one follows the accent; set it apart when a deep brand colour suits the buttons but reads too dark as text, for instance in the dark theme:
+
+```css
+:root[data-theme="dark"] {
+  --vulcan-color-accent: #e64b76; /* text on the page */
+  --vulcan-color-accent-solid: #92022f; /* buttons, with white text */
+  --vulcan-color-accent-solid-hover: #a80c3e;
+  --vulcan-color-accent-fg: #ffffff;
+}
+```
+
+Set the solid colours where you set the accent: a variable that refers to another is resolved on the element that declares it.
+
 - The library's styles live in the `vulcan.base` and `vulcan.components` cascade layers, so your unlayered styles always take precedence.
 
 ### Global styles and fonts

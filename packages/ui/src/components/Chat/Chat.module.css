@@ -159,7 +159,7 @@
     line-height: 1;
     font-variant-numeric: tabular-nums;
     color: var(--vulcan-color-accent-fg);
-    background: var(--vulcan-color-accent);
+    background: var(--vulcan-color-accent-solid);
     border-radius: var(--vulcan-radius-full);
   }
   .endedTag {
@@ -312,7 +312,7 @@
   }
   .message[data-own] .bubble {
     color: var(--vulcan-color-accent-fg);
-    background: var(--vulcan-color-accent);
+    background: var(--vulcan-color-accent-solid);
     border-color: transparent;
     border-radius: 1.125rem 1.125rem 0.375rem 1.125rem;
   }
@@ -562,14 +562,14 @@
     height: 2.75rem;
     padding: 0;
     color: var(--vulcan-color-accent-fg);
-    background: var(--vulcan-color-accent);
+    background: var(--vulcan-color-accent-solid);
     border: 0;
     border-radius: var(--vulcan-radius-full);
     cursor: pointer;
     transition: background var(--vulcan-duration-fast) ease;
   }
   .send:hover:not(:disabled) {
-    background: var(--vulcan-color-accent-hover);
+    background: var(--vulcan-color-accent-solid-hover);
   }
   .send:focus-visible {
     outline: 0.125rem solid var(--vulcan-color-focus-ring);

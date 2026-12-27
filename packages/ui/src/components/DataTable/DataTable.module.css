@@ -546,7 +546,7 @@
   .pageNumber[aria-current="page"] {
     font-weight: var(--vulcan-weight-semibold);
     color: var(--vulcan-color-accent-fg);
-    background: var(--vulcan-color-accent);
+    background: var(--vulcan-color-accent-solid);
   }
 
   .pageGap {

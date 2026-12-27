@@ -62,8 +62,8 @@ export function Checkbox({
           justifyContent: "center",
           borderWidth: 1.5,
           borderRadius: shape === "round" ? tokens.radius.full : 6,
-          borderColor: checked ? colors.accent : invalid ? colors.danger : colors.borderStrong,
-          backgroundColor: checked ? colors.accent : colors.bg,
+          borderColor: checked ? colors.accentSolid : invalid ? colors.danger : colors.borderStrong,
+          backgroundColor: checked ? colors.accentSolid : colors.bg,
           opacity: disabled ? 0.45 : 1,
         }}
       >

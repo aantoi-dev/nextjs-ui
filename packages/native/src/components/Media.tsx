@@ -162,7 +162,7 @@ export function MediaTile({
             style={[
               styles.check,
               selected
-                ? { backgroundColor: colors.accent, borderColor: "#ffffff" }
+                ? { backgroundColor: colors.accentSolid, borderColor: "#ffffff" }
                 : { backgroundColor: "rgba(0, 0, 0, 0.25)", borderColor: "#ffffff" },
             ]}
           >
