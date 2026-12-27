@@ -17,6 +17,10 @@ const PATHS = {
   danger: "M8 2.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM8 5v3.5M8 10.8v.2",
   up: "M8 13V3M4 7l4-4 4 4",
   down: "M8 3v10M4 9l4 4 4-4",
+  play: "M5.5 3.5v9l7-4.5z",
+  pause: "M5.5 3.5v9M10.5 3.5v9",
+  stepForward: "M5 4v8M8 4.5l5 3.5-5 3.5z",
+  stepBack: "M11 4v8M8 4.5L3 8l5 3.5z",
 } as const;
 
 /** The few signs Vulcan draws itself, the same as on the web. */
