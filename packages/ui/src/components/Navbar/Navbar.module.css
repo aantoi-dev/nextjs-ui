@@ -376,7 +376,7 @@
     line-height: 1;
     font-variant-numeric: tabular-nums;
     color: var(--vulcan-color-accent-fg);
-    background: var(--vulcan-color-accent);
+    background: var(--vulcan-color-accent-solid);
     border-radius: var(--vulcan-radius-full);
   }
   .menuDot {
