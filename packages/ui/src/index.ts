@@ -31,6 +31,7 @@ export * from "./components/Callout";
 export * from "./components/ProgressRing";
 export * from "./components/ExpandableCard";
 export * from "./components/DetailPanes";
+export * from "./components/Chat";
 export { cx } from "./utils/cx";
 export { isActiveHref } from "./utils/link";
 export type { LinkComponent, LinkComponentProps } from "./utils/link";

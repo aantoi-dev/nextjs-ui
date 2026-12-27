@@ -16,6 +16,8 @@ export interface NavbarItem {
   icon?: ReactNode;
   /** Overrides the automatic active detection for this entry. */
   active?: boolean;
+  /** Count shown after the label, e.g. unread messages. Hidden at 0; "99+" above 99. */
+  badge?: number;
 }
 
 export interface NavbarProps extends Omit<ComponentPropsWithRef<"header">, "children"> {
@@ -44,7 +46,11 @@ export interface NavbarProps extends Omit<ComponentPropsWithRef<"header">, "chil
   openMenuLabel?: string;
   /** @default "Fermer le menu" */
   closeMenuLabel?: string;
+  /** Spoken text of an entry's badge. @default (n) => `${n} non lu(s)` */
+  badgeLabel?: (count: number) => string;
 }
+
+const unread = (count: number) => `${count} non lu${count > 1 ? "s" : ""}`;
 
 /**
  * Responsive top navigation bar: logo left, section links centered, profile right.
@@ -67,6 +73,7 @@ export function Navbar({
   navLabel = "Navigation principale",
   openMenuLabel = "Ouvrir le menu",
   closeMenuLabel = "Fermer le menu",
+  badgeLabel = unread,
   className,
   ...props
 }: NavbarProps) {
@@ -91,6 +98,7 @@ export function Navbar({
   }, []);
 
   const isActive = (item: NavbarItem) => item.active ?? isActiveHref(item.href, activeHref);
+  const pending = items.reduce((sum, item) => sum + Math.max(item.badge ?? 0, 0), 0);
 
   const renderLinks = (variant: "inline" | "drawer") =>
     items.map((item) => {
@@ -110,6 +118,12 @@ export function Navbar({
               </span>
             )}
             <span>{item.label}</span>
+            {(item.badge ?? 0) > 0 && (
+              <span className={styles.badge}>
+                <span aria-hidden="true">{item.badge! > 99 ? "99+" : item.badge}</span>
+                <span className={styles.srOnly}>{`, ${badgeLabel(item.badge!)}`}</span>
+              </span>
+            )}
           </Link>
         </li>
       );
@@ -120,8 +134,12 @@ export function Navbar({
       <div className={styles.inner}>
         <div className={styles.start}>
           <RadixDialog.Root open={open} onOpenChange={setOpen}>
-            <RadixDialog.Trigger className={styles.menuButton} aria-label={openMenuLabel}>
+            <RadixDialog.Trigger
+              className={styles.menuButton}
+              aria-label={pending > 0 ? `${openMenuLabel}, ${badgeLabel(pending)}` : openMenuLabel}
+            >
               <MenuIcon />
+              {pending > 0 && <span className={styles.menuDot} aria-hidden="true" />}
             </RadixDialog.Trigger>
             <RadixDialog.Portal>
               <RadixDialog.Overlay className={styles.overlay} />
