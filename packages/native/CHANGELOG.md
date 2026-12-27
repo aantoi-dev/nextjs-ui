@@ -1,5 +1,11 @@
 # @vulcan/native
 
+## 0.4.0
+
+### Minor Changes
+
+- 12cd4b2: `ThemeProvider` takes the app's palette: `colors` (and `chart`) replace the given colours per scheme, the others keep their Vulcan value, and the chart line follows `accent`. The default palettes are exported as `themes`, with the `ThemeColorsOverride` and `ThemeChartOverride` types.
+
 ## 0.3.0
 
 ### Minor Changes
